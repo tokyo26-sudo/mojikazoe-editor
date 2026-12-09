@@ -215,6 +215,18 @@ dialog h2{font-size:16px;margin:0 0 10px}
   header{flex-wrap:nowrap;gap:4px}
   header h1{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:13px}
   header h1 small{display:none}
+  header{overflow-x:auto;scrollbar-width:none}
+  header::-webkit-scrollbar{display:none}
+  header .tbtn{flex:none}
+}
+@media (max-width:480px){
+  header h1{display:none}
+  .tbtn{min-width:36px;padding:3px 2px}
+  .tbtn span{font-size:9px}
+}
+@media (max-width:390px){
+  header{gap:2px;padding:6px 6px}
+  .tbtn{min-width:33px;padding:3px 1px;letter-spacing:-.5px}
 }
 .dlghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .dlghead h2{margin:0}
@@ -586,12 +598,13 @@ main.sideL #stats.side .swaprow{justify-content:flex-start}
 <body>
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
-  <h1>文字かぞえエディタ<small>v0.38</small></h1>
+  <h1>文字かぞえエディタ<small>v0.39</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn" id="bDir" title="縦書き・横書きを切り替え"><span class="dirIc"></span><span class="dirTx">横書き</span></button>
   <button class="tbtn" id="bTw" title="書いてる行をいつも同じ場所に"><i class="ic" data-i="focus-centered"></i><span>行固定</span></button>
   <button class="tbtn" id="bSide" title="見出しごとの字数を出す・隠す"><i class="ic" data-i="layout-sidebar-right"></i><span>見出し</span></button>
+  <button class="tbtn" id="bImg2" title="画像の目印を入れる（ドロップや Ctrl+V でも入るヨ）"><i class="ic" data-i="photo-plus"></i><span>画像</span></button>
   <button class="tbtn" id="bFind" title="検索・置換（Ctrl+F）"><i class="ic" data-i="search"></i><span>検索</span></button>
   <button class="tbtn" id="bPomo" title="ポモドーロたいまー"><i class="ic" data-i="alarm"></i><span id="pomoLbl">たいまー</span></button>
   <button class="tbtn" id="bHelp" title="使い方" aria-label="使い方"><i class="ic" data-i="help"></i><span>使い方</span></button>
@@ -784,7 +797,7 @@ main.sideL #stats.side .swaprow{justify-content:flex-start}
 
     <h4 id="h-img">画像の目印</h4>
     <ul>
-      <li>「ここに図が入ります」の目印を原稿の途中に入れられるヨ。入れかたは3つ：メニューの <i class="ic" data-i="photo-plus"></i>「画像の目印を入れる」、画像を紙にドラッグ＆ドロップ、画像をコピーして <kbd>Ctrl+V</kbd></li>
+      <li>「ここに図が入ります」の目印を原稿の途中に入れられるヨ。入れかたは3つ：上の <i class="ic" data-i="photo-plus"></i>「画像」ボタン（メニューにもある）、画像を紙にドラッグ＆ドロップ、画像をコピーして <kbd>Ctrl+V</kbd></li>
       <li>番号は原稿ごとに 01 から通し。間に入れたり消したりすると、自動で振りなおすダカラ</li>
       <li>目印をクリックすると、キャプションを書いたり、大きさを変えたり、消したりできる。右下の角をドラッグしても大きさが変わるヨ</li>
       <li>キャプションは文字数に入る。目印そのものは0字</li>
@@ -1964,6 +1977,7 @@ async function insertImages(files){
   toast('画像の目印を ' + toks.length + 'こ 入れたヨ');
 }
 $('#bImg').onclick = () => { closeDrawer(); $('#ifile').click(); };
+$('#bImg2').onclick = () => $('#ifile').click();
 $('#ifile').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; insertImages(fs); };
 scroller.addEventListener('dragover', e => { if(e.dataTransfer && [...e.dataTransfer.types].includes('Files')){ e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; paper.classList.add('dropok'); } });
 scroller.addEventListener('dragleave', e => { if(!scroller.contains(e.relatedTarget)) paper.classList.remove('dropok'); });
