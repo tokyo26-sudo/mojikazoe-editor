@@ -452,6 +452,54 @@ main.sideL #stats.side .swaprow{justify-content:flex-start}
 #pomo .pkit{display:none;position:absolute;inset:0}
 #pomo.pf-kitchen .pkit{display:block}
 #pomo.pf-kitchen .pring svg:not(.pkit),#pomo.pf-kitchen .ptime{display:none}
+
+#imgL{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.imgb{position:absolute;pointer-events:auto;box-sizing:border-box;border:1.5px dashed var(--accent);border-radius:6px;background:color-mix(in srgb,var(--paper) 86%,var(--accent) 14%);display:flex;gap:10px;align-items:center;padding:5px 8px;overflow:hidden;cursor:pointer;font-family:system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none}
+.imgb.v{flex-direction:column;align-items:stretch;padding:8px 5px}
+.imgb.sel{outline:2px solid var(--accent);outline-offset:1px}
+.imgb .ibt{flex:0 1 auto;height:100%;max-width:46%;display:flex;align-items:center;justify-content:center;min-width:0}
+.imgb.v .ibt{height:auto;max-width:none;width:100%;flex:1 1 0;min-height:0}
+.imgb .ibt img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px;display:block}
+.imgb .ibm{min-width:0;font-size:13px;line-height:1.5;overflow:hidden}
+.imgb.v .ibm{font-size:11px;flex:none}
+.imgb .ibn{display:inline-block;background:var(--accent);color:#fff;border-radius:4px;padding:0 6px;font-weight:bold;margin-right:6px;font-variant-numeric:tabular-nums}
+.imgb .ibf{color:var(--lab);word-break:break-all}
+.imgb .ibc{color:var(--ink);font-weight:bold;word-break:break-all}
+.imgb .ibc i{font-weight:normal;color:var(--lab)}
+.imgb .ibz{position:absolute;right:-1px;bottom:-1px;width:18px;height:18px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 50%,var(--accent) 50%);border-bottom-right-radius:5px}
+.imgb.v .ibz{left:-1px;right:auto;cursor:nesw-resize;background:linear-gradient(225deg,transparent 50%,var(--accent) 50%);border-bottom-right-radius:0;border-bottom-left-radius:5px}
+.imgb .ibmiss{font-size:11px;color:var(--lab)}
+#imged{position:fixed;z-index:78;width:290px;background:var(--ui);color:var(--uiink);border:1px solid var(--uiline);border-radius:12px;box-shadow:0 8px 26px rgba(0,0,0,.28);padding:10px 12px;font-size:13px}
+#imged[hidden]{display:none}
+#imged .ieh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+#imged .ieh b{background:var(--accent);color:#fff;border-radius:4px;padding:0 7px;font-variant-numeric:tabular-nums}
+#imged .ieh span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+#imged button{border:1px solid var(--uiline);background:var(--btn);color:var(--uiink);border-radius:6px;width:30px;height:28px;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+#imged button .ic{width:15px;height:15px}
+#imged .iel{display:block;color:var(--muted)}
+#imged .iel small{margin-left:4px}
+#imged .iel input{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:6px 8px;border:1px solid var(--uiline);border-radius:6px;background:var(--btn);color:var(--uiink);font:inherit;font-size:14px}
+#imged .ier{display:flex;align-items:center;gap:6px;margin-top:10px}
+#imged .ier .sp{flex:1}
+#imged .ier b{min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
+#imgView{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:zoom-out;padding:20px;box-sizing:border-box}
+#imgView[hidden]{display:none}
+#imgView img{max-width:100%;max-height:calc(100% - 40px);object-fit:contain;background:#fff}
+#imgView div{color:#fff;font-size:14px}
+#paper.dropok{outline:3px dashed var(--accent);outline-offset:4px}
+#helpDlg{width:640px;max-width:94vw;max-height:88vh;padding:0;overflow:hidden}
+#helpDlg[open]{display:flex;flex-direction:column}
+#helpDlg .hh{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--uiline)}
+#helpDlg .hh b{font-size:16px;flex:1}
+#helpDlg .hb{overflow:auto;padding:6px 18px 18px;line-height:1.75;font-size:14px}
+#helpDlg .toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+#helpDlg .toc a{border:1px solid var(--uiline);border-radius:14px;padding:2px 10px;font-size:12px;color:var(--uiink);text-decoration:none;background:var(--btn)}
+#helpDlg h4{margin:20px 0 4px;font-size:15px;border-left:4px solid var(--accent);padding-left:8px}
+#helpDlg .ic{width:16px;height:16px;vertical-align:-3px;margin:0 1px}
+#helpDlg kbd{border:1px solid var(--uiline);border-bottom-width:2px;border-radius:4px;padding:0 4px;font-size:12px;background:var(--btn)}
+#helpDlg ul{margin:4px 0;padding-left:1.3em}
+#helpHint{position:fixed;z-index:70;background:var(--accent);color:#fff;font-size:13px;padding:7px 12px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;transition:opacity .3s}
+#helpHint::after{content:"";position:absolute;top:-6px;right:22px;border:6px solid transparent;border-top:0;border-bottom-color:var(--accent)}
 #meter,#meterMini{display:none}
 #stats.meterOn.side #meter{display:block}
 #stats.meterOn.side .plainOnly{display:none!important}
@@ -536,7 +584,7 @@ main.sideL #stats.side .swaprow{justify-content:flex-start}
 <body>
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
-  <h1>文字かぞえエディタ<small>v0.32</small></h1>
+  <h1>文字かぞえエディタ<small>v0.33</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn" id="bDir" title="縦書き・横書きを切り替え"><span class="dirIc"></span><span class="dirTx">横書き</span></button>
@@ -544,6 +592,7 @@ main.sideL #stats.side .swaprow{justify-content:flex-start}
   <button class="tbtn" id="bSide" title="見出しごとの字数を出す・隠す"><i class="ic" data-i="layout-sidebar-right"></i><span>見出し</span></button>
   <button class="tbtn" id="bFind" title="検索・置換（Ctrl+F）"><i class="ic" data-i="search"></i><span>検索</span></button>
   <button class="tbtn" id="bPomo" title="ポモドーロたいまー"><i class="ic" data-i="alarm"></i><span id="pomoLbl">たいまー</span></button>
+  <button class="tbtn" id="bHelp" title="使い方" aria-label="使い方"><i class="ic" data-i="help"></i><span>使い方</span></button>
   <button class="tbtn" id="bSet2" title="設定" aria-label="設定"><i class="ic" data-i="settings"></i><span>設定</span></button>
   <input type="file" id="file" accept=".txt,.md,text/plain,text/markdown" hidden>
 </header>
@@ -556,9 +605,12 @@ main.sideL #stats.side .swaprow{justify-content:flex-start}
 <nav id="drawer" aria-label="メニュー">
   <div class="dh">メニュー <button class="btn sm" id="dClose" aria-label="閉じる">✕</button></div>
   <h3>ファイル</h3>
+  <button class="btn dbtn" id="bImg"><i class="ic" data-i="photo-plus"></i>画像の目印を入れる</button>
+  <input type="file" id="ifile" accept="image/*" multiple hidden>
   <button class="btn dbtn" id="bOpen"><i class="ic" data-i="folder-open"></i>読み込む（.txt / .md）</button>
   <button class="btn dbtn" id="bTxt"><i class="ic" data-i="file-download"></i>.txt で書き出す</button>
-  <button class="btn dbtn" id="bMd"><i class="ic" data-i="markdown"></i>.md で書き出す</button>
+  <button class="btn dbtn" id="bMd"><i class="ic" data-i="markdown"></i>.md で書き出す（画像があれば .zip）</button>
+  <button class="btn dbtn" id="bDocx"><i class="ic" data-i="file-word"></i>Word（.docx）で書き出す</button>
   <button class="btn dbtn" id="bNew"><i class="ic" data-i="file-plus"></i>新しく書く（新しいたぶ）</button>
   <button class="btn dbtn" id="bTrash"><i class="ic" data-i="trash"></i>ごみ箱</button>
   <h3>まるごと</h3>
@@ -601,6 +653,12 @@ main.sideL #stats.side .swaprow{justify-content:flex-start}
   </div>
 </nav>
 <div id="backdrop"></div>
+<div id="imged" hidden>
+  <div class="ieh"><b id="ieNo">00</b><span id="ieFn"></span><button type="button" id="ieX" aria-label="閉じる"><i class="ic" data-i="x"></i></button></div>
+  <label class="iel">キャプション<small>（文字数に入る）</small><input id="ieCap" placeholder="図の説明" autocomplete="off"></label>
+  <div class="ier"><span>大きさ</span><button type="button" id="ieMinus" aria-label="小さく"><i class="ic" data-i="minus"></i></button><b id="ieRows">4</b><span id="ieUnit">行</span><button type="button" id="iePlus" aria-label="大きく"><i class="ic" data-i="plus"></i></button><span class="sp"></span><button type="button" id="ieView" title="大きく見る"><i class="ic" data-i="maximize"></i></button><button type="button" id="ieDel" title="この目印を消す"><i class="ic" data-i="trash"></i></button></div>
+</div>
+<div id="imgView" hidden><img id="imgViewI" alt=""><div id="imgViewC"></div></div>
 <div id="undoBar"><span>シンプルにしたヨ</span><button type="button" id="bUndoSimple">元にもどす</button></div>
 <div id="stats">
   <div class="swaprow"><button type="button" id="bSwapSide" class="sqb" title="柱を左右入れかえ" aria-label="柱を左右入れかえ"><i class="ic" data-i="arrows-left-right"></i></button><button type="button" id="bLookSet" class="sqb" title="見た目の設定" aria-label="見た目の設定"><i class="ic" data-i="palette"></i></button></div>
@@ -629,6 +687,7 @@ main.sideL #stats.side .swaprow{justify-content:flex-start}
       <div id="fh"></div>
       <div id="dh"></div>
       <div id="chars"></div>
+      <div id="imgL"></div>
       <div id="rb"></div>
       <div id="rl"></div>
       <div id="twsp" style="width:1px;height:1px;pointer-events:none"></div>
@@ -666,6 +725,149 @@ main.sideL #stats.side .swaprow{justify-content:flex-start}
   <button data-cmd="rcopy">ルビつきでコピー</button>
 </div>
 <div id="toast"></div>
+<dialog id="helpDlg">
+  <div class="hh"><i class="ic" data-i="help"></i><b>使い方ダカラ</b><button class="btn sm" id="helpX" aria-label="閉じる">✕</button></div>
+  <div class="hb">
+    <p>ハイハイー、ようこそダカラ！ここは「文字数をたしかめながら原稿を書く」ためのエディタネ。機能がお祭りみたいに増えたから、知りたいとこだけ読んでヨ。</p>
+    <div class="toc">
+      <a href="#h-count">数えかた</a><a href="#h-write">書く・マス目</a><a href="#h-memo">メモと区切り線</a><a href="#h-dir">縦書き・行固定</a><a href="#h-head">見出し</a><a href="#h-ruby">ルビ</a><a href="#h-img">画像の目印</a><a href="#h-sel">選ぶ・動かす</a><a href="#h-tab">たぶ・ごみ箱</a><a href="#h-two">並べる・くらべる</a><a href="#h-find">検索・表記ゆれ</a><a href="#h-pomo">たいまー</a><a href="#h-meter">文字数の見せかた</a><a href="#h-side">柱</a><a href="#h-out">書き出し・コピー</a><a href="#h-save">保存</a><a href="#h-phone">スマホ</a><a href="#h-trouble">こまったとき</a>
+    </div>
+
+    <h4 id="h-count">数えかた</h4>
+    <ul>
+      <li>全角は1字、半角（英数・記号・空白・半角カナ）は0.5字。改行は0字ダカラ</li>
+      <li>空白も数えるヨ。全角の空白は1字、半角は0.5字</li>
+      <li>画像の目印は0字。でもキャプションの字は数える</li>
+      <li>メモ（区切り線の上）は数えない</li>
+      <li>原稿用紙何枚ぶんかは、⚙️の「数える」で出せるヨ</li>
+    </ul>
+
+    <h4 id="h-write">書く・マス目</h4>
+    <ul>
+      <li>紙をクリックしたらそのまま書けるノ。1行の字数と行数は ⚙️ の「紙」で決める</li>
+      <li>行数をはみ出した行は色が変わる。止めはしないから安心して書いてネ</li>
+      <li>禁則（「。」が行の頭に来ないようにするやつ）は ⚙️ の「組みかた」で選べる。ふだんは前の行にぶら下げ</li>
+      <li>「原稿用紙」の線にすると、20×20の本物っぽい原稿用紙になるヨ。魚尾つき</li>
+    </ul>
+
+    <h4 id="h-memo">メモと区切り線</h4>
+    <ul>
+      <li>いちばん上に何か書いて、その下の行に <kbd>---</kbd> と書くと、そこから上はメモ。数えないダカラ</li>
+      <li>メモに <kbd>W17 L300</kbd> と書くと、その原稿だけ 17字×300行 になる。依頼の字数をメモしとくと便利ネ</li>
+      <li>行の番号は区切り線の下から1行目ダカラ</li>
+    </ul>
+
+    <h4 id="h-dir">縦書き・行固定</h4>
+    <ul>
+      <li><i class="ic" data-i="text-direction-ltr"></i> ボタンで縦書き・横書きを切りかえ</li>
+      <li><i class="ic" data-i="focus-centered"></i> 行固定：書いてる行がいつも同じ高さに来る。タイプライターみたいに書けるヨ</li>
+    </ul>
+
+    <h4 id="h-head">見出し</h4>
+    <ul>
+      <li>行のはじめに <kbd>#</kbd> か <kbd>・</kbd> を書くと見出しになる（どっちにするかは ⚙️ の「数える」）</li>
+      <li>見出しがあると、柱に「見出しごとの字数」が出るノ。クリックでそこに飛べるダカラ</li>
+      <li><i class="ic" data-i="layout-sidebar-right"></i> ボタンで出す・隠すを切りかえ</li>
+    </ul>
+
+    <h4 id="h-ruby">ルビ</h4>
+    <ul>
+      <li>字を選んで右クリック（スマホは選んだあとのメニュー）→「ルビをふる」</li>
+      <li>自動でふることもできる（⚙️ の「ルビ」）。辞書を読むから最初はちょっと待ってネ</li>
+      <li><kbd>｜漢字《かんじ》</kbd> みたいな青空文庫式やなろう式を貼り付けると、ルビとして読みこむヨ</li>
+      <li>書き出すときのルビの形も ⚙️ で選べる</li>
+    </ul>
+
+    <h4 id="h-img">画像の目印</h4>
+    <ul>
+      <li>「ここに図が入ります」の目印を原稿の途中に入れられるヨ。入れかたは3つ：メニューの <i class="ic" data-i="photo-plus"></i>「画像の目印を入れる」、画像を紙にドラッグ＆ドロップ、画像をコピーして <kbd>Ctrl+V</kbd></li>
+      <li>番号は原稿ごとに 00 から通し。間に入れたり消したりすると、自動で振りなおすダカラ</li>
+      <li>目印をクリックすると、キャプションを書いたり、大きさを変えたり、消したりできる。右下の角をドラッグしても大きさが変わるヨ</li>
+      <li>キャプションは文字数に入る。目印そのものは0字</li>
+      <li>大きい画像は自動で縮めてしまう（長い辺1600pxくらい）。ブラウザが重くならないようにネ</li>
+      <li>消すときは目印のすぐ後ろで <kbd>Backspace</kbd> でもOK。まちがえたら <kbd>Ctrl+Z</kbd></li>
+    </ul>
+
+    <h4 id="h-sel">選ぶ・コピー・動かす</h4>
+    <ul>
+      <li>選んだ字を長押しすると、つまんで好きな場所に動かせる。<kbd>Alt</kbd> か <kbd>Ctrl</kbd> を押しながらだとコピー</li>
+      <li>右クリックでコピー・切り取り・貼り付け・ルビのメニュー</li>
+      <li>スマホは字を長押しすると、そこから指でなぞって選べるヨ</li>
+    </ul>
+
+    <h4 id="h-tab">たぶ・ごみ箱</h4>
+    <ul>
+      <li>上の <i class="ic" data-i="plus"></i> で新しい原稿。たぶの名前はダブルクリックで変えられる。ドラッグで並べかえ</li>
+      <li>たぶを閉じるとごみ箱へ（30こまで）。メニューの <i class="ic" data-i="trash"></i> ごみ箱から戻せるダカラ</li>
+      <li>たぶは50こまで。字数×行数・縦横・目標は原稿ごとに覚えてるヨ</li>
+    </ul>
+
+    <h4 id="h-two">並べる・くらべる</h4>
+    <ul>
+      <li><i class="ic" data-i="columns-2"></i> 2つのたぶを横に並べる。となりのはクリックすると入れかわって書けるノ</li>
+      <li><i class="ic" data-i="git-compare"></i> くらべる：ちがうところに色がつく</li>
+      <li>スクロールは連動する（下のスイッチで切れる）</li>
+    </ul>
+
+    <h4 id="h-find">検索・置換、表記ゆれ</h4>
+    <ul>
+      <li><i class="ic" data-i="search"></i> <kbd>Ctrl+F</kbd> で検索・置換。正規表現もつかえるヨ</li>
+      <li><i class="ic" data-i="checklist"></i> 表記ゆれちぇっく：「子ども／子供」みたいなゆれを見つけて、クリックでそろえる。自分のるーるも作れる（媒体ごとにとか）</li>
+    </ul>
+
+    <h4 id="h-pomo">たいまー</h4>
+    <ul>
+      <li><i class="ic" data-i="alarm"></i> ポモドーロたいまー。25分書いて5分休む×4回、そのあと15分の長い休み。時間は ⚙️ の「たいまー」で変えられる</li>
+      <li>動かしてる間は、この回に書いた字数と、今日の回数・字数が出るヨ</li>
+      <li>見た目はデジタル・マル・キッチンタイマーから選べるダカラ</li>
+    </ul>
+
+    <h4 id="h-meter">文字数の見せかた</h4>
+    <ul>
+      <li>⚙️ の「見た目」で7種類：ふつうの数字・液晶・めーたー・車のメーター・回る数字・VUメーター・2連メーター</li>
+      <li>液晶の色は4つ＋テーマに合わせる。たいまーのデジタルも同じ色になるヨ</li>
+      <li>VUと2連は「書く勢い（字/分）」の針つき。変換中の字も数えるから、打ってるとぐりぐり動くダカラ</li>
+    </ul>
+
+    <h4 id="h-side">柱（右がわの列）</h4>
+    <ul>
+      <li>柱のいちばん上の <i class="ic" data-i="arrows-left-right"></i> で、柱を左右入れかえ</li>
+      <li>となりの <i class="ic" data-i="palette"></i> で、⚙️ の「見た目」にすぐ飛べる</li>
+      <li>上の帯に出すこともできる（⚙️ の「紙」→ 文字数などの置き場所）</li>
+    </ul>
+
+    <h4 id="h-out">書き出し・コピー</h4>
+    <ul>
+      <li>メニューから .txt、.md、Word（.docx）で書き出せる</li>
+      <li>画像の目印は、txt だと「［画像00／ファイル名／キャプション］」の1行になる。md は画像といっしょに zip、Word は本物の画像が入るヨ</li>
+      <li>「全部コピー（本文だけ／メモも入れる）」もメニューにある</li>
+      <li>⚙️ の「数える」で「マスの右はしで折り返したところにも改行を入れる」をオンにすると、ふつうのエディタに字数ぴったりで貼れるダカラ</li>
+    </ul>
+
+    <h4 id="h-save">保存</h4>
+    <ul>
+      <li>書いたものは自動で保存。ただし<b>このブラウザの中</b>だけネ</li>
+      <li>メニューの <i class="ic" data-i="database-export"></i>「まるごと保存」で、たぶ全部・ごみ箱・設定・画像をひとつのファイルにできる。ときどきやっとくと安心ダカラ</li>
+      <li>「まるごと読み込み」で、入れかえるか足すかを選んで戻せるヨ</li>
+    </ul>
+
+    <h4 id="h-phone">スマホ</h4>
+    <ul>
+      <li>文字数は下の帯に出る。書き出しやたぶのことは左上の <i class="ic" data-i="menu-2"></i> メニューにあるヨ</li>
+      <li>画像はメニューの「画像の目印を入れる」から。カメラや写真から選べるダカラ</li>
+    </ul>
+
+    <h4 id="h-trouble">こまったとき</h4>
+    <ul>
+      <li>まちがえた → <kbd>Ctrl+Z</kbd> でもどす</li>
+      <li>原稿が消えた → ごみ箱を見てネ</li>
+      <li>見た目がわけわからなくなった → メニューの「シンプルにもどす」。原稿はそのままダカラ</li>
+      <li>動きが重い・固まる → ⚙️ の「ルビ」を「自動ではふらない」にすると軽くなるヨ</li>
+    </ul>
+    <p style="margin-top:18px;color:var(--muted)">わかんないことあったら、何回でもここ開いてネ。ヘルプだけに、いつでも「へるぷ」ダカラ…ハイハイ。</p>
+  </div>
+</dialog>
+
 <div id="yure" hidden>
   <div class="yh"><b><i class="ic" data-i="checklist"></i> 表記ゆれ</b><button class="fb" id="yX" title="閉じる"><i class="ic" data-i="x"></i></button></div>
   <div class="yset"><span>るーる</span><select id="ySel"></select><button class="fb txt" id="yEdit">編集</button></div>
@@ -877,7 +1079,7 @@ function isAscii(s){ return s.length === 1 && s.charCodeAt(0) >= 0x20 && s.charC
 const isHK = s => /[｡-ﾟ]/.test(s);
 const isDigit = s => s.length === 1 && s >= '0' && s <= '9';
 function weight(s){ return isNL(s) ? 0 : (isHalf(s) ? 0.5 : 1); }
-function countChars(t){ let n = 0; for(const g of graphemes(t)) n += weight(g.s); return n; }
+function countChars(t){ let n = 0; if(t.indexOf('\uE100') >= 0) t = t.replace(/\uE100([^\uE101\n]*)\uE101/g, (m, inner) => inner.split('|').slice(3).join('|')); for(const g of graphemes(t)) n += weight(g.s); return n; }
 function fmt(n){ return n.toLocaleString(undefined, {maximumFractionDigits:1}); }
 
 /* ---------- 組版（マス目への割り付け） ---------- */
@@ -890,12 +1092,29 @@ function layout(text, o){
   const cells = [];
   let line = 0, col = 0, count = 0, hk = 0, prevFull = null;
   const bs = o.bodyStart || 0;
-  for(const g of gs){ if(g.i < bs) continue; count += weight(g.s); if(isHK(g.s)) hk++; }
+  { let inT = -1;
+    for(const g of gs){
+      if(g.s === '\uE100'){ inT = g.i; continue; }
+      if(inT >= 0){ if(g.s === '\uE101'){ if(g.i >= bs){ const tk = parseTok(text.slice(inT + 1, g.i)); count += countChars(tk.cap); } inT = -1; } else if(g.s === '\n') inT = -1; continue; }
+      if(g.i < bs) continue; count += weight(g.s); if(isHK(g.s)) hk++;
+    } }
+  let imgNo = 0; const blocks = [];
   const newLine = () => { line++; col = 0; prevFull = null; };
   let k = 0;
   while(k < gs.length){
     const g = gs[k];
     if(isNL(g.s)){ cells.push({i:g.i, s:g.s, line, col, w:0, nl:true}); newLine(); k++; continue; }
+    if(g.s === '\uE100'){
+      let e = k + 1; while(e < gs.length && gs[e].s !== '\uE101' && !isNL(gs[e].s)) e++;
+      if(e < gs.length && gs[e].s === '\uE101'){
+        if(col > EPS) newLine();
+        const tok = text.slice(g.i, gs[e].i + 1), tk = parseTok(tok.slice(1, -1));
+        tk.no = imgNo++;
+        const c = {i:g.i, s:tok, line, col:0, w:cols, img:tk, rows:tk.rows};
+        cells.push(c); blocks.push(c);
+        line += tk.rows - 1; col = cols; prevFull = null; k = e + 1; continue;
+      }
+    }
     if(isHalf(g.s)){
       if(g.s === ' '){
         if(col + hw > cols + EPS) newLine();
@@ -934,13 +1153,14 @@ function layout(text, o){
   }
   const byLine = [];
   for(const c of cells){ (byLine[c.line] || (byLine[c.line] = [])).push(c); }
+  for(const c of blocks){ for(let l = c.line + 1; l < c.line + c.rows; l++){ (byLine[l] || (byLine[l] = [])).unshift(c); } }
   const used = text.length ? (col < EPS ? line : line + 1) : 0;
   let bodyLine = line + (col > EPS ? 1 : 0);
   if(bs <= 0) bodyLine = 0;
   else { for(const c of cells){ if(c.i >= bs){ bodyLine = c.line; break; } } }
   for(const c of cells){ if(c.i < bs) c.memo = true; }
   const bodyUsed = Math.max(0, used - bodyLine);
-  return {cells, byLine, endLine:line, endCol:col, len:text.length, count, hk, used, bodyLine, bodyUsed};
+  return {cells, byLine, endLine:line, endCol:col, len:text.length, count, hk, used, bodyLine, bodyUsed, blocks};
 }
 const isGK = () => S.lines === 'genkou';
 let M = {has:false, bodyStart:0, w:0, l:0};
@@ -1267,9 +1487,11 @@ function drawChars(text, v, fpx){
     const sz = !v ? 'width:'+span+'px' : 'height:'+span+'px';
     out.push('<span class="'+cls(g.line, g.txt, g.a, g.b)+' hw" style="left:'+p[0]+'px;top:'+p[1]+'px;'+sz+tf+'">'+esc(g.txt)+'</span>');
   };
+  const ib = [];
   for(const c of L.cells){
     if(atStart){ head = isHeadAt(text, c.i); atStart = false; }
     if(c.nl){ flush(); atStart = true; continue; }
+    if(c.img){ flush(); ib.push(blockHTML(c)); continue; }
     if(c.half && S.pair){
       if(c.sp){ flush(); continue; }
       if(grp && grp.line === c.line && Math.abs(grp.end - c.col) < EPS){ grp.txt += c.s; grp.end = c.col + c.w; grp.b = c.i + c.s.length; grp.n++; }
@@ -1288,6 +1510,7 @@ function drawChars(text, v, fpx){
   }
   flush();
   chL.innerHTML = out.join('');
+  $('#imgL').innerHTML = ib.join('');
 }
 
 function updateCaret(scroll){
@@ -1298,6 +1521,7 @@ function updateCaret(scroll){
   if(s !== e){
     for(let k = lowerBound(s); k < L.cells.length && L.cells[k].i < e; k++){
       const c = L.cells[k]; if(c.nl) continue;
+      if(c.img){ const r = blockRect(c); h += '<i style="left:'+r.x+'px;top:'+r.y+'px;width:'+r.w+'px;height:'+r.h+'px"></i>'; continue; }
       const p = pos(c.line, c.col), w = c.w * cs;
       h += !S.vert
         ? '<i style="left:'+p[0]+'px;top:'+p[1]+'px;width:'+w+'px;height:'+cs+'px"></i>'
@@ -1636,6 +1860,336 @@ function kitchenSVG(left, color){
   t += '<line x1="34" y1="34" x2="'+n[0].toFixed(1)+'" y2="'+n[1].toFixed(1)+'" stroke="var(--uiink)" stroke-width="2.2" stroke-linecap="round"/><circle cx="34" cy="34" r="3.5" fill="var(--uiink)"/>';
   return t;
 }
+
+/* ---------- 画像の目印 ---------- */
+const TOK_RE = /([^\n]*)/g;
+const isImgFile = f => f && (/^image\//.test(f.type) || /\.(png|jpe?g|gif|webp|bmp)$/i.test(f.name || ''));
+function parseTok(inner){
+  const p = inner.split('|');
+  return {id:p[0] || '', rows:Math.max(1, Math.min(40, parseInt(p[1], 10) || 4)), fn:p[2] || '', cap:p.slice(3).join('|')};
+}
+const cleanTxt = t => String(t || '').replace(/[\n\r]/g, '').replace(/\|/g, '｜');
+const mkTok = tk => '' + tk.id + '|' + tk.rows + '|' + cleanTxt(tk.fn) + '|' + cleanTxt(tk.cap) + '';
+const noStr = n => String(n).padStart(2, '0');
+function tokCountBefore(text, a){ let n = 0; TOK_RE.lastIndex = 0; let m; while((m = TOK_RE.exec(text)) && m.index < a) n++; TOK_RE.lastIndex = 0; return n; }
+const imgMarker = (no, tk) => '［画像' + noStr(no) + '／' + tk.fn + (tk.cap ? '／' + tk.cap : '') + '］';
+function tokToText(t, no0){ let n = no0 || 0; return t.replace(TOK_RE, (m, inner) => imgMarker(n++, parseTok(inner))); }
+const THUMB = {};
+let thumbT = 0;
+function needThumb(id){
+  if(THUMB[id] !== undefined) return;
+  THUMB[id] = 'loading';
+  idbGet(id).then(v => { THUMB[id] = v ? v.thumb : 'missing'; clearTimeout(thumbT); thumbT = setTimeout(() => render(), 30); });
+}
+function blockRect(c){
+  const a = pos(c.line, 0), b = pos(c.line + c.rows - 1, Math.max(0, Math.ceil(c.w) - 1));
+  const x0 = Math.min(a[0], b[0]), y0 = Math.min(a[1], b[1]), x1 = Math.max(a[0], b[0]) + cs, y1 = Math.max(a[1], b[1]) + cs;
+  return {x:Math.round(x0 + 1), y:Math.round(y0 + 1), w:Math.round(x1 - x0 - 2), h:Math.round(y1 - y0 - 2)};
+}
+function blockHTML(c){
+  const tk = c.img, r = blockRect(c);
+  needThumb(tk.id);
+  const th = THUMB[tk.id];
+  const im = th && th !== 'loading' && th !== 'missing' ? '<img src="' + th + '" alt="">' : th === 'missing' ? '<span class="ibmiss">画像が見つからない</span>' : '';
+  return '<div class="imgb' + (S.vert ? ' v' : '') + (IE.i === c.i && !$('#imged').hidden ? ' sel' : '') + '" data-i="' + c.i + '" style="left:' + r.x + 'px;top:' + r.y + 'px;width:' + r.w + 'px;height:' + r.h + 'px">'
+    + '<div class="ibt">' + im + '</div><div class="ibm"><span class="ibn">' + noStr(tk.no) + '</span><span class="ibf">' + esc(tk.fn) + '</span><div class="ibc">' + (tk.cap ? esc(tk.cap) : '<i>キャプションなし</i>') + '</div></div><div class="ibz" title="ドラッグで大きさ"></div></div>';
+}
+/* IndexedDB */
+let idbP = null;
+function idb(){ return idbP || (idbP = new Promise((res, rej) => { const r = indexedDB.open('mojikazoe-img', 1); r.onupgradeneeded = () => r.result.createObjectStore('img'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); })); }
+async function idbGet(id){ try{ const db = await idb(); return await new Promise(res => { const q = db.transaction('img').objectStore('img').get(id); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); }catch(err){ return null; } }
+async function idbPut(id, v){ const db = await idb(); return new Promise((res, rej) => { const t = db.transaction('img', 'readwrite'); t.objectStore('img').put(v, id); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); }
+async function idbKeys(){ try{ const db = await idb(); return await new Promise(res => { const q = db.transaction('img').objectStore('img').getAllKeys(); q.onsuccess = () => res(q.result || []); q.onerror = () => res([]); }); }catch(err){ return []; } }
+async function idbDel(id){ try{ const db = await idb(); db.transaction('img', 'readwrite').objectStore('img').delete(id); }catch(err){} }
+function usedImgIds(){
+  const set = new Set(), add = t => { TOK_RE.lastIndex = 0; let m; while((m = TOK_RE.exec(t || ''))) set.add(parseTok(m[1]).id); TOK_RE.lastIndex = 0; };
+  add(ta.value); DOCS.docs.forEach(d => add(d.text)); DOCS.trash.forEach(d => add(d.text));
+  return set;
+}
+setTimeout(async () => { const used = usedImgIds(); for(const k of await idbKeys()) if(!used.has(k)) idbDel(k); }, 4000);
+/* 縮める */
+async function shrinkImage(file){
+  const url = URL.createObjectURL(file);
+  let img;
+  try{ img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; }); }
+  finally{ setTimeout(() => URL.revokeObjectURL(url), 1000); }
+  const W = img.naturalWidth, H = img.naturalHeight, sc = Math.min(1, 1600 / Math.max(W, H));
+  const w = Math.max(1, Math.round(W * sc)), h = Math.max(1, Math.round(H * sc));
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const cx = cv.getContext('2d');
+  const png = file.type === 'image/png' || file.type === 'image/gif' || /\.(png|gif)$/i.test(file.name || '');
+  if(!png){ cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); }
+  cx.drawImage(img, 0, 0, w, h);
+  let type = png ? 'image/png' : 'image/jpeg';
+  let blob = await new Promise(r => cv.toBlob(r, type, .85));
+  if(png && blob && blob.size > 900000){
+    cx.globalCompositeOperation = 'destination-over'; cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h);
+    type = 'image/jpeg'; blob = await new Promise(r => cv.toBlob(r, type, .85));
+  }
+  const ts = Math.min(1, 360 / Math.max(w, h)), tc = document.createElement('canvas');
+  tc.width = Math.max(1, Math.round(w * ts)); tc.height = Math.max(1, Math.round(h * ts));
+  const tx = tc.getContext('2d'); tx.fillStyle = '#fff'; tx.fillRect(0, 0, tc.width, tc.height); tx.drawImage(cv, 0, 0, tc.width, tc.height);
+  return {blob, type, w, h, thumb:tc.toDataURL('image/jpeg', .8)};
+}
+const defRows = () => Math.max(2, Math.min(8, Math.round(ER() / 10) || 4));
+async function insertImages(files){
+  files = [...files].filter(isImgFile);
+  if(!files.length) return;
+  toast('画像を入れてるヨ…');
+  const toks = [];
+  for(const f of files){
+    try{
+      const r = await shrinkImage(f);
+      const id = 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      const fn = cleanTxt((f.name || 'image').split(/[\\/]/).pop()) || 'image';
+      await idbPut(id, {blob:r.blob, type:r.type, w:r.w, h:r.h, thumb:r.thumb, fn});
+      THUMB[id] = r.thumb;
+      toks.push(mkTok({id, rows:defRows(), fn, cap:''}));
+    }catch(err){ toast('「' + (f.name || '画像') + '」は読めなかった'); }
+  }
+  if(!toks.length) return;
+  focusTA();
+  const v = ta.value, s = ta.selectionStart, e = ta.selectionEnd;
+  const pre = s > 0 && v[s - 1] !== '\n' ? '\n' : '', post = e < v.length && v[e] === '\n' ? '' : '\n';
+  document.execCommand('insertText', false, pre + toks.join('\n') + post);
+  toast('画像の目印を ' + toks.length + 'こ 入れたヨ');
+}
+$('#bImg').onclick = () => { closeDrawer(); $('#ifile').click(); };
+$('#ifile').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; insertImages(fs); };
+scroller.addEventListener('dragover', e => { if(e.dataTransfer && [...e.dataTransfer.types].includes('Files')){ e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; paper.classList.add('dropok'); } });
+scroller.addEventListener('dragleave', e => { if(!scroller.contains(e.relatedTarget)) paper.classList.remove('dropok'); });
+scroller.addEventListener('drop', e => {
+  paper.classList.remove('dropok');
+  if(!e.dataTransfer || !e.dataTransfer.files || !e.dataTransfer.files.length) return;
+  e.preventDefault();
+  const fs = [...e.dataTransfer.files].filter(isImgFile);
+  if(!fs.length){ toast('画像のファイルをドロップしてネ'); return; }
+  try{ const b = hit(e); ta.setSelectionRange(b, b); }catch(err){}
+  insertImages(fs);
+});
+/* 目印をまるごと消す・飛ばす */
+function tokRangeAt(v, i){
+  const a = v.lastIndexOf('', i), b = v.indexOf('', a);
+  if(a < 0 || b < 0 || i < a || i > b + 1) return null;
+  if(v.slice(a, b).includes('\n')) return null;
+  return [a, b + 1];
+}
+ta.addEventListener('keydown', e => {
+  if(e.isComposing || e.keyCode === 229) return;
+  const v = ta.value, s = ta.selectionStart, en = ta.selectionEnd, k = e.key;
+  if(k === 'Backspace' || k === 'Delete'){
+    let a = s, b = en;
+    if(s === en){
+      if(k === 'Backspace' && v[s - 1] === ''){ const r = tokRangeAt(v, s - 1); if(!r) return; [a, b] = r; }
+      else if(k === 'Delete' && v[s] === ''){ const r = tokRangeAt(v, s); if(!r) return; [a, b] = r; }
+      else return;
+      if((a === 0 || v[a - 1] === '\n') && v[b] === '\n') b++;
+    } else {
+      const ra = v[a] !== '' ? tokRangeAt(v, a) : null, rb = tokRangeAt(v, b - 1);
+      if(ra && ra[0] < a) a = ra[0];
+      if(rb && rb[1] > b) b = rb[1];
+      if(a === s && b === en) return;
+    }
+    e.preventDefault(); hideImgEd();
+    ta.setSelectionRange(a, b); document.execCommand('delete');
+    return;
+  }
+  if(!S.vert && (k === 'ArrowLeft' || k === 'ArrowRight') && !e.altKey && !e.ctrlKey && !e.metaKey){
+    const f = ta.selectionDirection === 'backward' ? s : en, anc = f === s ? en : s;
+    let t = null;
+    if(k === 'ArrowLeft' && v[f - 1] === ''){ const r = tokRangeAt(v, f - 1); if(r) t = r[0]; }
+    if(k === 'ArrowRight' && v[f] === ''){ const r = tokRangeAt(v, f); if(r) t = r[1]; }
+    if(t === null || (!e.shiftKey && s !== en)) return;
+    e.preventDefault();
+    if(e.shiftKey){ if(t < anc) ta.setSelectionRange(t, anc, 'backward'); else ta.setSelectionRange(anc, t, 'forward'); }
+    else ta.setSelectionRange(t, t);
+    updateCaret(true);
+  }
+});
+/* 目印の編集 */
+const IE = {i:-1};
+function curTokAt(i){ const v = ta.value; if(v[i] !== '') return null; const b = v.indexOf('', i); if(b < 0) return null; return {a:i, b:b + 1, tk:parseTok(v.slice(i + 1, b))}; }
+function setTok(i, tk){
+  const t = curTokAt(i); if(!t) return;
+  const nt = mkTok(tk); if(nt === ta.value.slice(t.a, t.b)) return;
+  focusTA(false);
+  ta.setSelectionRange(t.a, t.b); document.execCommand('insertText', false, nt);
+  ta.setSelectionRange(t.a, t.a);
+}
+function tokNo(i){ return L && L.blocks ? (L.blocks.find(c => c.i === i) || {img:{no:0}}).img.no : 0; }
+function showImgEd(i, el){
+  const t = curTokAt(i); if(!t) return;
+  IE.i = i;
+  const ed = $('#imged');
+  $('#ieNo').textContent = noStr(tokNo(i)); $('#ieFn').textContent = t.tk.fn; $('#ieFn').title = t.tk.fn;
+  $('#ieCap').value = t.tk.cap; $('#ieRows').textContent = t.tk.rows; $('#ieUnit').textContent = S.vert ? '列' : '行';
+  ed.hidden = false;
+  const r = el.getBoundingClientRect(), W = ed.offsetWidth, H = ed.offsetHeight;
+  let x = Math.min(window.innerWidth - W - 8, Math.max(8, r.left + 12)), y = r.bottom + 6;
+  if(y + H > window.innerHeight - 8) y = Math.max(8, r.top - H - 6);
+  ed.style.left = x + 'px'; ed.style.top = y + 'px';
+  document.querySelectorAll('.imgb.sel').forEach(b => b.classList.remove('sel')); el.classList.add('sel');
+}
+function commitCap(){
+  if(IE.i < 0 || $('#imged').hidden) return;
+  const t = curTokAt(IE.i); if(!t) return;
+  const cap = cleanTxt($('#ieCap').value);
+  if(cap !== t.tk.cap){ t.tk.cap = cap; setTok(IE.i, t.tk); }
+}
+function hideImgEd(){ const ed = $('#imged'); if(ed.hidden) return; commitCap(); ed.hidden = true; IE.i = -1; document.querySelectorAll('.imgb.sel').forEach(b => b.classList.remove('sel')); }
+$('#ieCap').addEventListener('keydown', e => { e.stopPropagation(); if(e.isComposing || e.keyCode === 229) return; if(e.key === 'Enter'){ e.preventDefault(); hideImgEd(); focusTA(); } else if(e.key === 'Escape'){ $('#ieCap').value = (curTokAt(IE.i) || {tk:{cap:''}}).tk.cap; hideImgEd(); focusTA(); } });
+$('#ieCap').addEventListener('blur', () => setTimeout(commitCap, 0));
+$('#ieX').onclick = () => { hideImgEd(); focusTA(); };
+const stepRows = d => { commitCap(); const t = curTokAt(IE.i); if(!t) return; t.tk.rows = Math.max(1, Math.min(40, t.tk.rows + d)); setTok(IE.i, t.tk); $('#ieRows').textContent = t.tk.rows; };
+$('#ieMinus').onclick = () => stepRows(-1);
+$('#iePlus').onclick = () => stepRows(1);
+$('#ieDel').onclick = () => {
+  const t = curTokAt(IE.i); if(!t) return;
+  $('#imged').hidden = true; IE.i = -1;
+  const v = ta.value; let a = t.a, b = t.b;
+  if((a === 0 || v[a - 1] === '\n') && v[b] === '\n') b++;
+  focusTA(false); ta.setSelectionRange(a, b); document.execCommand('delete');
+  toast('目印を消したヨ（Ctrl+Z で戻せる）');
+};
+$('#ieView').onclick = async () => {
+  const t = curTokAt(IE.i); if(!t) return;
+  const v = await idbGet(t.tk.id); if(!v){ toast('画像が見つからなかった'); return; }
+  const u = URL.createObjectURL(v.blob), iv = $('#imgView');
+  $('#imgViewI').src = u; $('#imgViewC').textContent = '画像' + noStr(tokNo(IE.i)) + '／' + t.tk.fn + (t.tk.cap ? '／' + t.tk.cap : '') + '（' + v.w + '×' + v.h + '）';
+  iv.hidden = false; iv.onclick = () => { iv.hidden = true; URL.revokeObjectURL(u); };
+};
+document.addEventListener('pointerdown', e => { const ed = $('#imged'); if(!ed.hidden && !ed.contains(e.target) && !e.target.closest('.imgb')) hideImgEd(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('#imgView').hidden) $('#imgView').click(); });
+$('#imgL').addEventListener('pointerdown', e => {
+  const el = e.target.closest('.imgb'); if(!el) return;
+  e.stopPropagation(); e.preventDefault();
+  const i = +el.dataset.i;
+  if(e.target.classList.contains('ibz')){
+    const t = curTokAt(i); if(!t) return;
+    const pitch = G.gk ? G.gk.P : (G.LP || cs), x0 = e.clientX, y0 = e.clientY, r0 = t.tk.rows;
+    const st0 = {l:parseFloat(el.style.left), w:parseFloat(el.style.width), h:parseFloat(el.style.height)};
+    let rows = r0;
+    const mv = ev => {
+      const d = S.vert ? (x0 - ev.clientX) : (ev.clientY - y0);
+      rows = Math.max(1, Math.min(40, r0 + Math.round(d / pitch)));
+      const dd = (rows - r0) * pitch;
+      if(S.vert){ el.style.width = (st0.w + dd) + 'px'; el.style.left = (st0.l - dd) + 'px'; } else el.style.height = (st0.h + dd) + 'px';
+    };
+    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); if(rows !== r0){ t.tk.rows = rows; setTok(i, t.tk); } else render(); };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up);
+    return;
+  }
+  ta.setSelectionRange(i, i); updateCaret(false);
+  showImgEd(i, el);
+});
+/* 書き出し：md + zip、Word */
+const CRCT = (() => { const t = new Uint32Array(256); for(let n = 0; n < 256; n++){ let c = n; for(let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u){ let c = 0xFFFFFFFF; for(let i = 0; i < u.length; i++) c = CRCT[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function makeZip(files, mime){
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  for(const f of files){
+    const nm = enc.encode(f.name), d = typeof f.data === 'string' ? enc.encode(f.data) : f.data, crc = crc32(d);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(12, 0x21, true);
+    h.setUint32(14, crc, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, nm.length, true);
+    parts.push(new Uint8Array(h.buffer), nm, d);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(14, 0x21, true);
+    c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+    cen.push(new Uint8Array(c.buffer), nm);
+    off += 30 + nm.length + d.length;
+  }
+  let cl = 0; cen.forEach(x => cl += x.length);
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cl, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], {type:mime || 'application/zip'});
+}
+function saveBlob(blob, name){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+const safeName = t => String(t || 'image').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 60);
+const imgExt = type => type === 'image/png' ? 'png' : 'jpg';
+async function exportMdZip(raw, no0){
+  let n = no0, t = raw;
+  const want = [];
+  TOK_RE.lastIndex = 0;
+  t = t.replace(TOK_RE, (m, inner) => { const tk = parseTok(inner), no = n++; want.push({tk, no}); return '' + (want.length - 1) + ''; });
+  if(S.head === '・') t = t.split('\n').map(p => p.startsWith('・') ? '## ' + p.slice(1).trim() : p).join('\n');
+  const files = [], names = [];
+  for(const w of want){
+    const v = await idbGet(w.tk.id);
+    const nm = v ? 'images/' + noStr(w.no) + '_' + safeName(w.tk.fn.replace(/\.[^.]*$/, '')) + '.' + imgExt(v.type) : '';
+    if(v) files.push({name:nm, data:new Uint8Array(await v.blob.arrayBuffer())});
+    names.push(nm);
+  }
+  t = t.replace(/(\d+)/g, (m, k) => { const w = want[+k], nm = names[+k]; return (nm ? '![' + (w.tk.cap || '画像' + noStr(w.no)) + '](' + nm + ')\n' : '') + imgMarker(w.no, w.tk); });
+  const base = fileBase();
+  files.unshift({name:base + '.md', data:t});
+  saveBlob(makeZip(files), base + '.zip');
+  toast('md と画像 ' + (files.length - 1) + '枚を zip にまとめたヨ');
+}
+const xesc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F-]/g, '');
+async function exportDocx(raw, no0){
+  const lines = raw.split('\n'), media = [], body = [];
+  let n = no0, pid = 1;
+  const para = (t, jc) => '<w:p>' + (jc ? '<w:pPr><w:jc w:val="' + jc + '"/></w:pPr>' : '') + (t ? '<w:r><w:t xml:space="preserve">' + xesc(t) + '</w:t></w:r>' : '') + '</w:p>';
+  for(const ln of lines){
+    const m = /^([^\n]*)$/.exec(ln);
+    if(!m){ let k = n; const t = ln.replace(TOK_RE, (mm, inner) => imgMarker(k++, parseTok(inner))); n = k; TOK_RE.lastIndex = 0; body.push(para(t)); continue; }
+    const tk = parseTok(m[1]), no = n++, v = await idbGet(tk.id);
+    if(v){
+      const rid = 'rIdImg' + media.length, file = 'image' + noStr(no) + '.' + imgExt(v.type);
+      media.push({rid, file, data:new Uint8Array(await v.blob.arrayBuffer())});
+      const maxW = S.vert ? 4320000 : 5400000, maxH = S.vert ? 5400000 : 4320000;
+      let cx = maxW, cy = Math.round(maxW * v.h / v.w);
+      if(cy > maxH){ cy = maxH; cx = Math.round(maxH * v.w / v.h); }
+      const id = pid++;
+      body.push('<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="' + cx + '" cy="' + cy + '"/><wp:docPr id="' + id + '" name="画像' + noStr(no) + '"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="' + id + '" name="' + xesc(file) + '"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="' + rid + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>');
+    }
+    body.push(para(imgMarker(no, tk), 'center'));
+  }
+  const sect = '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1701" w:right="1701" w:bottom="1701" w:left="1701" w:header="851" w:footer="992" w:gutter="0"/>' + (S.vert ? '<w:textDirection w:val="tbRl"/>' : '') + '</w:sectPr>';
+  const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>' + body.join('') + sect + '</w:body></w:document>';
+  const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="游明朝" w:eastAsia="游明朝" w:hAnsi="游明朝" w:cs="Times New Roman"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:lang w:val="en-US" w:eastAsia="ja-JP"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="360" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>';
+  const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' + media.map(m => '<Relationship Id="' + m.rid + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/' + m.file + '"/>').join('') + '</Relationships>';
+  const ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+  const root = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  const files = [{name:'[Content_Types].xml', data:ct}, {name:'_rels/.rels', data:root}, {name:'word/document.xml', data:doc}, {name:'word/styles.xml', data:styles}, {name:'word/_rels/document.xml.rels', data:rels}];
+  media.forEach(m => files.push({name:'word/media/' + m.file, data:m.data}));
+  saveBlob(makeZip(files, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'), fileBase() + '.docx');
+  toast('Word で書き出したヨ' + (media.length ? '（画像 ' + media.length + '枚）' : ''));
+}
+/* まるごと保存に画像も */
+const blobToDataURL = b => new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(''); r.readAsDataURL(b); });
+async function imgsForBackup(){
+  const out = {};
+  for(const id of usedImgIds()){ const v = await idbGet(id); if(v) out[id] = {type:v.type, w:v.w, h:v.h, fn:v.fn, thumb:v.thumb, data:await blobToDataURL(v.blob)}; }
+  return out;
+}
+async function restoreImgs(im){
+  if(!im || typeof im !== 'object') return;
+  for(const id in im){
+    try{ const x = im[id]; const blob = await (await fetch(x.data)).blob(); await idbPut(id, {blob, type:x.type, w:x.w, h:x.h, fn:x.fn, thumb:x.thumb}); THUMB[id] = x.thumb; }catch(err){}
+  }
+  render();
+}
+/* ---------- 使い方 ---------- */
+const helpDlg = $('#helpDlg');
+$('#bHelp').onclick = () => { closeDrawer(); const hh = $('#helpHint'); if(hh) hh.remove(); try{ localStorage.setItem('mojikazoe-help', '1'); }catch(err){} helpDlg.showModal ? helpDlg.showModal() : helpDlg.setAttribute('open', ''); };
+$('#helpX').onclick = () => helpDlg.close ? helpDlg.close() : helpDlg.removeAttribute('open');
+helpDlg.addEventListener('click', e => { if(e.target === helpDlg) $('#helpX').click(); const a = e.target.closest('.toc a'); if(a){ e.preventDefault(); const t = helpDlg.querySelector(a.getAttribute('href')); if(t) t.scrollIntoView({behavior:'smooth', block:'start'}); } });
+setTimeout(() => {
+  let seen = '1'; try{ seen = localStorage.getItem('mojikazoe-help'); }catch(err){}
+  if(seen) return;
+  try{ localStorage.setItem('mojikazoe-help', '1'); }catch(err){}
+  const b = $('#bHelp'), r = b.getBoundingClientRect();
+  if(!r.width) return;
+  const d = document.createElement('div'); d.id = 'helpHint'; d.textContent = '使い方はここダカラ';
+  document.body.appendChild(d);
+  d.style.top = (r.bottom + 8) + 'px'; d.style.left = Math.max(8, r.right - d.offsetWidth + 6) + 'px';
+  setTimeout(() => { d.style.opacity = 0; setTimeout(() => d.remove(), 400); }, 6000);
+}, 900);
 function updateStats(text){
   if(typeof poTrack === 'function') poTrack(L.count);
   const fmS = S.statsStyle === 'lcd' ? numS : fmt;
@@ -1699,7 +2253,7 @@ $('#secs').addEventListener('click', e => {
 
 
 /* ---------- あいこん ---------- */
-const ICONS = {"menu-2": "<path d=\"M4 6l16 0\" /> <path d=\"M4 12l16 0\" /> <path d=\"M4 18l16 0\" />", "text-direction-ltr": "<path d=\"M5 19h14\" /> <path d=\"M17 21l2 -2l-2 -2\" /> <path d=\"M16 4h-6.5a3.5 3.5 0 0 0 0 7h.5\" /> <path d=\"M14 15v-11\" /> <path d=\"M10 15v-11\" />", "text-orientation": "<path d=\"M9 15l-5 -5c-1.367 -1.367 -1.367 -3.633 0 -5s3.633 -1.367 5 0l5 5\" /> <path d=\"M5.5 11.5l5 -5\" /> <path d=\"M21 12l-9 9\" /> <path d=\"M21 12v4\" /> <path d=\"M21 12h-4\" />", "focus-centered": "<path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M4 8v-2a2 2 0 0 1 2 -2h2\" /> <path d=\"M4 16v2a2 2 0 0 0 2 2h2\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v2\" /> <path d=\"M16 20h2a2 2 0 0 0 2 -2v-2\" />", "layout-sidebar-right": "<path d=\"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" /> <path d=\"M15 4l0 16\" />", "settings": "<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />", "folder-open": "<path d=\"M5 19l2.757 -7.351a1 1 0 0 1 .936 -.649h12.307a1 1 0 0 1 .986 1.164l-.996 5.211a2 2 0 0 1 -1.964 1.625h-14.026a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2h4l3 3h7a2 2 0 0 1 2 2v2\" />", "file-download": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M12 17v-6\" /> <path d=\"M9.5 14.5l2.5 2.5l2.5 -2.5\" />", "markdown": "<path d=\"M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10\" /> <path d=\"M7 15v-6l2 2l2 -2v6\" /> <path d=\"M14 13l2 2l2 -2m-2 2v-6\" />", "file-plus": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M12 11l0 6\" /> <path d=\"M9 14l6 0\" />", "select": "<path d=\"M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14\" /> <path d=\"M9 11l3 3l3 -3\" />", "select-all": "<path d=\"M8 9a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1l0 -6\" /> <path d=\"M12 20v.01\" /> <path d=\"M16 20v.01\" /> <path d=\"M8 20v.01\" /> <path d=\"M4 20v.01\" /> <path d=\"M4 16v.01\" /> <path d=\"M4 12v.01\" /> <path d=\"M4 8v.01\" /> <path d=\"M4 4v.01\" /> <path d=\"M8 4v.01\" /> <path d=\"M12 4v.01\" /> <path d=\"M16 4v.01\" /> <path d=\"M20 4v.01\" /> <path d=\"M20 8v.01\" /> <path d=\"M20 12v.01\" /> <path d=\"M20 16v.01\" /> <path d=\"M20 20v.01\" />", "copy": "<path d=\"M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666\" /> <path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\" />", "scissors": "<path d=\"M3 7a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M3 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M8.6 8.6l10.4 10.4\" /> <path d=\"M8.6 15.4l10.4 -10.4\" />", "clipboard": "<path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\" /> <path d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2\" />", "language-hiragana": "<path d=\"M4 5h7\" /> <path d=\"M7 4c0 4.846 0 7 .5 8\" /> <path d=\"M10 8.5c0 2.286 -2 4.5 -3.5 4.5s-2.5 -1.135 -2.5 -2c0 -2 1 -3 3 -3s5 .57 5 2.857c0 1.524 -.667 2.571 -2 3.143\" /> <path d=\"M12 20l4 -9l4 9\" /> <path d=\"M19.1 18h-6.2\" />", "letter-case": "<path d=\"M14 15.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0\" /> <path d=\"M3 19v-10.5a3.5 3.5 0 0 1 7 0v10.5\" /> <path d=\"M3 13h7\" /> <path d=\"M21 12v7\" />", "letter-case-toggle": "<path d=\"M3 15.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0\" /> <path d=\"M14 19v-10.5a3.5 3.5 0 0 1 7 0v10.5\" /> <path d=\"M14 13h7\" /> <path d=\"M10 12v7\" />", "clipboard-text": "<path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\" /> <path d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2\" /> <path d=\"M9 12h6\" /> <path d=\"M9 16h6\" />", "file": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" />", "pencil": "<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M13.5 6.5l4 4\" />", "target": "<path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0\" /> <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />", "list-numbers": "<path d=\"M11 6h9\" /> <path d=\"M11 12h9\" /> <path d=\"M12 18h8\" /> <path d=\"M4 16a2 2 0 1 1 4 0c0 .591 -.5 1 -1 1.5l-3 2.5h4\" /> <path d=\"M6 10v-6l-2 2\" />", "files": "<path d=\"M15 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2\" /> <path d=\"M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2\" />", "map-pin": "<path d=\"M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" /> <path d=\"M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0\" />", "device-floppy": "<path d=\"M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2\" /> <path d=\"M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M14 4l0 4l-6 0l0 -4\" />", "alert-triangle": "<path d=\"M12 9v4\" /> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0\" /> <path d=\"M12 16h.01\" />", "file-text": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M9 9l1 0\" /> <path d=\"M9 13l6 0\" /> <path d=\"M9 17l6 0\" />", "palette": "<path d=\"M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25\" /> <path d=\"M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />", "layout-grid": "<path d=\"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />", "typography": "<path d=\"M4 20l3 0\" /> <path d=\"M14 20l7 0\" /> <path d=\"M6.9 15l6.9 0\" /> <path d=\"M10.2 6.3l5.8 13.7\" /> <path d=\"M5 20l6 -16l2 0l7 16\" />", "plus": "<path d=\"M12 5l0 14\" /> <path d=\"M5 12l14 0\" />", "minus": "<path d=\"M5 12l14 0\" />", "x": "<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />", "number": "<path d=\"M4 17v-10l7 10v-10\" /> <path d=\"M15 17h5\" /> <path d=\"M15 10a2.5 3 0 1 0 5 0a2.5 3 0 1 0 -5 0\" />", "language": "<path d=\"M9 6.371c0 4.418 -2.239 6.629 -5 6.629\" /> <path d=\"M4 6.371h7\" /> <path d=\"M5 9c0 2.144 2.252 3.908 6 4\" /> <path d=\"M12 20l4 -9l4 9\" /> <path d=\"M19.1 18h-6.2\" /> <path d=\"M6.694 3l.793 .582\" />", "trash": "<path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />", "arrow-back-up": "<path d=\"M9 14l-4 -4l4 -4\" /> <path d=\"M5 10h11a4 4 0 1 1 0 8h-1\" />", "database-export": "<path d=\"M4 6c0 1.657 3.582 3 8 3s8 -1.343 8 -3s-3.582 -3 -8 -3s-8 1.343 -8 3\" /> <path d=\"M4 6v6c0 1.657 3.582 3 8 3c1.118 0 2.183 -.086 3.15 -.241\" /> <path d=\"M20 12v-6\" /> <path d=\"M4 12v6c0 1.657 3.582 3 8 3c.157 0 .312 -.002 .466 -.005\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16l3 3l-3 3\" />", "database-import": "<path d=\"M4 6c0 1.657 3.582 3 8 3s8 -1.343 8 -3s-3.582 -3 -8 -3s-8 1.343 -8 3\" /> <path d=\"M4 6v6c0 1.657 3.582 3 8 3c.856 0 1.68 -.05 2.454 -.144m5.546 -2.856v-6\" /> <path d=\"M4 12v6c0 1.657 3.582 3 8 3c.171 0 .341 -.002 .51 -.006\" /> <path d=\"M19 22v-6\" /> <path d=\"M22 19l-3 -3l-3 3\" />", "gauge": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M13.41 10.59l2.59 -2.59\" /> <path d=\"M7 12a5 5 0 0 1 5 -5\" />", "layout-navbar": "<path d=\"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" /> <path d=\"M4 9l16 0\" />", "search": "<path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" />", "alarm": "<path d=\"M5 13a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M12 10l0 3l2 0\" /> <path d=\"M7 4l-2.75 2\" /> <path d=\"M17 4l2.75 2\" />", "player-play": "<path d=\"M7 4v16l13 -8l-13 -8\" />", "player-pause": "<path d=\"M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" /> <path d=\"M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" />", "player-skip-forward": "<path d=\"M4 5v14l12 -7l-12 -7\" /> <path d=\"M20 5l0 14\" />", "refresh": "<path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" /> <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />", "arrow-up": "<path d=\"M12 5l0 14\" /> <path d=\"M18 11l-6 -6\" /> <path d=\"M6 11l6 -6\" />", "arrow-down": "<path d=\"M12 5l0 14\" /> <path d=\"M18 13l-6 6\" /> <path d=\"M6 13l6 6\" />", "replace": "<path d=\"M3 4a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M15 16a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M21 11v-3a2 2 0 0 0 -2 -2h-6l3 3m0 -6l-3 3\" /> <path d=\"M3 13v3a2 2 0 0 0 2 2h6l-3 -3m0 6l3 -3\" />", "regex": "<path d=\"M6.5 15a2.5 2.5 0 1 1 0 5a2.5 2.5 0 0 1 0 -5\" /> <path d=\"M17 7.875l3 -1.687\" /> <path d=\"M17 7.875v3.375\" /> <path d=\"M17 7.875l-3 -1.687\" /> <path d=\"M17 7.875l3 1.688\" /> <path d=\"M17 4.5v3.375\" /> <path d=\"M17 7.875l-3 1.688\" />", "columns-2": "<path d=\"M3 4a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-16\" /> <path d=\"M12 3v18\" />", "git-compare": "<path d=\"M4 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M16 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M11 6h5a2 2 0 0 1 2 2v8\" /> <path d=\"M14 9l-3 -3l3 -3\" /> <path d=\"M13 18h-5a2 2 0 0 1 -2 -2v-8\" /> <path d=\"M10 15l3 3l-3 3\" />", "arrows-left-right": "<path d=\"M21 17l-18 0\" /> <path d=\"M6 10l-3 -3l3 -3\" /> <path d=\"M3 7l18 0\" /> <path d=\"M18 20l3 -3l-3 -3\" />", "checklist": "<path d=\"M9.615 20h-2.615a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8\" /> <path d=\"M14 19l2 2l4 -4\" /> <path d=\"M9 8h4\" /> <path d=\"M9 12h2\" />"};
+const ICONS = {"menu-2": "<path d=\"M4 6l16 0\" /> <path d=\"M4 12l16 0\" /> <path d=\"M4 18l16 0\" />", "text-direction-ltr": "<path d=\"M5 19h14\" /> <path d=\"M17 21l2 -2l-2 -2\" /> <path d=\"M16 4h-6.5a3.5 3.5 0 0 0 0 7h.5\" /> <path d=\"M14 15v-11\" /> <path d=\"M10 15v-11\" />", "text-orientation": "<path d=\"M9 15l-5 -5c-1.367 -1.367 -1.367 -3.633 0 -5s3.633 -1.367 5 0l5 5\" /> <path d=\"M5.5 11.5l5 -5\" /> <path d=\"M21 12l-9 9\" /> <path d=\"M21 12v4\" /> <path d=\"M21 12h-4\" />", "focus-centered": "<path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M4 8v-2a2 2 0 0 1 2 -2h2\" /> <path d=\"M4 16v2a2 2 0 0 0 2 2h2\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v2\" /> <path d=\"M16 20h2a2 2 0 0 0 2 -2v-2\" />", "layout-sidebar-right": "<path d=\"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" /> <path d=\"M15 4l0 16\" />", "settings": "<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />", "folder-open": "<path d=\"M5 19l2.757 -7.351a1 1 0 0 1 .936 -.649h12.307a1 1 0 0 1 .986 1.164l-.996 5.211a2 2 0 0 1 -1.964 1.625h-14.026a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2h4l3 3h7a2 2 0 0 1 2 2v2\" />", "file-download": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M12 17v-6\" /> <path d=\"M9.5 14.5l2.5 2.5l2.5 -2.5\" />", "markdown": "<path d=\"M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10\" /> <path d=\"M7 15v-6l2 2l2 -2v6\" /> <path d=\"M14 13l2 2l2 -2m-2 2v-6\" />", "file-plus": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M12 11l0 6\" /> <path d=\"M9 14l6 0\" />", "select": "<path d=\"M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14\" /> <path d=\"M9 11l3 3l3 -3\" />", "select-all": "<path d=\"M8 9a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1l0 -6\" /> <path d=\"M12 20v.01\" /> <path d=\"M16 20v.01\" /> <path d=\"M8 20v.01\" /> <path d=\"M4 20v.01\" /> <path d=\"M4 16v.01\" /> <path d=\"M4 12v.01\" /> <path d=\"M4 8v.01\" /> <path d=\"M4 4v.01\" /> <path d=\"M8 4v.01\" /> <path d=\"M12 4v.01\" /> <path d=\"M16 4v.01\" /> <path d=\"M20 4v.01\" /> <path d=\"M20 8v.01\" /> <path d=\"M20 12v.01\" /> <path d=\"M20 16v.01\" /> <path d=\"M20 20v.01\" />", "copy": "<path d=\"M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666\" /> <path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\" />", "scissors": "<path d=\"M3 7a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M3 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M8.6 8.6l10.4 10.4\" /> <path d=\"M8.6 15.4l10.4 -10.4\" />", "clipboard": "<path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\" /> <path d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2\" />", "language-hiragana": "<path d=\"M4 5h7\" /> <path d=\"M7 4c0 4.846 0 7 .5 8\" /> <path d=\"M10 8.5c0 2.286 -2 4.5 -3.5 4.5s-2.5 -1.135 -2.5 -2c0 -2 1 -3 3 -3s5 .57 5 2.857c0 1.524 -.667 2.571 -2 3.143\" /> <path d=\"M12 20l4 -9l4 9\" /> <path d=\"M19.1 18h-6.2\" />", "letter-case": "<path d=\"M14 15.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0\" /> <path d=\"M3 19v-10.5a3.5 3.5 0 0 1 7 0v10.5\" /> <path d=\"M3 13h7\" /> <path d=\"M21 12v7\" />", "letter-case-toggle": "<path d=\"M3 15.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0\" /> <path d=\"M14 19v-10.5a3.5 3.5 0 0 1 7 0v10.5\" /> <path d=\"M14 13h7\" /> <path d=\"M10 12v7\" />", "clipboard-text": "<path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\" /> <path d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2\" /> <path d=\"M9 12h6\" /> <path d=\"M9 16h6\" />", "file": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" />", "pencil": "<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M13.5 6.5l4 4\" />", "target": "<path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0\" /> <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />", "list-numbers": "<path d=\"M11 6h9\" /> <path d=\"M11 12h9\" /> <path d=\"M12 18h8\" /> <path d=\"M4 16a2 2 0 1 1 4 0c0 .591 -.5 1 -1 1.5l-3 2.5h4\" /> <path d=\"M6 10v-6l-2 2\" />", "files": "<path d=\"M15 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2\" /> <path d=\"M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2\" />", "map-pin": "<path d=\"M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" /> <path d=\"M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0\" />", "device-floppy": "<path d=\"M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2\" /> <path d=\"M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M14 4l0 4l-6 0l0 -4\" />", "alert-triangle": "<path d=\"M12 9v4\" /> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0\" /> <path d=\"M12 16h.01\" />", "file-text": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M9 9l1 0\" /> <path d=\"M9 13l6 0\" /> <path d=\"M9 17l6 0\" />", "palette": "<path d=\"M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25\" /> <path d=\"M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />", "layout-grid": "<path d=\"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />", "typography": "<path d=\"M4 20l3 0\" /> <path d=\"M14 20l7 0\" /> <path d=\"M6.9 15l6.9 0\" /> <path d=\"M10.2 6.3l5.8 13.7\" /> <path d=\"M5 20l6 -16l2 0l7 16\" />", "plus": "<path d=\"M12 5l0 14\" /> <path d=\"M5 12l14 0\" />", "minus": "<path d=\"M5 12l14 0\" />", "x": "<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />", "number": "<path d=\"M4 17v-10l7 10v-10\" /> <path d=\"M15 17h5\" /> <path d=\"M15 10a2.5 3 0 1 0 5 0a2.5 3 0 1 0 -5 0\" />", "language": "<path d=\"M9 6.371c0 4.418 -2.239 6.629 -5 6.629\" /> <path d=\"M4 6.371h7\" /> <path d=\"M5 9c0 2.144 2.252 3.908 6 4\" /> <path d=\"M12 20l4 -9l4 9\" /> <path d=\"M19.1 18h-6.2\" /> <path d=\"M6.694 3l.793 .582\" />", "trash": "<path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />", "arrow-back-up": "<path d=\"M9 14l-4 -4l4 -4\" /> <path d=\"M5 10h11a4 4 0 1 1 0 8h-1\" />", "database-export": "<path d=\"M4 6c0 1.657 3.582 3 8 3s8 -1.343 8 -3s-3.582 -3 -8 -3s-8 1.343 -8 3\" /> <path d=\"M4 6v6c0 1.657 3.582 3 8 3c1.118 0 2.183 -.086 3.15 -.241\" /> <path d=\"M20 12v-6\" /> <path d=\"M4 12v6c0 1.657 3.582 3 8 3c.157 0 .312 -.002 .466 -.005\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16l3 3l-3 3\" />", "database-import": "<path d=\"M4 6c0 1.657 3.582 3 8 3s8 -1.343 8 -3s-3.582 -3 -8 -3s-8 1.343 -8 3\" /> <path d=\"M4 6v6c0 1.657 3.582 3 8 3c.856 0 1.68 -.05 2.454 -.144m5.546 -2.856v-6\" /> <path d=\"M4 12v6c0 1.657 3.582 3 8 3c.171 0 .341 -.002 .51 -.006\" /> <path d=\"M19 22v-6\" /> <path d=\"M22 19l-3 -3l-3 3\" />", "gauge": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M13.41 10.59l2.59 -2.59\" /> <path d=\"M7 12a5 5 0 0 1 5 -5\" />", "layout-navbar": "<path d=\"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" /> <path d=\"M4 9l16 0\" />", "search": "<path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" />", "alarm": "<path d=\"M5 13a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M12 10l0 3l2 0\" /> <path d=\"M7 4l-2.75 2\" /> <path d=\"M17 4l2.75 2\" />", "player-play": "<path d=\"M7 4v16l13 -8l-13 -8\" />", "player-pause": "<path d=\"M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" /> <path d=\"M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" />", "player-skip-forward": "<path d=\"M4 5v14l12 -7l-12 -7\" /> <path d=\"M20 5l0 14\" />", "refresh": "<path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" /> <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />", "arrow-up": "<path d=\"M12 5l0 14\" /> <path d=\"M18 11l-6 -6\" /> <path d=\"M6 11l6 -6\" />", "arrow-down": "<path d=\"M12 5l0 14\" /> <path d=\"M18 13l-6 6\" /> <path d=\"M6 13l6 6\" />", "replace": "<path d=\"M3 4a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M15 16a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M21 11v-3a2 2 0 0 0 -2 -2h-6l3 3m0 -6l-3 3\" /> <path d=\"M3 13v3a2 2 0 0 0 2 2h6l-3 -3m0 6l3 -3\" />", "regex": "<path d=\"M6.5 15a2.5 2.5 0 1 1 0 5a2.5 2.5 0 0 1 0 -5\" /> <path d=\"M17 7.875l3 -1.687\" /> <path d=\"M17 7.875v3.375\" /> <path d=\"M17 7.875l-3 -1.687\" /> <path d=\"M17 7.875l3 1.688\" /> <path d=\"M17 4.5v3.375\" /> <path d=\"M17 7.875l-3 1.688\" />", "columns-2": "<path d=\"M3 4a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-16\" /> <path d=\"M12 3v18\" />", "git-compare": "<path d=\"M4 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M16 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M11 6h5a2 2 0 0 1 2 2v8\" /> <path d=\"M14 9l-3 -3l3 -3\" /> <path d=\"M13 18h-5a2 2 0 0 1 -2 -2v-8\" /> <path d=\"M10 15l3 3l-3 3\" />", "arrows-left-right": "<path d=\"M21 17l-18 0\" /> <path d=\"M6 10l-3 -3l3 -3\" /> <path d=\"M3 7l18 0\" /> <path d=\"M18 20l3 -3l-3 -3\" />", "photo-plus": "<path d=\"M15 8h.01\" /> <path d=\"M12.5 21h-6.5a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v6.5\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l4 4\" /> <path d=\"M14 14l1 -1c.67 -.644 1.45 -.824 2.182 -.54\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" />", "photo": "<path d=\"M15 8h.01\" /> <path d=\"M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5\" /> <path d=\"M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3\" />", "file-word": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M9 12l1.333 5l1.667 -4l1.667 4l1.333 -5\" />", "help": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M12 17l0 .01\" /> <path d=\"M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4\" />", "maximize": "<path d=\"M4 8v-2a2 2 0 0 1 2 -2h2\" /> <path d=\"M4 16v2a2 2 0 0 0 2 2h2\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v2\" /> <path d=\"M16 20h2a2 2 0 0 0 2 -2v-2\" />", "checklist": "<path d=\"M9.615 20h-2.615a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8\" /> <path d=\"M14 19l2 2l4 -4\" /> <path d=\"M9 8h4\" /> <path d=\"M9 12h2\" />"};
 function icon(n){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || '') + '</svg>'; }
 document.querySelectorAll('.ic[data-i]').forEach(el => { el.innerHTML = icon(el.dataset.i); });
 
@@ -2514,7 +3068,7 @@ function computeAuto(){
   if(worker && wReady){
     const text = ta.value, lines = [], bases = [];
     let b = 0;
-    for(const line of text.split('\n')){ if(KANJI_RE.test(line)){ lines.push(line); bases.push(b); } b += line.length + 1; }
+    for(const line of text.split('\n')){ if(KANJI_RE.test(line) && line[0] !== '\uE100'){ lines.push(line); bases.push(b); } b += line.length + 1; }
     pending = {id:++reqId, text, bases};
     worker.postMessage({id:reqId, lines});
     return;
@@ -2524,7 +3078,7 @@ function computeAuto(){
   const text = ta.value;
   let base = 0;
   for(const line of text.split('\n')){
-    if(KANJI_RE.test(line)){
+    if(KANJI_RE.test(line) && line[0] !== '\uE100'){
       let off = 0;
       for(const tk of tokenizer.tokenize(line)){
         const sf = tk.surface_form;
@@ -2673,8 +3227,9 @@ function wrapBreaks(){
   }
   return set;
 }
-function exportText(fmt, a, b, wrap){
+function exportText(fmt, a, b, wrap, raw){
   const text = ta.value;
+  if(!raw){ const a0 = a === undefined ? 0 : a; return tokToText(exportText(fmt, a, b, wrap, true), tokCountBefore(text, a0)); }
   if(a === undefined){ a = 0; b = text.length; }
   if(wrap === undefined) wrap = !!S.hardWrap;
   const brk = wrap ? wrapBreaks() : null;
@@ -2725,7 +3280,21 @@ function insertParsed(raw){
   renderRuby(); scheduleSave();
   return pr;
 }
+let lastClipOut = null;
+function clipOut(t, at){ if(t.indexOf('\uE100') < 0){ lastClipOut = null; return t; } lastClipOut = tokToText(t, tokCountBefore(ta.value, at)); return lastClipOut; }
+['copy', 'cut'].forEach(ev => ta.addEventListener(ev, e => {
+  const t = selText(); if(!t || t.indexOf('\uE100') < 0 || !e.clipboardData) return;
+  e.preventDefault(); clip = t;
+  e.clipboardData.setData('text/plain', clipOut(t, ta.selectionStart));
+  try{ e.clipboardData.setData('text/x-mojikazoe', t); }catch(err){}
+  if(ev === 'cut') document.execCommand('delete');
+}));
 ta.addEventListener('paste', e => {
+  const cd = e.clipboardData;
+  if(cd){ let raw = ''; try{ raw = cd.getData('text/x-mojikazoe'); }catch(err){}
+    if(!raw && clip && lastClipOut && cd.getData('text/plain') === lastClipOut) raw = clip;
+    if(raw){ e.preventDefault(); document.execCommand('insertText', false, raw); return; } }
+  if(cd && cd.files && cd.files.length && [...cd.files].some(isImgFile) && !(cd.getData('text/plain') || '').trim()){ e.preventDefault(); insertImages([...cd.files]); return; }
   const t = e.clipboardData && e.clipboardData.getData('text/plain');
   if(!t || !RUBY_RE.test(t)) return;
   RUBY_RE.lastIndex = 0;
@@ -2800,7 +3369,7 @@ let DOCS = {docs:[], active:null, trash:[]};
 const newId = () => 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const SEP1 = /^[ \t　]*(?:-{3,}|－{3,}|―{3,})[ \t　]*$/;
 function autoName(text){
-  const t = (text || '').split('\n').map(x => x.trim()).find(x => x && !SEP1.test(x)) || '';
+  const t = (text || '').replace(TOK_RE, '').split('\n').map(x => x.trim()).find(x => x && !SEP1.test(x)) || '';
   return t.replace(/^[#＃・]+[\s　]*/, '').slice(0, 18) || '無題';
 }
 const pickPer = () => { const o = {}; PER.forEach(k => o[k] = S[k]); return o; };
@@ -2930,9 +3499,10 @@ const closeTrash = () => trashDlg.close ? trashDlg.close() : trashDlg.removeAttr
 $('#trashX').onclick = closeTrash; $('#trashClose').onclick = closeTrash;
 $('#trashEmpty').onclick = () => { if(!DOCS.trash.length) return; if(!confirm('ごみ箱の ' + DOCS.trash.length + 'こを全部消す？もう戻せないヨ')) return; DOCS.trash = []; save(); renderTrash(); };
 /* まるごと保存・読み込み */
-$('#bBackup').onclick = () => {
+$('#bBackup').onclick = async () => {
   closeDrawer(); snapshot();
   const data = {app:'mojikazoe-editor', version:'0.16', exported:new Date().toISOString(), settings:S, active:DOCS.active, docs:DOCS.docs, trash:DOCS.trash};
+  try{ const im = await imgsForBackup(); if(Object.keys(im).length) data.imgs = im; }catch(err){}
   const d = new Date(), z = n => String(n).padStart(2, '0');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], {type:'application/json'}));
@@ -2968,6 +3538,7 @@ $('#impReplace').onclick = () => {
   DOCS = {docs: docs.length ? docs : [cleanDoc({})], active:null, trash:(d.trash || []).slice(0, MAXTRASH).map(cleanDoc)};
   DOCS.active = DOCS.docs[Math.min(activeIdx, DOCS.docs.length - 1)].id;
   if(d.settings){ const keep = pickPer(); Object.assign(S, d.settings); PER.forEach(k => S[k] = keep[k]); applyLook(); }
+  restoreImgs(d.imgs);
   closeImp(); applyDoc(curDoc()); save();
   toast('まるごと入れかえたヨ（たぶ ' + DOCS.docs.length + 'こ）');
 };
@@ -2977,6 +3548,7 @@ $('#impAdd').onclick = () => {
   const room = MAXDOC - DOCS.docs.length;
   const add = d.docs.slice(0, Math.max(0, room)).map(cleanDoc);
   DOCS.docs.push(...add);
+  restoreImgs(d.imgs);
   closeImp(); renderTabs(); save();
   toast(add.length < d.docs.length ? 'たぶ ' + add.length + 'こ 足したヨ（上限で ' + (d.docs.length - add.length) + 'こ 入らなかった）' : 'たぶ ' + add.length + 'こ 足したヨ');
 };
@@ -3279,8 +3851,13 @@ function fileBase(){
   const d = new Date(), z = n => String(n).padStart(2,'0');
   return name + '_' + d.getFullYear() + z(d.getMonth()+1) + z(d.getDate());
 }
-function download(ext){
-  let t = exportText(S.rubyFmt, S.exportMemo === false ? M.bodyStart : 0, ta.value.length);
+async function download(ext){
+  const a0 = S.exportMemo === false ? M.bodyStart : 0, no0 = tokCountBefore(ta.value, a0);
+  if(ext === 'docx') return exportDocx(exportText('none', a0, ta.value.length, false, true), no0);
+  let t = exportText(S.rubyFmt, a0, ta.value.length, undefined, true);
+  if(ext === 'md' && TOK_RE.test(t)){ TOK_RE.lastIndex = 0; return exportMdZip(t, no0); }
+  TOK_RE.lastIndex = 0;
+  t = tokToText(t, no0);
   if(ext === 'md' && S.head === '・') t = t.split('\n').map(p => p.startsWith('・') ? '## ' + p.slice(1).trim() : p).join('\n');
   const blob = new Blob([t], {type:(ext === 'md' ? 'text/markdown' : 'text/plain') + ';charset=utf-8'});
   const a = document.createElement('a');
@@ -3290,6 +3867,7 @@ function download(ext){
 }
 $('#bTxt').onclick = () => { closeDrawer(); download('txt'); };
 $('#bMd').onclick = () => { closeDrawer(); download('md'); };
+$('#bDocx').onclick = () => { closeDrawer(); download('docx'); };
 
 /* ---------- 設定 ---------- */
 const dlg = $('#dlg');
@@ -3387,9 +3965,9 @@ function selText(){ return ta.value.slice(ta.selectionStart, ta.selectionEnd); }
 async function doCopy(cut){
   const t = selText();
   if(!t){ toast('先に範囲を選んでネ'); return; }
-  clip = t;
+  clip = t; const to = clipOut(t, ta.selectionStart);
   let ok = false;
-  try{ if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(t); ok = true; } }catch(err){}
+  try{ if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(to); ok = true; } }catch(err){}
   focusTA();
   if(!ok){ try{ ok = document.execCommand('copy'); }catch(err){} }
   if(cut){ try{ document.execCommand('delete'); }catch(err){} if(selText()) { const s = ta.selectionStart; ta.setRangeText('', s, ta.selectionEnd, 'start'); render(); scheduleSave(); } }
@@ -3405,6 +3983,7 @@ async function doPaste(){
   let t = null;
   try{ if(navigator.clipboard && navigator.clipboard.readText) t = await navigator.clipboard.readText(); }catch(err){}
   if(t === null || t === undefined || t === ''){ t = clip; }
+  else if(clip && t === lastClipOut) t = clip;
   if(!t){ toast('貼り付けるものがない（Ctrl+V も試してネ）'); focusTA(); return; }
   insertParsed(t);
   toast('貼り付け ' + countChars(t).toLocaleString() + ' 字');
