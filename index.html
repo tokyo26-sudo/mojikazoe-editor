@@ -240,13 +240,17 @@ aside.hide{display:none}
 #pomoSide[hidden],#pomoMini[hidden]{display:none!important}
 #stats:not(.side) #pomoSide{display:none!important}
 #stats.side #pomoMini{display:none!important}
-#pomoSide svg{width:44px;height:44px;flex:none;transform:rotate(-90deg)}
+.psring{position:relative;width:68px;height:68px;flex:none}
+#pomoSide svg{width:68px;height:68px;transform:rotate(-90deg)}
+#psTime{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 15px/1 "SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#pomoSide .ptrk2,#pomoSide .parc2{stroke-width:3.5}
 .ptrk2{fill:none;stroke:var(--uiline);stroke-width:5}
 .parc2{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;transition:stroke-dasharray .5s linear}
 #pomoSide.rest .parc2{stroke:#3d8a4f}
 #pomoSide.paused{opacity:.75}
 .psx{flex:1;min-width:0}
-.pst{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.pst{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.pst #psPh{font-weight:700;font-size:15px}
 .pst b{font:600 20px/1 "SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
 .pst span{font-size:12px;color:var(--muted)}
 .psdots{display:inline-flex;gap:3px}.psdots i{width:6px;height:6px;border-radius:50%;border:1.5px solid var(--accent)}.psdots i.f{background:var(--accent)}
@@ -370,10 +374,77 @@ aside{order:3}
 #trashList li .tt b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #trashList li .tt small{color:var(--muted)}
 #trashList li.empty{color:var(--muted);justify-content:center}
+
+/* DSEG 7セグ書体 (c) keshikan, SIL Open Font License 1.1 */
+@font-face{font-family:DSEG7C;src:url(data:font/woff2;base64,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) format('woff2');font-display:block}
+@font-face{font-family:DSEG7M;src:url(data:font/woff2;base64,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) format('woff2');font-display:block}
+@font-face{font-family:DSEG7L;src:url(data:font/woff2;base64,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) format('woff2');font-display:block}
+
+.lq{position:relative;display:inline-block;white-space:pre;line-height:1;font-style:normal}
+.lq .g{color:var(--lgh)}
+.lq .v{position:absolute;right:0;top:0;color:var(--lon)}
+.lcdp{--lbg:#C7CFB0;--lbd:#9AA585;--lon:#22281A;--lgh:rgba(34,40,26,.09);--llb:#4A5440;--lhr:rgba(34,40,26,.18);--lf:DSEG7C;background:var(--lbg);border:1px solid var(--lbd);color:var(--llb)}
+.lcdp{--lonr:#22281A}
+.lcdp.rest,.lcdp.rest[data-c]{--lon:var(--lonr)}
+.lcdp[data-c=B]{--lbg:#1A1A18;--lbd:#1A1A18;--lon:#FF5A3C;--lonr:#3DDC84;--lgh:rgba(255,90,60,.10);--llb:#8E897F;--lhr:rgba(255,255,255,.1)}
+.lcdp[data-c=C]{--lbg:var(--ui);--lbd:var(--uiline);--lon:var(--accent);--lonr:#2f8a52;--lgh:var(--uiline);--llb:var(--muted);--lhr:var(--uiline);--lf:DSEG7M}
+.lcdp[data-c=D]{--lbg:#0B1418;--lbd:#1F3A44;--lon:#50DCFF;--lonr:#7CFFB2;--lgh:rgba(80,220,255,.08);--llb:#5E8A96;--lhr:rgba(80,220,255,.15);--lf:DSEG7L}
+.lcdp .lq{font-family:var(--lf)}
+#gauge{display:none}
+#stats.side.gOn #gauge{display:block}
+#stats.side.gOn #meter{display:none!important}
+#stats.side.st-lcd #pomoSide{display:none!important}
+#lcd{border-radius:14px;padding:10px 12px;font-size:11px;cursor:default}
+#lcd .lr{display:flex;justify-content:space-between;align-items:flex-end;gap:6px;margin-top:6px}
+#lcd .lr:first-child{margin-top:0}
+#lcd .lhr{height:1px;background:var(--lhr);margin:8px 0}
+#lcd .lbar{height:3px;border-radius:2px;background:var(--lhr);margin-top:5px;overflow:hidden}
+#lcd .lbar i{display:block;height:3px;background:var(--lon)}
+#lcd .ltm{cursor:pointer}
+#lcd .ltm[hidden]{display:none}
+#lcd .ldots{letter-spacing:1px}
+#lcd .big .lq{font-size:36px}
+#lcd .lr .lq{font-size:15px}
+#lcd .lt .lq{font-size:22px}
+#lcd .neg{color:var(--lon)}
+#stats.st-lcd:not(.side) #cnt,#stats.st-lcd:not(.side) #rest,#stats.st-lcd:not(.side) #lines,#stats.st-lcd:not(.side) #pages,#stats.st-lcd:not(.side) #pomoMini{font-family:DSEG7C,system-ui,sans-serif;font-weight:normal}
+.gpn{border-radius:14px;padding:8px;background:#141413;color:#D9D3C4}
+.gpn svg{display:block;width:100%;height:auto}
+.gsub{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:11px;color:#9A958A;margin:4px 4px 0}
+.gsub b{font:600 17px/1 "SF Mono",Menlo,Consolas,monospace;color:#EDE8DA;font-variant-numeric:tabular-nums}
+.gsub .over{color:#FF6A55}
+.gvu{background:#2A2824}
+.godo{display:flex;justify-content:center;gap:3px;background:#0E0E0D;padding:6px;border-radius:7px;border:2px solid #3A3833;margin:4px auto 2px;width:max-content;font:500 30px/1 Georgia,"Times New Roman",serif}
+.godo .c{width:.95em;height:1.35em;overflow:hidden;background:#1C1B19;border-radius:3px;position:relative}
+.godo .c.last{background:#E9E4D6}
+.godo .c .stp{position:absolute;left:0;top:0;width:100%;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.godo .c .stp span{display:block;height:1.35em;line-height:1.35em;text-align:center;color:#EDE8DA}
+.godo .c.last .stp span{color:#1C1B19}
+.godo .hf{align-self:flex-end;font-size:14px;color:#9A958A;margin-left:2px;min-width:1.2em}
+.gbar{height:4px;border-radius:2px;background:#2E2C28;margin:6px 4px 2px;overflow:hidden}
+.gbar i{display:block;height:4px;background:#FF5A3C;transition:width .4s}
+#pomoSide.pf-digital .psring,#pomoSide.pf-kitchen .psring{display:none}
+#pomoSide .psdig{display:none}
+#pomoSide.pf-digital .psdig{display:block}
+#pomoSide.pf-digital .lq{font-size:28px}
+#pomoSide.pf-digital{background:var(--lbg);border-color:var(--lbd);color:var(--llb)}
+#pomoSide.pf-digital .psw,#pomoSide.pf-digital .psw b{color:var(--llb)}
+#pomoSide.pf-digital #psPh{color:var(--lon)}
+#pomoSide.pf-digital .psdots i{border-color:var(--lon)}#pomoSide.pf-digital .psdots i.f{background:var(--lon)}
+#pomoSide:not(.pf-digital){background:var(--ui);border-color:var(--uiline)}
+#psK{display:none;width:68px;height:68px}
+#pomoSide.pf-kitchen #psK{display:block}
+#pomo .pdig{display:none;border-radius:12px;padding:16px 10px;margin:4px auto}
+#pomo.pf-digital .pdig{display:block}
+#pomo.pf-digital .pring{display:none}
+#pomo .pdig .lq{font-size:44px}
+#pomo .pkit{display:none;position:absolute;inset:0}
+#pomo.pf-kitchen .pkit{display:block}
+#pomo.pf-kitchen .pring svg:not(.pkit),#pomo.pf-kitchen .ptime{display:none}
 #meter,#meterMini{display:none}
 #stats.meterOn.side #meter{display:block}
 #stats.meterOn.side .plainOnly{display:none!important}
-#stats.meterOn:not(.side) #meterMini{display:inline-flex;align-items:center;gap:6px}
+#stats.meterOn:not(.side):not(.st-lcd) #meterMini{display:inline-flex;align-items:center;gap:6px}
 #meter{background:var(--ui);border:1px solid var(--uiline);border-radius:14px;padding:8px 8px 10px;color:var(--uiink)}
 #meter svg{display:block;width:100%;height:auto;overflow:visible}
 #meter .trk{fill:none;stroke:var(--uiline);stroke-linecap:round}
@@ -397,7 +468,7 @@ aside{order:3}
 .minis{display:flex;justify-content:space-around;gap:4px}
 #meter .minis svg{width:46%}
 #stats.side #meterMini{display:none!important}
-#stats.meterOn:not(.side) #cntW{display:none}
+#stats.meterOn:not(.side):not(.st-lcd) #cntW{display:none}
 #stats:not(.meterOn) #meter{display:none!important}
 #meter .arc.zero{opacity:0}
 .minis .mv{font-size:16px;fill:var(--uiink);font-family:system-ui,sans-serif;font-weight:600}
@@ -454,7 +525,7 @@ aside{order:3}
 <body>
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
-  <h1>文字かぞえエディタ<small>v0.28</small></h1>
+  <h1>文字かぞえエディタ<small>v0.30</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn" id="bDir" title="縦書き・横書きを切り替え"><span class="dirIc"></span><span class="dirTx">横書き</span></button>
@@ -518,9 +589,10 @@ aside{order:3}
 </nav>
 <div id="backdrop"></div>
 <div id="stats">
-  <div id="pomoSide" hidden><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="ptrk2"/><circle cx="22" cy="22" r="18" class="parc2" id="psArc" pathLength="100" stroke-dasharray="100 100"/></svg><div class="psx"><div class="pst"><b id="psTime">25:00</b><span id="psPh">書く</span><span class="psdots" id="psDots"></span></div><div class="psw" id="psSess"></div><div class="psw" id="psDay"></div></div></div>
+  <div id="pomoSide" class="lcdp" hidden><svg id="psK" viewBox="0 0 68 68"></svg><div class="psdig"><span class="lq"><span class="g">88:88</span><span class="v" id="psDigT">25:00</span></span></div><div class="psring"><svg id="psArcSvg" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="ptrk2"/><circle cx="22" cy="22" r="18" class="parc2" id="psArc" pathLength="100" stroke-dasharray="100 100"/></svg><b id="psTime">25:00</b></div><div class="psx"><div class="pst"><span id="psPh">書く</span><span class="psdots" id="psDots"></span></div><div class="psw" id="psSess"></div><div class="psw" id="psDay"></div></div></div>
   <span id="pomoMini" hidden></span>
   <div id="meter"></div>
+  <div id="gauge"></div>
   <span id="meterMini"></span>
   <span class="plainOnly" id="cntW"><i class="ic" data-i="pencil"></i>文字数 <span class="big" id="cnt">0</span> 字</span>
   <span><i class="ic" data-i="target"></i>目標 <input id="goal" type="number" min="0" step="100" placeholder="なし" inputmode="numeric"> <span id="rest" class="plainOnly"></span><span class="bar plainOnly" id="bar"><i></i></span></span>
@@ -593,7 +665,8 @@ aside{order:3}
 </div>
 <div id="pomo" hidden>
   <div class="pph" id="poPhase">書く</div>
-  <div class="pring"><svg viewBox="0 0 120 120"><circle class="ptrk" cx="60" cy="60" r="50"/><circle class="parc" id="poArc" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="100 100"/></svg><div class="ptime" id="poTime">25:00</div></div>
+  <div class="pdig lcdp" id="poDig"><span class="lq"><span class="g">88:88</span><span class="v" id="poDigT">25:00</span></span></div>
+  <div class="pring"><svg class="pkit" id="poK" viewBox="0 0 68 68"></svg><svg viewBox="0 0 120 120"><circle class="ptrk" cx="60" cy="60" r="50"/><circle class="parc" id="poArc" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="100 100"/></svg><div class="ptime" id="poTime">25:00</div></div>
   <div class="pdots" id="poDots"></div>
   <div class="psum" id="poSum"></div>
   <div class="pbtns"><button class="btn" id="poGo"><i class="ic" data-i="player-play"></i><span>はじめる</span></button><button class="btn" id="poSkip" title="次へ飛ばす"><i class="ic" data-i="player-skip-forward"></i></button><button class="btn" id="poReset" title="はじめから"><i class="ic" data-i="refresh"></i></button></div>
@@ -643,7 +716,11 @@ aside{order:3}
   <div class="row" data-tab="paper"><label for="sPaperAlign">紙の置き場所</label>
     <select id="sPaperAlign"><option value="left">左に寄せる</option><option value="center">まんなか</option><option value="right">右に寄せる</option></select></div>
   <div class="row" data-tab="look"><label for="sStatsStyle">文字数の見せかた</label>
-    <select id="sStatsStyle"><option value="meter">めーたー</option><option value="plain">ふつうの数字</option></select></div>
+    <select id="sStatsStyle"><option value="plain">ふつうの数字</option><option value="lcd">液晶</option><option value="meter">めーたー</option><option value="car">車のメーター</option><option value="odo">回る数字</option><option value="vu">VUメーター</option><option value="twin">2連メーター</option></select></div>
+  <div class="row" data-tab="look"><label for="sLcdColor">液晶の色<br><small>（液晶と、たいまーのデジタル）</small></label>
+    <select id="sLcdColor"><option value="auto">テーマに合わせる</option><option value="A">液晶</option><option value="B">赤LED</option><option value="C">モダン</option><option value="D">細め</option></select></div>
+  <div class="row" data-tab="look"><label for="sSpeedWin">勢いメーターの針<br><small>（VU・2連。変換中の字も数える）</small></label>
+    <select id="sSpeedWin"><option value="3">敏感（3秒）</option><option value="8">ふつう（8秒）</option></select></div>
   <div class="row" data-tab="paper"><label for="sStatsPos">文字数などの置き場所</label>
     <select id="sStatsPos"><option value="right">右がわ</option><option value="top">上の帯</option></select></div>
   <div class="row" data-tab="paper"><label for="sSize">マスの大きさ</label>
@@ -715,6 +792,8 @@ aside{order:3}
       <option value="none">なし</option>
     </select></div>
   <div class="row" data-tab="count"><label for="sGenko">原稿用紙（400字）換算を出す</label><input id="sGenko" type="checkbox"></div>
+  <div class="row" data-tab="pomo"><label for="sPomoFace">たいまーの見た目</label>
+    <select id="sPomoFace"><option value="digital">デジタル</option><option value="ring">マル</option><option value="kitchen">キッチンタイマー</option></select></div>
   <div class="row" data-tab="pomo"><label for="sPomoWork">書く時間（分）</label><span class="numw"><button type="button" data-step="-1" data-for="sPomoWork"><i class="ic" data-i="minus"></i></button><input id="sPomoWork" type="number" min="1" max="180"><button type="button" data-step="1" data-for="sPomoWork"><i class="ic" data-i="plus"></i></button></span></div>
   <div class="row" data-tab="pomo"><label for="sPomoShort">短い休み（分）</label><span class="numw"><button type="button" data-step="-1" data-for="sPomoShort"><i class="ic" data-i="minus"></i></button><input id="sPomoShort" type="number" min="1" max="60"><button type="button" data-step="1" data-for="sPomoShort"><i class="ic" data-i="plus"></i></button></span></div>
   <div class="row" data-tab="pomo"><label for="sPomoLong">長い休み（分）</label><span class="numw"><button type="button" data-step="-1" data-for="sPomoLong"><i class="ic" data-i="minus"></i></button><input id="sPomoLong" type="number" min="1" max="120"><button type="button" data-step="1" data-for="sPomoLong"><i class="ic" data-i="plus"></i></button></span></div>
@@ -730,7 +809,7 @@ aside{order:3}
 const KEY = 'mojikazoe-editor';
 const NO_START = '、。，．,.）)］]｝}」』】〕〉》〙〗’”ゝゞヽヾ々ーぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶ・：；:;!?！？‼⁇⁈⁉';
 const NO_END = '（(［[｛{「『【〔〈《〘〖‘“';
-const DEF = {sideHidden:false, cols:19, rows:50, kinsoku:'hang', head:'#', genko:false, font:'mincho', size:'auto', vert:false, goal:0, theme:'kinari', grid:true, pair:true, tcy3:'squeeze', lines:'grid', margin:false, wrap:'word', sv:9, gkColor:'shu', order:'asc', halfFont:'fit', rubyLv:'none', rubyFmt:'aozora', rubyGap:false, rubyShow:true, twOn:false, twPos:'upper', memoWL:true, stickyRuler:true, exportMemo:true, imeGap:'some', charScale:'0.74', lineGap:'none', hardWrap:false, statsPos:'right', paperAlign:'center', statsStyle:'meter', pomoWork:25, pomoShort:5, pomoLong:15, pomoEvery:4, split:false, cmp:false, splitOther:'', splitSide:'left', yureSets:[], yureActive:'builtin', scrollLink:true};
+const DEF = {sideHidden:false, cols:19, rows:50, kinsoku:'hang', head:'#', genko:false, font:'mincho', size:'auto', vert:false, goal:0, theme:'kinari', grid:true, pair:true, tcy3:'squeeze', lines:'grid', margin:false, wrap:'word', sv:9, gkColor:'shu', order:'asc', halfFont:'fit', rubyLv:'none', rubyFmt:'aozora', rubyGap:false, rubyShow:true, twOn:false, twPos:'upper', memoWL:true, stickyRuler:true, exportMemo:true, imeGap:'some', charScale:'0.74', lineGap:'none', hardWrap:false, statsPos:'right', paperAlign:'center', statsStyle:'meter', lcdColor:'A', pomoFace:'digital', speedWin:'3', pomoWork:25, pomoShort:5, pomoLong:15, pomoEvery:4, split:false, cmp:false, splitOther:'', splitSide:'left', yureSets:[], yureActive:'builtin', scrollLink:true};
 const SYS_MIN = '"BIZ UDPMincho","BIZ UDMincho","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif';
 const SYS_GOT = '"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP",sans-serif';
 /* g: Google Fonts の名前（使うときだけ読み込む） */
@@ -1291,9 +1370,12 @@ function setOdo(n){
   o.querySelector('.half').textContent = half ? '.5' : '';
 }
 function updateMeter(){
-  const st = $('#stats');
-  st.classList.toggle('meterOn', S.statsStyle !== 'plain');
-  if(S.statsStyle === 'plain') return;
+  const st = $('#stats'), sty = S.statsStyle;
+  st.classList.toggle('meterOn', sty !== 'plain');
+  ['lcd','meter','car','odo','vu','twin'].forEach(k => st.classList.toggle('st-' + k, sty === k));
+  st.classList.toggle('gOn', G_STY.includes(sty));
+  updateGauge();
+  if(sty === 'plain') return;
   if(!meterBuilt) buildMeter();
   const n = L.count, goal = S.goal | 0;
   const cap = goal > 0 ? goal : Math.max(1, EC() * ER());
@@ -1322,15 +1404,208 @@ function updateMeter(){
   $('#mmArc').style.opacity = n > 0 ? 1 : 0;
   $('#mmV').textContent = fmt(n);
 }
+
+/* ---------- 液晶・いろいろメーター ---------- */
+const G_STY = ['lcd','car','odo','vu','twin'];
+function lcdKey(){
+  if(S.lcdColor && S.lcdColor !== 'auto') return S.lcdColor;
+  const t = S.theme || '';
+  return t.startsWith('cyber') ? 'D' : (t === 'yoru' || t === 'kokuban') ? 'B' : 'A';
+}
+function lqH(v, min){
+  v = String(v);
+  let g = v.replace(/[0-9\-]/g, '8').replace(/ /g, '!');
+  const nd = (g.match(/8/g) || []).length;
+  if(nd < (min || 0)) g = '8'.repeat(min - nd) + g;
+  return '<span class="lq"><span class="g">' + g + '</span><span class="v">' + v.replace(/ /g, '!') + '</span></span>';
+}
+const numS = n => (Math.round(n * 2) / 2).toString();
+/* 勢い（字/分）：変換中の字も数える */
+const SPD = {hist:[], last:0, cur:0};
+ta.addEventListener('input', e => {
+  const n = ta.value.length, d = n - SPD.last; SPD.last = n;
+  const it = e.inputType || '';
+  if(d > 0 && d <= 12 && !/Paste|Drop|history/i.test(it)) SPD.hist.push([performance.now(), d]);
+});
+function speedNow(){
+  const w = (+S.speedWin || 3) * 1000, now = performance.now();
+  while(SPD.hist.length && now - SPD.hist[0][0] > w) SPD.hist.shift();
+  let sum = 0; for(const h of SPD.hist) sum += h[1];
+  return sum * 60000 / w;
+}
+const GP = (cx, cy, r, a) => { const t = a * Math.PI / 180; return [cx + r * Math.sin(t), cy - r * Math.cos(t)]; };
+function niceStep(raw){ const p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; }
+function dialSVG(o){
+  const {id, cx, cy, r, a0, a1, max, step, red, lab, unit, ndl} = o;
+  let t = '<circle cx="'+cx+'" cy="'+cy+'" r="'+(r+7)+'" fill="#1C1B19" stroke="#3A3833" stroke-width="2.5"/>';
+  if(red != null && red < max) t += '<path d="'+arcD(a0 + (a1-a0)*red/max, a1, r-3, cx, cy)+'" fill="none" stroke="#D83A2A" stroke-width="5"/>';
+  const lead = Math.round(step / Math.pow(10, Math.floor(Math.log10(step)))), minor = step / (lead === 2 ? 4 : 5);
+  for(let v = 0, k = 0; v <= max + 1e-6; v = ++k * minor){
+    const a = a0 + (a1-a0)*v/max, M = Math.abs(v/step - Math.round(v/step)) < 1e-6;
+    const p0 = GP(cx, cy, r, a), p1 = GP(cx, cy, r - (M ? r*.16 : r*.08), a);
+    t += '<line x1="'+p0[0].toFixed(1)+'" y1="'+p0[1].toFixed(1)+'" x2="'+p1[0].toFixed(1)+'" y2="'+p1[1].toFixed(1)+'" stroke="'+(red != null && v > red + 1e-6 ? '#FF6A55' : '#D9D3C4')+'" stroke-width="'+(M ? 2 : 1)+'"/>';
+    if(M){ const q = GP(cx, cy, r - r*.33, a); t += '<text x="'+q[0].toFixed(1)+'" y="'+(q[1]+3.5).toFixed(1)+'" text-anchor="middle" font-size="'+(r > 60 ? 11 : 9)+'" fill="#EDE8DA" font-family="system-ui,sans-serif">'+lab(v)+'</text>'; }
+  }
+  if(o.mark != null && o.mark <= max){ const a = a0 + (a1-a0)*o.mark/max, p = GP(cx, cy, r+9, a), p1 = GP(cx, cy, r+15, a-4), p2 = GP(cx, cy, r+15, a+4); t += '<polygon points="'+[p,p1,p2].map(q => q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+'" fill="#FFD24A"/>'; }
+  t += '<text x="'+cx+'" y="'+(cy + r*.42)+'" text-anchor="middle" font-size="9" fill="#8E877A" font-family="system-ui,sans-serif">'+unit+'</text>';
+  t += '<text id="'+id+'V" x="'+cx+'" y="'+(cy + r*.42 + (r > 60 ? 19 : 14))+'" text-anchor="middle" font-size="'+(r > 60 ? 16 : 12)+'" fill="#EDE8DA" font-family="SF Mono,Menlo,Consolas,monospace" font-weight="600"></text>';
+  t += '<g id="'+id+'" data-a0="'+a0+'" data-a1="'+a1+'" data-max="'+max+'" data-cx="'+cx+'" data-cy="'+cy+'" transform="rotate('+a0+' '+cx+' '+cy+')"><line x1="'+cx+'" y1="'+(cy + r*.18)+'" x2="'+cx+'" y2="'+(cy - r + 5)+'" stroke="'+ndl+'" stroke-width="3" stroke-linecap="round"/></g><circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.11)+'" fill="#2A2824" stroke="#55514A" stroke-width="2"/>';
+  return t;
+}
+function charScale(){
+  const goal = S.goal | 0, raw = goal > 0 ? goal * 1.2 : Math.max(10, EC() * ER());
+  const step = niceStep(raw / 6), max = Math.ceil(raw / step - 1e-9) * step;
+  const big = max >= 1000;
+  return {max, step, red: goal > 0 ? goal : null, mark: goal > 0 ? goal : null, lab: v => big ? String(+(v/100).toFixed(1)) : String(v), unit: big ? '×100字' : '字'};
+}
+function vuSVG(){
+  const cx = 110, cy = 196, r = 150, a0 = -32, a1 = 32, max = 200, red = 150;
+  let t = '<svg viewBox="0 0 220 130"><defs><clipPath id="vuClip"><rect x="7" y="7" width="206" height="96"/></clipPath></defs><rect x="5" y="5" width="210" height="120" rx="6" fill="#EFE6CC" stroke="#3A3833" stroke-width="3"/>';
+  t += '<path d="'+arcD(a0, a0 + (a1-a0)*red/max, r-12, cx, cy)+'" fill="none" stroke="#2C2C2A" stroke-width="1.2"/><path d="'+arcD(a0 + (a1-a0)*red/max, a1, r-12, cx, cy)+'" fill="none" stroke="#C8321F" stroke-width="6"/>';
+  for(let v = 0; v <= max; v += 10){
+    const a = a0 + (a1-a0)*v/max, M = v % 50 === 0, p0 = GP(cx, cy, r-12, a), p1 = GP(cx, cy, r - (M ? 26 : 19), a), c = v > red ? '#C8321F' : '#2C2C2A';
+    t += '<line x1="'+p0[0].toFixed(1)+'" y1="'+p0[1].toFixed(1)+'" x2="'+p1[0].toFixed(1)+'" y2="'+p1[1].toFixed(1)+'" stroke="'+c+'" stroke-width="'+(M ? 2 : 1)+'"/>';
+    if(M){ const q = GP(cx, cy, r, a); t += '<text x="'+q[0].toFixed(1)+'" y="'+q[1].toFixed(1)+'" text-anchor="middle" font-size="11" fill="'+c+'" font-family="system-ui,sans-serif">'+v+'</text>'; }
+  }
+  t += '<text x="110" y="86" text-anchor="middle" font-size="12" fill="#2C2C2A" font-family="Georgia,serif" letter-spacing="2">字/分</text>';
+  t += '<g clip-path="url(#vuClip)"><g id="gVu" data-a0="'+a0+'" data-a1="'+a1+'" data-max="'+max+'" data-cx="'+cx+'" data-cy="'+cy+'" data-over="1.04" transform="rotate('+a0+' '+cx+' '+cy+')"><line x1="'+cx+'" y1="'+(cy-80)+'" x2="'+cx+'" y2="'+(cy-r+8)+'" stroke="#141413" stroke-width="1.8"/></g></g>';
+  t += '<rect x="5" y="103" width="210" height="22" rx="0" fill="#2A2824"/><text x="14" y="118" font-size="10" fill="#8E877A" font-family="system-ui,sans-serif">いま <tspan id="gVuV" fill="#EFE6CC" font-size="12" font-weight="600">0</tspan> 字/分</text><text x="186" y="118" text-anchor="end" font-size="9" fill="#8E877A" font-family="system-ui,sans-serif">PEAK</text><circle id="gVuP" cx="200" cy="114" r="4.5" fill="#4A2620"/>';
+  return t + '</svg>';
+}
+let gKey = '', lcdBuilt = false;
+const subRow = () => '<div class="gsub"><span>文字数 <b id="gCnt">0</b></span><span id="gRest"></span></div>';
+function buildGauge(sty, key){
+  const g = $('#gauge');
+  if(sty === 'lcd'){
+    g.innerHTML = '<div id="lcd" class="lcdp"><div class="ltm" id="lTm" hidden><div class="lr"><div><b id="lPh">書く</b><br><span class="ldots" id="lDots"></span></div><div class="lt" id="lTime"></div></div><div class="lbar"><i id="lTb"></i></div><div class="lhr"></div></div>'
+      + '<div>文字数</div><div class="big" style="text-align:right" id="lCnt"></div><div class="lhr"></div>'
+      + '<div class="lr"><span>目標</span><span id="lGoal"></span></div><div class="lr"><span id="lRestL">残り</span><span id="lRest"></span></div>'
+      + '<div class="lr"><span>行</span><span id="lLines"></span></div><div class="lr"><span id="lPgL">枚</span><span id="lPg"></span></div>'
+      + '<div class="lr" id="lSessR" hidden><span id="lSessL">この回</span><span id="lSess"></span></div></div>';
+    $('#lTm').onclick = () => { const p = $('#pomo'); p.hidden = false; poTick(); };
+  } else if(sty === 'car'){
+    const c = charScale();
+    g.innerHTML = '<div class="gpn"><svg viewBox="0 0 220 178">' + dialSVG({id:'gCar', cx:110, cy:100, r:80, a0:-135, a1:135, max:c.max, step:c.step, red:c.red, mark:c.mark, lab:c.lab, unit:c.unit, ndl:'#FF5A3C'}) + '</svg><div class="gsub" style="justify-content:center"><span id="gRest"></span></div></div>';
+  } else if(sty === 'odo'){
+    g.innerHTML = '<div class="gpn gvu" style="padding:12px 8px"><div style="text-align:center;font-size:11px;letter-spacing:.15em;color:#B9B2A2">文字数</div><div class="godo" id="gOdo"></div><div class="gbar"><i id="gOdoB"></i></div><div class="gsub" style="justify-content:center"><span id="gRest"></span></div></div>';
+  } else if(sty === 'vu'){
+    g.innerHTML = '<div class="gpn gvu">' + vuSVG() + subRow() + '</div>';
+  } else if(sty === 'twin'){
+    const c = charScale();
+    g.innerHTML = '<div class="gpn"><svg viewBox="0 0 220 112">' + dialSVG({id:'gTa', cx:55, cy:56, r:46, a0:-135, a1:135, max:c.max, step:c.step, red:c.red, mark:c.mark, lab:v => c.lab(v), unit:c.unit, ndl:'#FF5A3C'}) + dialSVG({id:'gTb', cx:165, cy:56, r:46, a0:-135, a1:135, max:200, step:50, red:150, lab:v => String(v), unit:'字/分', ndl:'#50DCFF'}) + '</svg>' + subRow() + '</div>';
+  } else g.innerHTML = '';
+  gKey = key;
+}
+function setNeedle(id, v){
+  const n = document.getElementById(id); if(!n) return;
+  const a0 = +n.dataset.a0, a1 = +n.dataset.a1, max = +n.dataset.max, ov = +(n.dataset.over || 1.03);
+  const a = a0 + (a1 - a0) * Math.max(0, Math.min(v, max * ov)) / max;
+  n.setAttribute('transform', 'rotate(' + a.toFixed(2) + ' ' + n.dataset.cx + ' ' + n.dataset.cy + ')');
+}
+const GN = {chars:0, spd:0};
+function restTxt(n){
+  const goal = S.goal | 0;
+  if(goal <= 0) return '';
+  const d = goal - n;
+  return d >= 0 ? 'あと <b>' + fmt(d) + '</b> 字' : '<b class="over">' + fmt(-d) + '</b> <span class="over">字オーバー</span>';
+}
+function updateGauge(){
+  const sty = S.statsStyle, st = $('#stats');
+  if(!G_STY.includes(sty) || !st.classList.contains('side')){ if(gKey){ $('#gauge').innerHTML = ''; gKey = ''; } return; }
+  const c = (sty === 'car' || sty === 'twin') ? charScale() : null;
+  const key = sty + '|' + (c ? c.max + '/' + c.red : '');
+  if(key !== gKey) buildGauge(sty, key);
+  const n = L.count, goal = S.goal | 0;
+  if(sty === 'lcd'){
+    const lp = $('#lcd'); lp.dataset.c = lcdKey();
+    $('#lCnt').innerHTML = lqH(numS(n), 5);
+    $('#lGoal').innerHTML = lqH(goal > 0 ? String(goal) : '----', 4);
+    $('#lRestL').textContent = goal > 0 && n > goal ? '超過' : '残り';
+    $('#lRest').innerHTML = lqH(goal > 0 ? numS(goal - n) : '----', 4);
+    const U = L.bodyUsed;
+    $('#lLines').innerHTML = lqH(String(U), 4);
+    if(S.genko){ const g2 = layout(ta.value.slice(M.bodyStart), {cols:20, mode:'hang', pair:!!S.pair, wrap:S.wrap}); $('#lPgL').textContent = '原稿用紙'; $('#lPg').innerHTML = lqH((g2.used / 20).toFixed(1), 3); }
+    else { $('#lPgL').textContent = '枚'; $('#lPg').innerHTML = lqH(String(U ? Math.ceil(U / ER()) : 0), 3); }
+    lcdTimer();
+  } else {
+    const gc = $('#gCnt'); if(gc) gc.textContent = fmt(n);
+    const gr = $('#gRest'); if(gr) gr.innerHTML = restTxt(n) || (sty === 'odo' || sty === 'car' ? '目盛りは ' + EC() + '字×' + ER() + '行' : '');
+    if(sty === 'odo') gOdo(n);
+    const v = $('#gCarV') || $('#gTaV'); if(v) v.textContent = fmt(n);
+  }
+  gLoop();
+}
+function gOdo(n){
+  const o = $('#gOdo'); if(!o) return;
+  const whole = Math.floor(n), ds = String(whole).padStart(5, '0').split('');
+  if(o.querySelectorAll('.c').length !== ds.length){
+    o.innerHTML = ds.map((d, i) => '<span class="c'+(i === ds.length - 1 ? ' last' : '')+'"><span class="stp">'+'0123456789'.split('').map(x => '<span>'+x+'</span>').join('')+'</span></span>').join('') + '<span class="hf"></span>';
+  }
+  o.querySelectorAll('.stp').forEach((e, i) => { e.style.transform = 'translateY(' + (-1.35 * +ds[i]) + 'em)'; });
+  o.querySelector('.hf').textContent = n - whole > 0.01 ? '.5' : '';
+  const goal = S.goal | 0, b = $('#gOdoB');
+  b.style.width = (goal > 0 ? Math.min(100, n / goal * 100) : Math.min(100, L.bodyUsed / ER() * 100)) + '%';
+  b.style.background = goal > 0 && n > goal ? '#D83A2A' : '#FF5A3C';
+}
+let gRaf = 0, gLast = 0, gTxtT = 0;
+function gLoop(){
+  if(gRaf) return;
+  const step = now => {
+    gRaf = 0;
+    const sty = S.statsStyle;
+    if(!['car','vu','twin'].includes(sty) || !$('#stats').classList.contains('side') || document.hidden) return;
+    const dt = Math.min(.1, (now - (gLast || now)) / 1000); gLast = now;
+    const tc = L.count, ts = speedNow();
+    GN.chars += (tc - GN.chars) * Math.min(1, dt * 7);
+    GN.spd += (ts - GN.spd) * Math.min(1, dt * (+S.speedWin === 8 ? 3 : 6));
+    if(sty === 'car') setNeedle('gCar', GN.chars);
+    if(sty === 'twin'){ setNeedle('gTa', GN.chars); setNeedle('gTb', GN.spd); }
+    if(sty === 'vu') setNeedle('gVu', GN.spd);
+    if(now - gTxtT > 250){
+      gTxtT = now;
+      const sv = Math.round(GN.spd < .5 ? 0 : GN.spd);
+      const a = $('#gVuV'); if(a) a.textContent = sv;
+      const b = $('#gTbV'); if(b) b.textContent = sv;
+      const pk = $('#gVuP'); if(pk) pk.setAttribute('fill', GN.spd > 150 ? '#FF4A2A' : '#4A2620');
+    }
+    const idle = Math.abs(tc - GN.chars) < .3 && GN.spd < .3 && !SPD.hist.length;
+    if(!idle) gRaf = requestAnimationFrame(step); else gLast = 0;
+  };
+  gRaf = requestAnimationFrame(step);
+}
+document.addEventListener('visibilitychange', () => { if(!document.hidden) gLoop(); });
+let POI = null;
+function lcdTimer(){
+  const t = $('#lTm'); if(!t) return;
+  const lp = $('#lcd');
+  if(!POI || !POI.active){ t.hidden = true; $('#lSessR').hidden = true; lp.classList.remove('rest'); return; }
+  t.hidden = false; $('#lSessR').hidden = false;
+  lp.classList.toggle('rest', POI.rest);
+  $('#lPh').textContent = POI.ph; $('#lDots').innerHTML = POI.dots;
+  $('#lTime').innerHTML = lqH(POI.time);
+  $('#lTb').style.width = (POI.frac * 100).toFixed(1) + '%';
+  $('#lSessL').textContent = POI.rest ? 'さっきの回' : 'この回';
+  $('#lSess').innerHTML = lqH(String(POI.sess), 4);
+}
+function kitchenSVG(left, color){
+  const C = 34, r = 22, ang = Math.min(359.9, left / 1000 / 3600 * 360);
+  let t = '<circle cx="34" cy="34" r="32" fill="var(--paper,#fff)" stroke="var(--uiline)" stroke-width="1.5"/>';
+  for(let i = 0; i < 12; i++){ const a = i * 30, p0 = GP(C, C, 30, a), p1 = GP(C, C, i % 3 ? 27 : 25, a); t += '<line x1="'+p0[0].toFixed(1)+'" y1="'+p0[1].toFixed(1)+'" x2="'+p1[0].toFixed(1)+'" y2="'+p1[1].toFixed(1)+'" stroke="var(--muted)" stroke-width="'+(i % 3 ? 1 : 1.8)+'"/>'; }
+  if(ang > 0.2){ const e = GP(C, C, r, ang); t += '<path d="M34 34 L34 '+(C - r)+' A'+r+' '+r+' 0 '+(ang > 180 ? 1 : 0)+' 1 '+e[0].toFixed(1)+' '+e[1].toFixed(1)+' Z" fill="'+color+'" opacity=".85"/>'; }
+  const n = GP(C, C, 24, ang);
+  t += '<line x1="34" y1="34" x2="'+n[0].toFixed(1)+'" y2="'+n[1].toFixed(1)+'" stroke="var(--uiink)" stroke-width="2.2" stroke-linecap="round"/><circle cx="34" cy="34" r="3.5" fill="var(--uiink)"/>';
+  return t;
+}
 function updateStats(text){
   if(typeof poTrack === 'function') poTrack(L.count);
-  $('#cnt').textContent = fmt(L.count);
+  const fmS = S.statsStyle === 'lcd' ? numS : fmt;
+  $('#cnt').textContent = fmS(L.count);
   const hs = $('#hkst');
   hs.textContent = L.hk ? '半角カナ ' + L.hk + ' 字' : ''; hs.classList.toggle('show', L.hk > 0);
   const goal = S.goal | 0, rest = $('#rest'), bar = $('#bar');
   if(goal > 0){
     const d = goal - L.count;
-    rest.textContent = d >= 0 ? 'あと ' + fmt(d) + ' 字' : fmt(-d) + ' 字オーバー';
+    rest.textContent = d >= 0 ? 'あと ' + fmS(d) + ' 字' : fmS(-d) + ' 字オーバー';
     rest.classList.toggle('over', d < 0);
     bar.hidden = false; bar.classList.toggle('over', d < 0);
     bar.firstElementChild.style.width = Math.min(100, L.count / goal * 100) + '%';
@@ -1417,7 +1692,10 @@ const VIS = {
   sHead:[['#','#','<span style="font-size:12px"><b>#</b> はじめに</span>'],['・','・','<span style="font-size:12px"><b>・</b>はじめに</span>'],['none','なし','<span style="font-size:12px;color:#999">はじめに</span>']],
   sPaperAlign:[['left','左に寄せる', svgB('<rect x="4" y="4" width="52" height="30" fill="none" stroke="#bbb"/><rect x="7" y="8" width="20" height="22" fill="#fff" stroke="#d24a2c"/>')],['center','まんなか', svgB('<rect x="4" y="4" width="52" height="30" fill="none" stroke="#bbb"/><rect x="20" y="8" width="20" height="22" fill="#fff" stroke="#d24a2c"/>')],['right','右に寄せる', svgB('<rect x="4" y="4" width="52" height="30" fill="none" stroke="#bbb"/><rect x="33" y="8" width="20" height="22" fill="#fff" stroke="#d24a2c"/>')]],
   sStatsPos:[['right','右がわ', svgB('<rect x="4" y="4" width="52" height="30" fill="none" stroke="#bbb"/><rect x="8" y="8" width="30" height="22" fill="#fff" stroke="#ccc"/><rect x="41" y="8" width="11" height="3" fill="#d24a2c"/><rect x="41" y="13" width="11" height="2" fill="#999"/><rect x="41" y="17" width="11" height="2" fill="#999"/>')],['top','上の帯', svgB('<rect x="4" y="4" width="52" height="30" fill="none" stroke="#bbb"/><rect x="7" y="7" width="46" height="4" fill="#d24a2c"/><rect x="12" y="14" width="36" height="17" fill="#fff" stroke="#ccc"/>')]],
-  sStatsStyle:[['meter','めーたー', svgB('<path d="M14 32 A17 17 0 1 1 46 32" fill="none" stroke="#ccc" stroke-width="4" stroke-linecap="round"/><path d="M14 32 A17 17 0 0 1 28 15" fill="none" stroke="#b4441f" stroke-width="4" stroke-linecap="round"/><line x1="30" y1="30" x2="25" y2="17" stroke="#c0462b" stroke-width="2"/><circle cx="30" cy="30" r="2.5" fill="#c0462b"/>')],['plain','ふつうの数字','<span style="font-size:18px;font-weight:bold">2,340<small style="font-size:10px"> 字</small></span>']],
+  sStatsStyle:[['plain','ふつうの数字','<span style="font-size:18px;font-weight:bold">2,340<small style="font-size:10px"> 字</small></span>'],['lcd','液晶','<span style="display:inline-block;background:#C7CFB0;border-radius:4px;padding:4px 5px;font:13px DSEG7C;line-height:1;position:relative;color:rgba(34,40,26,.12)"><span style="color:rgba(34,40,26,.12)">8888</span><span style="position:absolute;right:5px;top:4px;color:#22281A">2340</span></span>'],['meter','めーたー', svgB('<path d="M14 32 A17 17 0 1 1 46 32" fill="none" stroke="#ccc" stroke-width="4" stroke-linecap="round"/><path d="M14 32 A17 17 0 0 1 28 15" fill="none" stroke="#b4441f" stroke-width="4" stroke-linecap="round"/><line x1="30" y1="30" x2="25" y2="17" stroke="#c0462b" stroke-width="2"/><circle cx="30" cy="30" r="2.5" fill="#c0462b"/>')],['car','車のメーター', svgB('<rect x="2" y="1" width="56" height="36" rx="6" fill="#141413"/><circle cx="30" cy="21" r="14" fill="#1C1B19" stroke="#3A3833" stroke-width="1.5"/><path d="M38.5 30.5 A13 13 0 0 0 42.6 17" fill="none" stroke="#D83A2A" stroke-width="2.5"/><line x1="30" y1="21" x2="21" y2="13" stroke="#FF5A3C" stroke-width="1.8" stroke-linecap="round"/><circle cx="30" cy="21" r="2" fill="#55514A"/>')],['odo','回る数字','<span style="display:inline-flex;gap:1px;background:#0E0E0D;padding:2px;border-radius:3px;font:500 15px Georgia,serif"><span style="background:#1C1B19;color:#EDE8DA;padding:0 2px">0</span><span style="background:#1C1B19;color:#EDE8DA;padding:0 2px">2</span><span style="background:#1C1B19;color:#EDE8DA;padding:0 2px">3</span><span style="background:#E9E4D6;color:#1C1B19;padding:0 2px">4</span></span>'],['vu','VUメーター', svgB('<rect x="3" y="3" width="54" height="32" rx="3" fill="#EFE6CC" stroke="#3A3833" stroke-width="2"/><path d="M12 22 A30 30 0 0 1 48 22" fill="none" stroke="#2C2C2A" stroke-width="1"/><path d="M40 17 A30 30 0 0 1 48 22" fill="none" stroke="#C8321F" stroke-width="3"/><line x1="30" y1="36" x2="40" y2="11" stroke="#141413" stroke-width="1.3"/>')],['twin','2連メーター', svgB('<rect x="2" y="5" width="56" height="28" rx="5" fill="#141413"/><circle cx="17" cy="19" r="11" fill="#1C1B19" stroke="#3A3833"/><circle cx="43" cy="19" r="11" fill="#1C1B19" stroke="#3A3833"/><line x1="17" y1="19" x2="11" y2="13" stroke="#FF5A3C" stroke-width="1.6"/><line x1="43" y1="19" x2="50" y2="15" stroke="#50DCFF" stroke-width="1.6"/>')]],
+  sLcdColor:[['auto','テーマに合わせる','<span style="font-size:11px">自動</span>'],['A','液晶','<span style="display:inline-block;background:#C7CFB0;border-radius:4px;padding:4px 5px;font:13px DSEG7C;line-height:1;position:relative;color:rgba(34,40,26,.12)"><span style="color:rgba(34,40,26,.12)">8888</span><span style="position:absolute;right:5px;top:4px;color:#22281A">2340</span></span>'],['B','赤LED','<span style="display:inline-block;background:#1A1A18;border-radius:4px;padding:4px 5px;font:13px DSEG7C;line-height:1;position:relative;color:rgba(255,90,60,.14)"><span style="color:rgba(255,90,60,.14)">8888</span><span style="position:absolute;right:5px;top:4px;color:#FF5A3C">2340</span></span>'],['C','モダン','<span style="display:inline-block;background:#fff;border-radius:4px;padding:4px 5px;font:13px DSEG7M;line-height:1;position:relative;color:#e6e1d6"><span style="color:#e6e1d6">8888</span><span style="position:absolute;right:5px;top:4px;color:#c0462b">2340</span></span>'],['D','細め','<span style="display:inline-block;background:#0B1418;border-radius:4px;padding:4px 5px;font:13px DSEG7L;line-height:1;position:relative;color:rgba(80,220,255,.12)"><span style="color:rgba(80,220,255,.12)">8888</span><span style="position:absolute;right:5px;top:4px;color:#50DCFF">2340</span></span>']],
+  sSpeedWin:[['3','敏感', svgB('<path d="M6 30 L14 30 L17 8 L21 30 L27 30 L30 12 L33 30 L40 30 L43 6 L46 30 L54 30" fill="none" stroke="#d24a2c" stroke-width="1.6"/>')],['8','ふつう', svgB('<path d="M6 30 Q18 30 22 18 T38 14 T54 22" fill="none" stroke="#d24a2c" stroke-width="1.6"/>')]],
+  sPomoFace:[['digital','デジタル','<span style="display:inline-block;background:#C7CFB0;border-radius:4px;padding:4px 5px;font:13px DSEG7C;line-height:1;position:relative;color:rgba(34,40,26,.12)"><span style="color:rgba(34,40,26,.12)">88:88</span><span style="position:absolute;right:5px;top:4px;color:#22281A">24:59</span></span>'],['ring','マル', svgB('<circle cx="30" cy="19" r="14" fill="none" stroke="#ddd" stroke-width="3"/><path d="M30 5 A14 14 0 1 1 16 19" fill="none" stroke="#b4441f" stroke-width="3" stroke-linecap="round"/><text x="30" y="22" font-size="8" text-anchor="middle" fill="#222" font-family="monospace">24:59</text>')],['kitchen','キッチンタイマー', svgB('<circle cx="30" cy="19" r="15" fill="#fff" stroke="#999"/><path d="M30 19 L30 7 A12 12 0 0 1 41 23 Z" fill="#D85A30"/><line x1="30" y1="19" x2="41" y2="23" stroke="#222" stroke-width="1.6"/><circle cx="30" cy="19" r="2" fill="#222"/>')]],
   sRubyShow:null
 };
 VIS.sRubyGap = VIS.sRubyGap2;
@@ -1662,12 +1940,22 @@ function poTick(){
     $('#psSess').innerHTML = (rest ? 'さっきの回 ' : 'この回 ') + '<b class="' + (sess < 0 ? 'neg' : '') + '">' + sgn(sess) + '字</b>';
     $('#psDay').innerHTML = '今日 <b>' + day.rounds + '回</b>・<b>' + sgn(day.written) + '字</b>';
     pm.textContent = (rest ? '☕ ' : '⏱ ') + mmss(left) + '　' + sgn(sess) + '字';
+    const pf = S.pomoFace || 'digital', lk = lcdKey(), col = rest ? '#3d8a4f' : 'var(--accent)';
+    ps.classList.remove('pf-ring','pf-kitchen','pf-digital'); ps.classList.add('pf-' + pf);
+    ps.dataset.c = lk; $('#psDigT').textContent = mmss(left);
+    if(pf === 'kitchen') $('#psK').innerHTML = kitchenSVG(left, col);
   }
+  POI = active ? {active, rest, time:mmss(left), frac:left / full, ph:PNAME[PO.phase] + (PO.running ? '' : '（とめてる）'), dots:$('#psDots').innerHTML.replace(/<i class="f"><\/i>/g, '●').replace(/<i><\/i>/g, '○'), sess:(sess < 0 ? '-' : '') + numS(Math.abs(sess))} : null;
+  lcdTimer();
   const pane = $('#pomo');
   if(!pane.hidden){
     pane.classList.toggle('rest', rest);
     $('#poPhase').textContent = PNAME[PO.phase] + (PO.running ? '' : (left < full ? '（とめてる）' : ''));
     $('#poTime').textContent = mmss(left);
+    const pf = S.pomoFace || 'digital';
+    pane.classList.remove('pf-ring','pf-kitchen','pf-digital'); pane.classList.add('pf-' + pf);
+    const pd = $('#poDig'); pd.dataset.c = lcdKey(); pd.classList.toggle('rest', rest); $('#poDigT').textContent = mmss(left);
+    if(pf === 'kitchen') $('#poK').innerHTML = kitchenSVG(left, rest ? '#3d8a4f' : 'var(--accent)');
     $('#poArc').setAttribute('stroke-dasharray', (left / full * 100).toFixed(2) + ' 100');
     const k = S.pomoEvery, f = PO.done % k === 0 && PO.done && PO.phase === 'long' ? k : PO.done % k;
     $('#poDots').innerHTML = Array.from({length:k}, (_, i) => '<i' + (i < f ? ' class="f"' : '') + '></i>').join('');
@@ -2969,7 +3257,7 @@ const SETMAP = [
   ['sCols','cols','num'], ['sRows','rows','num'], ['sKin','kinsoku'], ['sHead','head'], ['sGenko','genko','chk'],
   ['sFont','font'], ['sSize','size'], ['sTheme','theme'], ['sLines','lines'], ['sMargin','margin','chk'],
   ['sWrap','wrap'], ['sGkColor','gkColor'], ['sOrder','order'], ['sPair','pair','bool'], ['sTcy3','tcy3'],
-  ['sHalfFont','halfFont'], ['sRubyLv','rubyLv'], ['sRubyFmt','rubyFmt'], ['sRubyGap','lineGap'], ['sCharScale','charScale'], ['sRubyShow','rubyShow','chk'], ['sTwPos','twPos'], ['sMemoWL','memoWL','chk'], ['sSticky','stickyRuler','chk'], ['sExportMemo','exportMemo','chk'], ['sImeGap','imeGap'], ['sPaperAlign','paperAlign'], ['sStatsPos','statsPos'], ['sStatsStyle','statsStyle'], ['sPomoWork','pomoWork','num'], ['sPomoShort','pomoShort','num'], ['sPomoLong','pomoLong','num'], ['sPomoEvery','pomoEvery','num'], ['sHardWrap','hardWrap','chk']
+  ['sHalfFont','halfFont'], ['sRubyLv','rubyLv'], ['sRubyFmt','rubyFmt'], ['sRubyGap','lineGap'], ['sCharScale','charScale'], ['sRubyShow','rubyShow','chk'], ['sTwPos','twPos'], ['sMemoWL','memoWL','chk'], ['sSticky','stickyRuler','chk'], ['sExportMemo','exportMemo','chk'], ['sImeGap','imeGap'], ['sPaperAlign','paperAlign'], ['sStatsPos','statsPos'], ['sStatsStyle','statsStyle'], ['sLcdColor','lcdColor'], ['sSpeedWin','speedWin'], ['sPomoFace','pomoFace'], ['sPomoWork','pomoWork','num'], ['sPomoShort','pomoShort','num'], ['sPomoLong','pomoLong','num'], ['sPomoEvery','pomoEvery','num'], ['sHardWrap','hardWrap','chk']
 ];
 function fillSettings(){
   for(const [id, key, t] of SETMAP){
