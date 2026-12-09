@@ -584,7 +584,7 @@ main.sideL #stats.side .swaprow{justify-content:flex-start}
 <body>
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
-  <h1>文字かぞえエディタ<small>v0.33</small></h1>
+  <h1>文字かぞえエディタ<small>v0.34</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn" id="bDir" title="縦書き・横書きを切り替え"><span class="dirIc"></span><span class="dirTx">横書き</span></button>
@@ -781,7 +781,7 @@ main.sideL #stats.side .swaprow{justify-content:flex-start}
     <h4 id="h-img">画像の目印</h4>
     <ul>
       <li>「ここに図が入ります」の目印を原稿の途中に入れられるヨ。入れかたは3つ：メニューの <i class="ic" data-i="photo-plus"></i>「画像の目印を入れる」、画像を紙にドラッグ＆ドロップ、画像をコピーして <kbd>Ctrl+V</kbd></li>
-      <li>番号は原稿ごとに 00 から通し。間に入れたり消したりすると、自動で振りなおすダカラ</li>
+      <li>番号は原稿ごとに 01 から通し。間に入れたり消したりすると、自動で振りなおすダカラ</li>
       <li>目印をクリックすると、キャプションを書いたり、大きさを変えたり、消したりできる。右下の角をドラッグしても大きさが変わるヨ</li>
       <li>キャプションは文字数に入る。目印そのものは0字</li>
       <li>大きい画像は自動で縮めてしまう（長い辺1600pxくらい）。ブラウザが重くならないようにネ</li>
@@ -839,7 +839,7 @@ main.sideL #stats.side .swaprow{justify-content:flex-start}
     <h4 id="h-out">書き出し・コピー</h4>
     <ul>
       <li>メニューから .txt、.md、Word（.docx）で書き出せる</li>
-      <li>画像の目印は、txt だと「［画像00／ファイル名／キャプション］」の1行になる。md は画像といっしょに zip、Word は本物の画像が入るヨ</li>
+      <li>画像の目印は、txt だと「［画像01／ファイル名／キャプション］」の1行になる。md は画像といっしょに zip。Word は本物の画像が入って、その下に Word の図表番号（画像01／ファイル名／キャプション）がつくヨ</li>
       <li>「全部コピー（本文だけ／メモも入れる）」もメニューにある</li>
       <li>⚙️ の「数える」で「マスの右はしで折り返したところにも改行を入れる」をオンにすると、ふつうのエディタに字数ぴったりで貼れるダカラ</li>
     </ul>
@@ -1109,7 +1109,7 @@ function layout(text, o){
       if(e < gs.length && gs[e].s === '\uE101'){
         if(col > EPS) newLine();
         const tok = text.slice(g.i, gs[e].i + 1), tk = parseTok(tok.slice(1, -1));
-        tk.no = imgNo++;
+        tk.no = ++imgNo;
         const c = {i:g.i, s:tok, line, col:0, w:cols, img:tk, rows:tk.rows};
         cells.push(c); blocks.push(c);
         line += tk.rows - 1; col = cols; prevFull = null; k = e + 1; continue;
@@ -1873,7 +1873,7 @@ const mkTok = tk => '' + tk.id + '|' + tk.rows + '|' + cleanTxt(tk.fn) + '|' 
 const noStr = n => String(n).padStart(2, '0');
 function tokCountBefore(text, a){ let n = 0; TOK_RE.lastIndex = 0; let m; while((m = TOK_RE.exec(text)) && m.index < a) n++; TOK_RE.lastIndex = 0; return n; }
 const imgMarker = (no, tk) => '［画像' + noStr(no) + '／' + tk.fn + (tk.cap ? '／' + tk.cap : '') + '］';
-function tokToText(t, no0){ let n = no0 || 0; return t.replace(TOK_RE, (m, inner) => imgMarker(n++, parseTok(inner))); }
+function tokToText(t, no0){ let n = no0 || 0; return t.replace(TOK_RE, (m, inner) => imgMarker(++n, parseTok(inner))); }
 const THUMB = {};
 let thumbT = 0;
 function needThumb(id){
@@ -2016,7 +2016,7 @@ function setTok(i, tk){
   ta.setSelectionRange(t.a, t.b); document.execCommand('insertText', false, nt);
   ta.setSelectionRange(t.a, t.a);
 }
-function tokNo(i){ return L && L.blocks ? (L.blocks.find(c => c.i === i) || {img:{no:0}}).img.no : 0; }
+function tokNo(i){ return L && L.blocks ? (L.blocks.find(c => c.i === i) || {img:{no:1}}).img.no : 1; }
 function showImgEd(i, el){
   const t = curTokAt(i); if(!t) return;
   IE.i = i;
@@ -2114,7 +2114,7 @@ async function exportMdZip(raw, no0){
   let n = no0, t = raw;
   const want = [];
   TOK_RE.lastIndex = 0;
-  t = t.replace(TOK_RE, (m, inner) => { const tk = parseTok(inner), no = n++; want.push({tk, no}); return '' + (want.length - 1) + ''; });
+  t = t.replace(TOK_RE, (m, inner) => { const tk = parseTok(inner), no = ++n; want.push({tk, no}); return '' + (want.length - 1) + ''; });
   if(S.head === '・') t = t.split('\n').map(p => p.startsWith('・') ? '## ' + p.slice(1).trim() : p).join('\n');
   const files = [], names = [];
   for(const w of want){
@@ -2136,8 +2136,8 @@ async function exportDocx(raw, no0){
   const para = (t, jc) => '<w:p>' + (jc ? '<w:pPr><w:jc w:val="' + jc + '"/></w:pPr>' : '') + (t ? '<w:r><w:t xml:space="preserve">' + xesc(t) + '</w:t></w:r>' : '') + '</w:p>';
   for(const ln of lines){
     const m = /^([^\n]*)$/.exec(ln);
-    if(!m){ let k = n; const t = ln.replace(TOK_RE, (mm, inner) => imgMarker(k++, parseTok(inner))); n = k; TOK_RE.lastIndex = 0; body.push(para(t)); continue; }
-    const tk = parseTok(m[1]), no = n++, v = await idbGet(tk.id);
+    if(!m){ let k = n; const t = ln.replace(TOK_RE, (mm, inner) => imgMarker(++k, parseTok(inner))); n = k; TOK_RE.lastIndex = 0; body.push(para(t)); continue; }
+    const tk = parseTok(m[1]), no = ++n, v = await idbGet(tk.id);
     if(v){
       const rid = 'rIdImg' + media.length, file = 'image' + noStr(no) + '.' + imgExt(v.type);
       media.push({rid, file, data:new Uint8Array(await v.blob.arrayBuffer())});
@@ -2147,11 +2147,12 @@ async function exportDocx(raw, no0){
       const id = pid++;
       body.push('<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="' + cx + '" cy="' + cy + '"/><wp:docPr id="' + id + '" name="画像' + noStr(no) + '"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="' + id + '" name="' + xesc(file) + '"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="' + rid + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>');
     }
-    body.push(para(imgMarker(no, tk), 'center'));
+    const run = t => '<w:r><w:t xml:space="preserve">' + xesc(t) + '</w:t></w:r>';
+    body.push('<w:p><w:pPr><w:pStyle w:val="Caption"/><w:jc w:val="center"/></w:pPr>' + run('画像') + '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> SEQ 画像 \\# "00" \\* MERGEFORMAT </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>' + run(noStr(no)) + '<w:r><w:fldChar w:fldCharType="end"/></w:r>' + run('／' + tk.fn + (tk.cap ? '／' + tk.cap : '')) + '</w:p>');
   }
   const sect = '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1701" w:right="1701" w:bottom="1701" w:left="1701" w:header="851" w:footer="992" w:gutter="0"/>' + (S.vert ? '<w:textDirection w:val="tbRl"/>' : '') + '</w:sectPr>';
   const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>' + body.join('') + sect + '</w:body></w:document>';
-  const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="游明朝" w:eastAsia="游明朝" w:hAnsi="游明朝" w:cs="Times New Roman"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:lang w:val="en-US" w:eastAsia="ja-JP"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="360" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>';
+  const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="游明朝" w:eastAsia="游明朝" w:hAnsi="游明朝" w:cs="Times New Roman"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:lang w:val="en-US" w:eastAsia="ja-JP"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="360" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="Caption"><w:name w:val="caption"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:uiPriority w:val="35"/><w:unhideWhenUsed/><w:qFormat/><w:pPr><w:spacing w:before="60" w:after="180"/></w:pPr><w:rPr><w:b/><w:bCs/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:style></w:styles>';
   const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' + media.map(m => '<Relationship Id="' + m.rid + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/' + m.file + '"/>').join('') + '</Relationships>';
   const ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
   const root = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
