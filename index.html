@@ -236,6 +236,26 @@ dialog{width:440px}
 #rbed .acts .btn{padding:4px 8px;font-size:12px}
 #rbst{color:var(--muted);font-size:12px}
 aside.hide{display:none}
+#pomoSide{display:flex;align-items:center;gap:10px;background:var(--ui);border:1px solid var(--uiline);border-radius:14px;padding:8px 10px;cursor:pointer;color:var(--uiink)}
+#pomoSide[hidden],#pomoMini[hidden]{display:none!important}
+#stats:not(.side) #pomoSide{display:none!important}
+#stats.side #pomoMini{display:none!important}
+#pomoSide svg{width:44px;height:44px;flex:none;transform:rotate(-90deg)}
+.ptrk2{fill:none;stroke:var(--uiline);stroke-width:5}
+.parc2{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;transition:stroke-dasharray .5s linear}
+#pomoSide.rest .parc2{stroke:#3d8a4f}
+#pomoSide.paused{opacity:.75}
+.psx{flex:1;min-width:0}
+.pst{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.pst b{font:600 20px/1 "SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.pst span{font-size:12px;color:var(--muted)}
+.psdots{display:inline-flex;gap:3px}.psdots i{width:6px;height:6px;border-radius:50%;border:1.5px solid var(--accent)}.psdots i.f{background:var(--accent)}
+.psw{font-size:12px;color:var(--muted);margin-top:2px}
+.psw b{color:var(--uiink)}
+.psw .neg{color:#c43c3c}
+#pomoMini{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums;cursor:pointer;color:var(--uiink);font-weight:bold}
+.psum{font-size:12px;color:var(--muted);margin-bottom:8px;line-height:1.6}
+.psum b{color:var(--uiink)}
 #dropc{position:absolute;display:none;background:var(--accent);pointer-events:none;z-index:4;box-shadow:0 0 0 2px rgba(255,255,255,.6)}
 #dmGhost{position:fixed;z-index:90;pointer-events:none;background:var(--ui);color:var(--uiink);border:2px solid var(--accent);border-radius:8px;padding:4px 9px;font-size:14px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:.93}
 #dmGhost.copy::before{content:'＋ ';color:var(--accent);font-weight:bold}
@@ -434,7 +454,7 @@ aside{order:3}
 <body>
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
-  <h1>文字かぞえエディタ<small>v0.26</small></h1>
+  <h1>文字かぞえエディタ<small>v0.28</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn" id="bDir" title="縦書き・横書きを切り替え"><span class="dirIc"></span><span class="dirTx">横書き</span></button>
@@ -498,6 +518,8 @@ aside{order:3}
 </nav>
 <div id="backdrop"></div>
 <div id="stats">
+  <div id="pomoSide" hidden><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="ptrk2"/><circle cx="22" cy="22" r="18" class="parc2" id="psArc" pathLength="100" stroke-dasharray="100 100"/></svg><div class="psx"><div class="pst"><b id="psTime">25:00</b><span id="psPh">書く</span><span class="psdots" id="psDots"></span></div><div class="psw" id="psSess"></div><div class="psw" id="psDay"></div></div></div>
+  <span id="pomoMini" hidden></span>
   <div id="meter"></div>
   <span id="meterMini"></span>
   <span class="plainOnly" id="cntW"><i class="ic" data-i="pencil"></i>文字数 <span class="big" id="cnt">0</span> 字</span>
@@ -573,6 +595,7 @@ aside{order:3}
   <div class="pph" id="poPhase">書く</div>
   <div class="pring"><svg viewBox="0 0 120 120"><circle class="ptrk" cx="60" cy="60" r="50"/><circle class="parc" id="poArc" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="100 100"/></svg><div class="ptime" id="poTime">25:00</div></div>
   <div class="pdots" id="poDots"></div>
+  <div class="psum" id="poSum"></div>
   <div class="pbtns"><button class="btn" id="poGo"><i class="ic" data-i="player-play"></i><span>はじめる</span></button><button class="btn" id="poSkip" title="次へ飛ばす"><i class="ic" data-i="player-skip-forward"></i></button><button class="btn" id="poReset" title="はじめから"><i class="ic" data-i="refresh"></i></button></div>
   <div class="pnote">時間は ⚙️ の「たいまー」たぶで変えられる</div>
 </div>
@@ -1300,6 +1323,7 @@ function updateMeter(){
   $('#mmV').textContent = fmt(n);
 }
 function updateStats(text){
+  if(typeof poTrack === 'function') poTrack(L.count);
   $('#cnt').textContent = fmt(L.count);
   const hs = $('#hkst');
   hs.textContent = L.hk ? '半角カナ ' + L.hk + ' 字' : ''; hs.classList.toggle('show', L.hk > 0);
@@ -1566,7 +1590,19 @@ const PKEY = 'mojikazoe-pomo', baseTitle = document.title;
 let PO = {phase:'work', running:false, endAt:0, remain:0, done:0};
 const pdur = ph => 60000 * (ph === 'work' ? S.pomoWork : ph === 'short' ? S.pomoShort : S.pomoLong);
 const PNAME = {work:'書く', short:'休む', long:'長い休み'};
-function poLoad(){ try{ Object.assign(PO, JSON.parse(localStorage.getItem(PKEY) || '{}')); }catch(err){} if(!PO.remain && !PO.running) PO.remain = pdur(PO.phase); }
+function todayKey(){ const d = new Date(), z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth()+1) + '-' + z(d.getDate()); }
+function poDay(){ if(!PO.today || PO.today.d !== todayKey()) PO.today = {d:todayKey(), rounds:0, written:0}; return PO.today; }
+function poLoad(){ try{ Object.assign(PO, JSON.parse(localStorage.getItem(PKEY) || '{}')); }catch(err){} if(!PO.remain && !PO.running) PO.remain = pdur(PO.phase); if(typeof PO.sess !== 'number') PO.sess = 0; poDay(); }
+let lastCnt = {id:null, n:0}, poSaveT = 0;
+function poTrack(n){
+  const id = typeof DOCS !== 'undefined' ? DOCS.active : null;
+  if(PO.running && PO.phase === 'work' && lastCnt.id === id && id){
+    const d = n - lastCnt.n;
+    if(d){ PO.sess = (PO.sess || 0) + d; poDay().written += d; clearTimeout(poSaveT); poSaveT = setTimeout(poSave, 800); }
+  }
+  lastCnt = {id, n};
+}
+const sgn = n => (n >= 0 ? '＋' : '−') + fmt(Math.abs(n));
 function poSave(){ try{ localStorage.setItem(PKEY, JSON.stringify(PO)); }catch(err){} }
 const poLeft = () => PO.running ? Math.max(0, PO.endAt - Date.now()) : PO.remain;
 const mmss = ms => { const t = Math.ceil(ms / 1000); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
@@ -1586,13 +1622,13 @@ function poStart(){
   if(PO.running) return;
   try{ if('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); }catch(err){}
   try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume && actx.resume(); }catch(err){}
-  PO.endAt = Date.now() + PO.remain; PO.running = true; poSave(); poTick();
+  PO.endAt = Date.now() + PO.remain; PO.running = true; if(L) lastCnt = {id:DOCS.active, n:L.count}; poSave(); poTick();
 }
 function poPause(){ if(!PO.running) return; PO.remain = poLeft(); PO.running = false; poSave(); poTick(); }
-function poReset(){ PO = {phase:'work', running:false, endAt:0, remain:pdur('work'), done:0}; poSave(); poTick(); }
+function poReset(){ const t = PO.today; PO = {phase:'work', running:false, endAt:0, remain:pdur('work'), done:0, sess:0, today:t}; poSave(); poTick(); }
 function poNext(auto){
-  if(PO.phase === 'work'){ PO.done++; PO.phase = PO.done % S.pomoEvery === 0 ? 'long' : 'short'; }
-  else PO.phase = 'work';
+  if(PO.phase === 'work'){ PO.done++; poDay().rounds++; PO.lastSess = PO.sess || 0; PO.phase = PO.done % S.pomoEvery === 0 ? 'long' : 'short'; }
+  else { PO.phase = 'work'; PO.sess = 0; }
   PO.remain = pdur(PO.phase);
   if(auto){ PO.endAt = Date.now() + PO.remain; PO.running = true; } else PO.running = false;
   poSave(); poTick();
@@ -1603,7 +1639,7 @@ function poTick(){
     const was = PO.phase;
     chime();
     poNext(true);
-    notify(was === 'work' ? S.pomoWork + '分たったヨ。' + (PO.phase === 'long' ? S.pomoLong + '分の長い休みダカラ' : S.pomoShort + '分休もう') : '休みおわり。また' + S.pomoWork + '分書こう');
+    notify(was === 'work' ? S.pomoWork + '分たったヨ。この回は' + sgn(PO.lastSess || 0) + '字。' + (PO.phase === 'long' ? S.pomoLong + '分の長い休みダカラ' : S.pomoShort + '分休もう') : '休みおわり。また' + S.pomoWork + '分書こう');
     return;
   }
   const full = pdur(PO.phase), rest = PO.phase !== 'work';
@@ -1613,6 +1649,20 @@ function poTick(){
   btn.classList.toggle('rest', PO.running && rest);
   btn.classList.toggle('paused', !PO.running && left < full);
   document.title = PO.running ? (rest ? '☕ ' : '⏱ ') + mmss(left) + ' ' + baseTitle : baseTitle;
+  const day = poDay(), sess = PO.phase === 'work' ? (PO.sess || 0) : (PO.lastSess || 0);
+  const ps = $('#pomoSide'), pm = $('#pomoMini');
+  ps.hidden = !active; pm.hidden = !active;
+  if(active){
+    ps.classList.toggle('rest', rest); ps.classList.toggle('paused', !PO.running);
+    $('#psTime').textContent = mmss(left);
+    $('#psPh').textContent = PNAME[PO.phase] + (PO.running ? '' : '（とめてる）');
+    $('#psArc').setAttribute('stroke-dasharray', (left / full * 100).toFixed(2) + ' 100');
+    const k = S.pomoEvery, f = PO.done % k === 0 && PO.done && PO.phase === 'long' ? k : PO.done % k;
+    $('#psDots').innerHTML = Array.from({length:k}, (_, i) => '<i' + (i < f ? ' class="f"' : '') + '></i>').join('');
+    $('#psSess').innerHTML = (rest ? 'さっきの回 ' : 'この回 ') + '<b class="' + (sess < 0 ? 'neg' : '') + '">' + sgn(sess) + '字</b>';
+    $('#psDay').innerHTML = '今日 <b>' + day.rounds + '回</b>・<b>' + sgn(day.written) + '字</b>';
+    pm.textContent = (rest ? '☕ ' : '⏱ ') + mmss(left) + '　' + sgn(sess) + '字';
+  }
   const pane = $('#pomo');
   if(!pane.hidden){
     pane.classList.toggle('rest', rest);
@@ -1621,14 +1671,16 @@ function poTick(){
     $('#poArc').setAttribute('stroke-dasharray', (left / full * 100).toFixed(2) + ' 100');
     const k = S.pomoEvery, f = PO.done % k === 0 && PO.done && PO.phase === 'long' ? k : PO.done % k;
     $('#poDots').innerHTML = Array.from({length:k}, (_, i) => '<i' + (i < f ? ' class="f"' : '') + '></i>').join('');
+    $('#poSum').innerHTML = (rest ? 'さっきの回 ' : 'この回 ') + '<b>' + sgn(sess) + '字</b>　今日 <b>' + day.rounds + '回・' + sgn(day.written) + '字</b>';
     $('#poGo').innerHTML = '<i class="ic">' + icon(PO.running ? 'player-pause' : 'player-play') + '</i><span>' + (PO.running ? 'とめる' : (left < full ? 'つづける' : 'はじめる')) + '</span>';
   }
 }
+['#pomoSide', '#pomoMini'].forEach(sel => $(sel).addEventListener('click', e => { const p = $('#pomo'); p.hidden = false; poTick(); e.stopPropagation(); }));
 $('#bPomo').onclick = e => { const p = $('#pomo'); p.hidden = !p.hidden; poTick(); e.stopPropagation(); };
 $('#poGo').onclick = () => PO.running ? poPause() : poStart();
 $('#poSkip').onclick = () => poNext(PO.running);
 $('#poReset').onclick = () => { if(PO.done || poLeft() < pdur(PO.phase)){ if(!confirm('たいまーをはじめからにする？（回した数も0にもどるヨ）')) return; } poReset(); };
-document.addEventListener('pointerdown', e => { const p = $('#pomo'); if(!p.hidden && !p.contains(e.target) && !e.target.closest('#bPomo')) p.hidden = true; });
+document.addEventListener('pointerdown', e => { const p = $('#pomo'); if(!p.hidden && !p.contains(e.target) && !e.target.closest('#bPomo, #pomoSide, #pomoMini')) p.hidden = true; });
 setInterval(poTick, 500);
 
 
@@ -2054,9 +2106,27 @@ let rubyA = [];          // 自動のルビ
 let tokenizer = null, tokState = 'idle', prevVal = '';
 const kata2hira = t => t.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
 function rbStatus(msg){ $('#rbst').textContent = msg || ''; }
+let worker = null, wReady = false, reqId = 0, pending = null;
+const WSRC = "importScripts('" + KURO_JS + "');var tk=null;try{kuromoji.builder({dicPath:'" + KURO_DICT + "'}).build(function(err,t){if(err){postMessage({type:'err',msg:String(err)});return;}tk=t;postMessage({type:'ready'});});}catch(e){postMessage({type:'err',msg:String(e)});}" +
+  "onmessage=function(e){if(!tk)return;var out=e.data.lines.map(function(l){return tk.tokenize(l).map(function(x){return [x.surface_form,x.reading||''];});});postMessage({type:'tok',id:e.data.id,out:out});};";
+function startWorker(){
+  try{
+    const url = URL.createObjectURL(new Blob([WSRC], {type:'text/javascript'}));
+    worker = new Worker(url);
+  }catch(err){ worker = null; return false; }
+  worker.onmessage = e => {
+    const d = e.data;
+    if(d.type === 'ready'){ wReady = true; tokState = 'ready'; rbStatus(''); scheduleRuby(0); }
+    else if(d.type === 'err'){ tokState = 'error'; rbStatus('ルビ辞書を読めなかった（ネットを確認してネ）'); }
+    else if(d.type === 'tok' && pending && d.id === pending.id){ applyTokens(d.out); }
+  };
+  worker.onerror = () => { if(!wReady){ tokState = 'error'; rbStatus('ルビ辞書を読めなかった（ネットを確認してネ）'); } };
+  return true;
+}
 function ensureTokenizer(){
-  if(tokenizer || tokState === 'loading' || S.rubyLv === 'none') return;
-  tokState = 'loading'; rbStatus('ルビ辞書を読み込み中…');
+  if(tokenizer || wReady || tokState === 'loading' || S.rubyLv === 'none') return;
+  tokState = 'loading'; rbStatus('ルビ辞書を読み込み中…（書きながら待てるヨ）');
+  if(startWorker()) return;
   const go = () => {
     try{
       window.kuromoji.builder({dicPath: KURO_DICT}).build((err, t) => {
@@ -2089,9 +2159,40 @@ function alignRuby(surface, reading){
   for(const x of parts){ if(x.k){ out.push({o:x.s, l:x.t.length, r:m[gi++]}); } }
   return out;
 }
+function segsFrom(tokens, base, out){
+  let off = 0;
+  for(const [sf, rd] of tokens){
+    if(KANJI_RE.test(sf) && rd && rd !== '*'){
+      for(const seg of alignRuby(sf, rd)){
+        const bt = sf.substr(seg.o, seg.l);
+        if(S.rubyLv === 'hard' && ![...bt].some(c => KANJI_RE.test(c) && !JOYO.has(c))) continue;
+        if(!seg.r) continue;
+        out.push({s: base + off + seg.o, e: base + off + seg.o + seg.l, r: seg.r});
+      }
+    }
+    off += sf.length;
+  }
+}
+function applyTokens(out){
+  const p = pending; pending = null;
+  if(!p || ta.value !== p.text) return;
+  const res = [];
+  out.forEach((toks, k) => segsFrom(toks, p.bases[k], res));
+  rubyA = res;
+  renderRuby();
+}
 function computeAuto(){
+  if(S.rubyLv === 'none'){ rubyA = []; return; }
+  if(worker && wReady){
+    const text = ta.value, lines = [], bases = [];
+    let b = 0;
+    for(const line of text.split('\n')){ if(KANJI_RE.test(line)){ lines.push(line); bases.push(b); } b += line.length + 1; }
+    pending = {id:++reqId, text, bases};
+    worker.postMessage({id:reqId, lines});
+    return;
+  }
   rubyA = [];
-  if(!tokenizer || S.rubyLv === 'none') return;
+  if(!tokenizer) return;
   const text = ta.value;
   let base = 0;
   for(const line of text.split('\n')){
@@ -3133,7 +3234,8 @@ window.addEventListener('blur', hideMenu);
 let rzT = 0;
 window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => render(), 120); });
 document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden') save(); });
-window.addEventListener('pagehide', save);
+window.addEventListener('pagehide', () => { save(); poSave(); });
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden') poSave(); });
 
 if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => render());
 const c0 = load();
