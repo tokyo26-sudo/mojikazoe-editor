@@ -298,11 +298,15 @@ main.p2left #pane2{order:0;border-left:0;border-right:1px solid var(--uiline)}
 aside{order:3}
 @media (min-width:761px){main.sideL aside{order:-1;border-left:0;border-right:1px solid var(--uiline)}}
 .swaprow{display:none}
-#stats.side .swaprow{display:flex;justify-content:flex-start;margin:-2px 0 -6px}
-main.sideL #stats.side .swaprow{justify-content:flex-end}
-#bSwapSide{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:6px;width:24px;height:20px;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;opacity:.45;transition:opacity .15s}
-#bSwapSide:hover,#bSwapSide:focus-visible{opacity:1;border-color:var(--uiline);background:var(--btn);color:var(--uiink)}
-#bSwapSide .ic{width:15px;height:15px}
+#stats.side .swaprow{display:flex;justify-content:flex-start;gap:2px;margin:-2px 0 -6px}
+main.sideL #stats.side .swaprow{flex-direction:row-reverse}
+main.sideL #stats.side .swaprow{justify-content:flex-start}
+#stats .sqb{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:6px;width:24px;height:20px;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;opacity:.45;transition:opacity .15s}
+#stats .sqb:hover,#stats .sqb:focus-visible{opacity:1;border-color:var(--uiline);background:var(--btn);color:var(--uiink)}
+#stats .sqb .ic{width:15px;height:15px}
+#undoBar{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:61;display:none;align-items:center;gap:10px;background:rgba(20,20,20,.9);color:#fff;padding:7px 8px 7px 16px;border-radius:22px;font-size:13px}
+#undoBar.show{display:flex}
+#undoBar button{border:0;background:#fff;color:#222;border-radius:14px;padding:4px 12px;font:inherit;font-weight:bold;cursor:pointer}
 .p2h{order:2;display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--ui2);border-top:1px solid var(--uiline);flex-wrap:wrap}
 #p2body{order:1}
 #p2sel{max-width:200px;padding:3px 6px;border:1px solid var(--uiline);border-radius:6px;background:var(--btn);color:var(--uiink);font-size:13px}
@@ -532,7 +536,7 @@ main.sideL #stats.side .swaprow{justify-content:flex-end}
 <body>
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
-  <h1>文字かぞえエディタ<small>v0.31</small></h1>
+  <h1>文字かぞえエディタ<small>v0.32</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn" id="bDir" title="縦書き・横書きを切り替え"><span class="dirIc"></span><span class="dirTx">横書き</span></button>
@@ -587,6 +591,8 @@ main.sideL #stats.side .swaprow{justify-content:flex-end}
   <div class="note">範囲を選んでいたらそこだけ、選んでいなければ全部を直す（Ctrl+Z で戻せる）</div>
   <h3>設定</h3>
   <button class="btn dbtn" id="bSet"><i class="ic" data-i="settings"></i>設定をひらく</button>
+  <button class="btn dbtn" id="bSimple"><i class="ic" data-i="refresh"></i>シンプルにもどす</button>
+  <div class="note">見た目や表示を飾りなしの形にもどす。原稿・たぶ・ごみ箱・たいまーの記録・表記ゆれるーる・原稿ごとの字数×行数／縦横／目標はそのまま</div>
   <div class="note" style="margin-top:14px">
     ・全角は1字、半角（英数・記号・空白・半角カナ）は0.5字、改行は0字で数える<br>
     ・半角カナは黄色いしるしがつく<br>
@@ -595,8 +601,9 @@ main.sideL #stats.side .swaprow{justify-content:flex-end}
   </div>
 </nav>
 <div id="backdrop"></div>
+<div id="undoBar"><span>シンプルにしたヨ</span><button type="button" id="bUndoSimple">元にもどす</button></div>
 <div id="stats">
-  <div class="swaprow"><button type="button" id="bSwapSide" title="柱を左右入れかえ" aria-label="柱を左右入れかえ"><i class="ic" data-i="arrows-left-right"></i></button></div>
+  <div class="swaprow"><button type="button" id="bSwapSide" class="sqb" title="柱を左右入れかえ" aria-label="柱を左右入れかえ"><i class="ic" data-i="arrows-left-right"></i></button><button type="button" id="bLookSet" class="sqb" title="見た目の設定" aria-label="見た目の設定"><i class="ic" data-i="palette"></i></button></div>
   <div id="pomoSide" class="lcdp" hidden><svg id="psK" viewBox="0 0 68 68"></svg><div class="psdig"><span class="lq"><span class="g">88:88</span><span class="v" id="psDigT">25:00</span></span></div><div class="psring"><svg id="psArcSvg" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="ptrk2"/><circle cx="22" cy="22" r="18" class="parc2" id="psArc" pathLength="100" stroke-dasharray="100 100"/></svg><b id="psTime">25:00</b></div><div class="psx"><div class="pst"><span id="psPh">書く</span><span class="psdots" id="psDots"></span></div><div class="psw" id="psSess"></div><div class="psw" id="psDay"></div></div></div>
   <span id="pomoMini" hidden></span>
   <div id="meter"></div>
@@ -1045,6 +1052,24 @@ $('#bSwapSide').onclick = e => {
   S.statsPos = S.statsPos === 'left' ? 'right' : 'left';
   save(); render();
   toast(S.statsPos === 'left' ? '柱を左にしたヨ' : '柱を右にしたヨ');
+};
+$('#bLookSet').onclick = e => { e.stopPropagation(); openSettings(); showTab('look'); };
+const SIMPLE = {statsStyle:'plain', pomoFace:'ring', rubyLv:'none', twOn:false, theme:'kinari', font:'mincho', size:'auto', lines:'grid', genko:false, margin:false, statsPos:'right', charScale:'0.74', lineGap:'none', paperAlign:'center', lcdColor:'A'};
+let simpleBak = null, undoT = 0;
+function applyAllSettings(){ setTwBtn(); applyLook(); scheduleRuby(0); render(); save(); poTick(); }
+$('#bSimple').onclick = () => {
+  if(!confirm('見た目と表示をシンプルな形にもどす？（原稿や記録はそのままダカラ）')) return;
+  closeDrawer();
+  simpleBak = {};
+  for(const k in SIMPLE) simpleBak[k] = S[k];
+  Object.assign(S, SIMPLE);
+  applyAllSettings();
+  const u = $('#undoBar'); u.classList.add('show');
+  clearTimeout(undoT); undoT = setTimeout(() => u.classList.remove('show'), 8000);
+};
+$('#bUndoSimple').onclick = () => {
+  if(simpleBak){ Object.assign(S, simpleBak); simpleBak = null; applyAllSettings(); toast('元にもどしたヨ'); }
+  $('#undoBar').classList.remove('show');
 };
 function updateSide(text){
   const has = S.head !== 'none' && text.slice(memoInfo(text).bodyStart).split('\n').some(p => isHeadAt(p, 0));
