@@ -98,6 +98,8 @@ button,select,input{font:inherit;font-size:14px}
 #saved{color:var(--muted);font-size:12px}
 main{flex:1;display:flex;min-height:0}
 #scroller{flex:1;overflow:auto;position:relative;padding:16px;-webkit-overflow-scrolling:touch}
+#scroller.spaceGrab,#scroller.spaceGrab *,.panning,.panning *{cursor:grabbing!important}
+#scroller.spaceGrab:not(.panning),#scroller.spaceGrab:not(.panning) *{cursor:grab!important}
 #scroller.vert{direction:rtl}
 #paper{position:relative;background:var(--paper);box-shadow:var(--shadow);color:var(--ink);direction:ltr;margin:0 auto;cursor:text;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;line-height:1}
 #paper.selmode{touch-action:none;cursor:crosshair}
@@ -584,7 +586,7 @@ main.sideL #stats.side .swaprow{justify-content:flex-start}
 <body>
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
-  <h1>文字かぞえエディタ<small>v0.36</small></h1>
+  <h1>文字かぞえエディタ<small>v0.37</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn" id="bDir" title="縦書き・横書きを切り替え"><span class="dirIc"></span><span class="dirTx">横書き</span></button>
@@ -760,6 +762,8 @@ main.sideL #stats.side .swaprow{justify-content:flex-start}
     <h4 id="h-dir">縦書き・行固定</h4>
     <ul>
       <li><i class="ic" data-i="text-direction-ltr"></i> ボタンで縦書き・横書きを切りかえ</li>
+      <li>縦書きのときはマウスのホイールで左右に動く。上に回すと左、下に回すと右ダカラ（<kbd>Shift</kbd>を押しながらだと上下）</li>
+      <li>紙をつかんで動かすには：<kbd>スペース</kbd>を押しながらドラッグ、ホイールを押しこんでドラッグ、紙の外の灰色のとこをドラッグ。どれでもいいヨ</li>
       <li><i class="ic" data-i="focus-centered"></i> 行固定：書いてる行がいつも同じ高さに来る。タイプライターみたいに書けるヨ</li>
     </ul>
 
@@ -2196,6 +2200,62 @@ setTimeout(() => {
   d.style.top = (r.bottom + 8) + 'px'; d.style.left = Math.max(8, r.right - d.offsetWidth + 6) + 'px';
   setTimeout(() => { d.style.opacity = 0; setTimeout(() => d.remove(), 400); }, 6000);
 }, 900);
+/* ---------- ホイールで横、つかんで動かす ---------- */
+function wheelVert(el){
+  el.addEventListener('wheel', e => {
+    if(!S.vert || e.ctrlKey || e.metaKey) return;
+    const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.clientHeight : 1;
+    if(e.shiftKey){ if(Math.abs(e.deltaY) < Math.abs(e.deltaX)) return; e.preventDefault(); el.scrollTop += e.deltaY * k; return; }
+    if(Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+    e.preventDefault(); el.scrollLeft += e.deltaY * k;
+  }, {passive:false});
+}
+wheelVert(scroller); wheelVert($('#p2body'));
+let spaceHeld = false, spaceAt = null, panning = null, panEnd = 0;
+const panQuiet = () => !!panning || performance.now() - panEnd < 400;
+['paste', 'beforeinput'].forEach(t => window.addEventListener(t, e => { if(panQuiet() && (t === 'paste' || /Paste/.test(e.inputType || ''))){ e.preventDefault(); e.stopImmediatePropagation(); } }, true));
+window.addEventListener('keydown', e => {
+  if(e.target !== ta && e.target !== document.body) return;
+  if(e.key !== ' ' || e.isComposing || e.keyCode === 229 || e.ctrlKey || e.metaKey || e.altKey) return;
+  if(e.repeat){ if(spaceHeld) e.preventDefault(); return; }
+  spaceHeld = true; spaceAt = e.target === ta ? {pos:ta.selectionStart, len:ta.value.length} : null;
+  scroller.classList.add('spaceGrab');
+});
+const spaceUp = () => { spaceHeld = false; scroller.classList.remove('spaceGrab'); };
+window.addEventListener('keyup', e => { if(e.key === ' ') spaceUp(); });
+window.addEventListener('blur', spaceUp);
+function startPan(el, e, onEnd){
+  e.preventDefault(); e.stopPropagation();
+  const x0 = e.clientX, y0 = e.clientY, sl = el.scrollLeft, st = el.scrollTop;
+  panning = {moved:false};
+  document.body.classList.add('panning');
+  const mv = ev => { const dx = ev.clientX - x0, dy = ev.clientY - y0; if(Math.abs(dx) + Math.abs(dy) > 3) panning.moved = true; el.scrollLeft = sl - dx; el.scrollTop = st - dy; };
+  const up = () => { removeEventListener('pointermove', mv, true); removeEventListener('pointerup', up, true); removeEventListener('pointercancel', up, true); document.body.classList.remove('panning'); const m = panning.moved; panning = null; panEnd = performance.now(); const fx = el.scrollLeft, fy = el.scrollTop; if(onEnd) onEnd(m); const keep = () => { el.scrollLeft = fx; el.scrollTop = fy; }; keep(); requestAnimationFrame(() => { keep(); setTimeout(keep, 30); }); };
+  addEventListener('pointermove', mv, true); addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true);
+}
+scroller.addEventListener('pointerdown', e => {
+  if(e.pointerType === 'touch') return;
+  const outside = e.button === 0 && !e.target.closest('#paper');
+  if(!(e.button === 1 || (e.button === 0 && spaceHeld) || outside)) return;
+  if(e.button === 0 && spaceHeld && spaceAt){
+    const v = ta.value, c = v[spaceAt.pos];
+    if(v.length === spaceAt.len + 1 && (c === ' ' || c === '　')){ ta.setSelectionRange(spaceAt.pos, spaceAt.pos + 1); document.execCommand('delete'); }
+    spaceAt = null;
+  }
+  const had = document.activeElement === ta;
+  startPan(scroller, e, () => { if(had) focusTA(); });
+}, true);
+['mousedown', 'mouseup', 'auxclick'].forEach(t => [scroller, $('#p2body')].forEach(el => el.addEventListener(t, e => { if(e.button === 1) e.preventDefault(); }, true)));
+{
+  const pb = $('#p2body');
+  let swallow = false;
+  pb.addEventListener('pointerdown', e => {
+    if(e.pointerType === 'touch' || (e.button !== 0 && e.button !== 1)) return;
+    startPan(pb, e, moved => { if(moved) swallow = true; });
+  }, true);
+  pb.addEventListener('click', e => { if(swallow){ swallow = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  pb.addEventListener('auxclick', e => { if(e.button === 1) e.preventDefault(); });
+}
 function updateStats(text){
   if(typeof poTrack === 'function') poTrack(L.count);
   const fmS = S.statsStyle === 'lcd' ? numS : fmt;
@@ -3579,8 +3639,8 @@ ta.addEventListener('input', () => { wantCol = null; twArm = true; syncRubyPosit
 ta.addEventListener('compositionstart', () => { comp = {start: ta.selectionStart, len: 0}; });
 ta.addEventListener('compositionupdate', e => { if(comp) comp.len = (e.data || '').length; });
 ta.addEventListener('compositionend', () => { comp = null; requestAnimationFrame(() => render()); });
-document.addEventListener('selectionchange', () => { if(document.activeElement === ta) updateCaret(!dragging); });
-['select','keyup','mouseup'].forEach(ev => ta.addEventListener(ev, () => updateCaret(!dragging)));
+document.addEventListener('selectionchange', () => { if(document.activeElement === ta) updateCaret(!dragging && !panQuiet()); });
+['select','keyup','mouseup'].forEach(ev => ta.addEventListener(ev, () => updateCaret(!dragging && !panQuiet())));
 
 function setSel(a, b){
   if(b < a) ta.setSelectionRange(b, a, 'backward');
