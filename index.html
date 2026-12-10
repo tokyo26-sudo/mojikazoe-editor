@@ -618,6 +618,25 @@ body.simple #helpDlg .simpleNote{display:block}
 #logDlg .lgb{overflow:auto;padding:12px 14px 16px}
 #logDlg canvas{display:block;width:100%;height:auto;border:1px solid var(--uiline);border-radius:8px;background:#fff}
 #logDlg .lgempty{padding:40px 10px;text-align:center;color:var(--muted)}
+
+.kinrow{flex-direction:column;align-items:stretch!important}
+.kinbox{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.kinsets{display:flex;gap:6px;flex-wrap:wrap}
+.kintiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:6px}
+.ktile{border:1px solid var(--uiline);border-radius:10px;padding:7px;background:var(--btn);color:var(--uiink);cursor:pointer;display:flex;flex-direction:column;gap:5px;text-align:left;font:inherit}
+.ktile.on{border:2px solid var(--accent);padding:6px}
+.ktile .kh{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:bold}
+.ktile .kh i{width:15px;height:15px;border-radius:4px;border:1.5px solid var(--uiline);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;line-height:1}
+.ktile.on .kh i{background:var(--accent);border-color:var(--accent);color:var(--acc-ink,#fff)}
+.ktile .kx{font-size:11px;color:var(--muted);line-height:1.4}
+.kmini{display:flex;gap:1px;font-size:12px;line-height:16px;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+.kmini span{width:16px;height:16px;text-align:center;background:#fffdf7;color:#222;border:.5px solid #e2d6c0;box-sizing:border-box}
+.kmini span.hl{color:#c0462b;font-weight:bold;background:#fde9e3}
+.kmini span.hang{border:0;background:transparent;width:10px;margin-left:-2px}
+.kmini span.out{border:.5px dashed #c0462b;background:transparent}
+.kmini .br{width:6px;border:0;background:transparent;color:var(--muted)}
+.kinadd{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.kinadd input{width:9em;padding:3px 6px;border:1px solid var(--uiline);border-radius:5px;background:var(--btn);color:var(--uiink);margin-left:4px}
 #meter,#meterMini{display:none}
 #stats.meterOn.side #meter{display:block}
 #stats.meterOn.side .plainOnly{display:none!important}
@@ -703,7 +722,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.51</small></h1>
+  <h1>文字かぞえエディタ<small>v0.52</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -912,7 +931,7 @@ body.simple #helpDlg .simpleNote{display:block}
     <ul>
       <li>紙をクリックしたらそのまま書けるノ。1行の字数と行数は ⚙️ の「紙」で決める</li>
       <li>行数をはみ出した行は色が変わる。止めはしないから安心して書いてネ</li>
-      <li>禁則（「。」が行の頭に来ないようにするやつ）は ⚙️ の「組みかた」で選べる。ふだんは前の行にぶら下げ</li>
+      <li>禁則（「。」が行の頭に来ないようにするやつ）は ⚙️ の「組みかた」で選べる。ふだんは前の行にぶら下げ。どの字を禁則にするかも、句読点・音引き・小さいかな…とグループごとにオンオフできるし、「きびしい／ゆるい」で一発切りかえもできるヨ</li>
       <li>「原稿用紙」の線にすると、本物っぽい原稿用紙になるヨ。大きさは140字・200字・400字・自分で決める、から選べる。魚尾のかたちも3つ</li>
     </ul>
 
@@ -1167,6 +1186,12 @@ body.simple #helpDlg .simpleNote{display:block}
       <option value="push">追い出し（前の字ごと次の行へ）</option>
       <option value="none">しない（マス目どおり）</option>
     </select></div>
+  <div class="row kinrow" data-tab="kumi"><label>行頭・行末に来ない字<br><small>（オンにした字は行の頭に来ないよう、前の行にぶら下げたり追い出したりするヨ）</small></label>
+    <div class="kinbox">
+      <div class="kinsets"><button type="button" class="btn sm" data-set="hard">きびしい（ぜんぶオン）</button><button type="button" class="btn sm" data-set="soft">ゆるい（ー・小さいかなはオフ）</button></div>
+      <div class="kintiles" id="kinTiles"></div>
+      <div class="kinadd"><label>行頭に来ない字を足す <input id="kinAddS" placeholder="例：〜％" maxlength="40"></label><label>行末に来ない字を足す <input id="kinAddE" placeholder="例：＃＄" maxlength="40"></label></div>
+    </div></div>
   <div class="row" data-tab="kumi"><label for="sPair">半角英数のマス</label>
     <select id="sPair"><option value="1">2字で1マス</option><option value="0">1字で1マス</option></select></div>
   <div class="row" data-tab="kumi"><label for="sWrap">半角の単語が行末にかかったら</label>
@@ -1206,9 +1231,9 @@ body.simple #helpDlg .simpleNote{display:block}
 (function(){
 'use strict';
 const KEY = 'mojikazoe-editor';
-const NO_START = '、。，．,.）)］]｝}」』】〕〉》〙〗’”ゝゞヽヾ々ーぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶ・：；:;!?！？‼⁇⁈⁉';
-const NO_END = '（(［[｛{「『【〔〈《〘〖‘“';
-const DEF = {sideHidden:false, cols:19, rows:50, kinsoku:'hang', head:'#', genko:false, font:'mincho', size:'auto', vert:false, goal:0, theme:'kinari', grid:true, pair:true, tcy3:'squeeze', lines:'grid', margin:false, wrap:'word', sv:9, gkColor:'shu', order:'asc', halfFont:'fit', rubyLv:'none', rubyFmt:'aozora', rubyGap:false, rubyShow:true, twOn:false, twPos:'upper', memoWL:true, stickyRuler:true, exportMemo:true, imeGap:'some', charScale:'0.74', lineGap:'none', hardWrap:false, statsPos:'right', paperAlign:'center', statsStyle:'meter', lcdColor:'A', pomoFace:'digital', speedWin:'3', pomoWork:25, pomoShort:5, pomoLong:15, pomoEvery:4, split:false, cmp:false, splitOther:'', splitSide:'left', yureSets:[], yureActive:'builtin', scrollLink:true, uiMode:'simple', fullBak:null, gkSize:'20x20', gkCols:20, gkRows:20, gyobi:'std', speedMax:'300'};
+const KIN_G = {kuto:'、。，．,.', close:'）)］]｝}」』】〕〉》〙〗’”', chou:'ー', small:'ぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶ', rep:'ゝゞヽヾ々', naka:'・：；:;', bang:'!?！？‼⁇⁈⁉', open:'（(［[｛{「『【〔〈《〘〖‘“'};
+let NO_START = '', NO_END = '';
+const DEF = {sideHidden:false, cols:19, rows:50, kinsoku:'hang', head:'#', genko:false, font:'mincho', size:'auto', vert:false, goal:0, theme:'kinari', grid:true, pair:true, tcy3:'squeeze', lines:'grid', margin:false, wrap:'word', sv:9, gkColor:'shu', order:'asc', halfFont:'fit', rubyLv:'none', rubyFmt:'aozora', rubyGap:false, rubyShow:true, twOn:false, twPos:'upper', memoWL:true, stickyRuler:true, exportMemo:true, imeGap:'some', charScale:'0.74', lineGap:'none', hardWrap:false, statsPos:'right', paperAlign:'center', statsStyle:'meter', lcdColor:'A', pomoFace:'digital', speedWin:'3', pomoWork:25, pomoShort:5, pomoLong:15, pomoEvery:4, split:false, cmp:false, splitOther:'', splitSide:'left', yureSets:[], yureActive:'builtin', scrollLink:true, uiMode:'simple', fullBak:null, gkSize:'20x20', gkCols:20, gkRows:20, gyobi:'std', speedMax:'300', kinG:{kuto:true, close:true, chou:true, small:true, rep:true, naka:true, bang:true, open:true}, kinAddS:'', kinAddE:''};
 const SYS_MIN = '"BIZ UDPMincho","BIZ UDMincho","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif';
 const SYS_GOT = '"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP",sans-serif';
 /* g: Google Fonts の名前（使うときだけ読み込む） */
@@ -2886,6 +2911,43 @@ $('#bLog').onclick = () => { closeDrawer(); logSave(); logDraw(); logDlg.showMod
 $('#lgX').onclick = () => logDlg.close ? logDlg.close() : logDlg.removeAttribute('open');
 logDlg.addEventListener('click', e => { if(e.target === logDlg) $('#lgX').click(); });
 $('#lgPng').onclick = () => $('#lgCv').toBlob(b => { if(b){ saveBlob(b, fileBase() + '_記録.png'); toast('グラフを画像で保存したヨ'); } }, 'image/png');
+
+/* ---------- 禁則の字（グループ） ---------- */
+const KIN_UI = [
+  {k:'kuto', n:'句読点', a:'あいうえお', b:'。', on:'行頭の「、」「。」を前の行へ'},
+  {k:'close', n:'閉じかっこ', a:'「あいうえ', b:'」', on:'行頭の「」」「）」を前の行へ'},
+  {k:'chou', n:'音引き', a:'あいうコヒ', b:'ー', on:'行頭の「ー」を前の行へ'},
+  {k:'small', n:'小さいかな', a:'あいうきし', b:'ょ', on:'行頭の「ょ」「ッ」を前の行へ'},
+  {k:'rep', n:'くりかえし記号', a:'あいう人時', b:'々', on:'行頭の「々」「ゝ」を前の行へ'},
+  {k:'naka', n:'中黒・コロン', a:'あいうえＡ', b:'・', on:'行頭の「・」「：」を前の行へ'},
+  {k:'bang', n:'！？', a:'あいうえお', b:'！', on:'行頭の「！」「？」を前の行へ'},
+  {k:'open', n:'開きかっこ（行末）', a:'あいうえ「', b:'あ', on:'行末の「「」「（」を次の行の頭へ', end:true}
+];
+function updKin(){
+  const g = S.kinG || {};
+  NO_START = Object.keys(KIN_G).filter(k => k !== 'open' && g[k] !== false).map(k => KIN_G[k]).join('') + (S.kinAddS || '');
+  NO_END = (g.open !== false ? KIN_G.open : '') + (S.kinAddE || '');
+}
+function kinMini(t, on){
+  const A = [...t.a], sp = (c, cl) => '<span' + (cl ? ' class="' + cl + '"' : '') + '>' + c + '</span>';
+  if(t.end){
+    if(on) return '<div class="kmini">' + A.slice(0, 4).map(c => sp(c)).join('') + sp('', 'out') + '</div><div class="kmini">' + sp('「', 'hl') + sp(t.b) + '</div>';
+    return '<div class="kmini">' + A.map((c, i) => sp(c, i === 4 ? 'hl' : '')).join('') + '</div><div class="kmini">' + sp(t.b) + sp('う') + '</div>';
+  }
+  if(on) return '<div class="kmini">' + A.map(c => sp(c)).join('') + sp(t.b, 'hl hang') + '</div><div class="kmini">' + sp('か') + sp('き') + '</div>';
+  return '<div class="kmini">' + A.map(c => sp(c)).join('') + '</div><div class="kmini">' + sp(t.b, 'hl') + sp('か') + '</div>';
+}
+function kinUI(){
+  const g = S.kinG || (S.kinG = {});
+  $('#kinTiles').innerHTML = KIN_UI.map(t => { const on = g[t.k] !== false; return '<button type="button" class="ktile' + (on ? ' on' : '') + '" data-k="' + t.k + '"><span class="kh"><i>' + (on ? '✓' : '') + '</i>' + t.n + '</span>' + kinMini(t, on) + '<span class="kx">' + (on ? 'オン：' + t.on : 'オフ：そのまま置く') + '</span></button>'; }).join('');
+  if(document.activeElement !== $('#kinAddS')) $('#kinAddS').value = S.kinAddS || '';
+  if(document.activeElement !== $('#kinAddE')) $('#kinAddE').value = S.kinAddE || '';
+}
+const kinApply = () => { updKin(); kinUI(); render(); save(); };
+$('#kinTiles').addEventListener('click', e => { const b = e.target.closest('.ktile'); if(!b) return; e.stopPropagation(); const g = S.kinG = Object.assign({}, S.kinG || {}); g[b.dataset.k] = g[b.dataset.k] === false; kinApply(); });
+document.querySelectorAll('.kinsets button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); const g = S.kinG = {}; KIN_UI.forEach(t => g[t.k] = true); if(b.dataset.set === 'soft'){ g.chou = false; g.small = false; } kinApply(); toast(b.dataset.set === 'soft' ? 'ゆるい禁則にしたヨ' : 'きびしい禁則にしたヨ'); }));
+['kinAddS', 'kinAddE'].forEach(id => $('#' + id).addEventListener('input', e => { e.stopPropagation(); const v = [...new Set([...e.target.value.replace(/\s/g, '')])].join(''); S[id] = v; updKin(); render(); save(); }));
+['kinAddS', 'kinAddE'].forEach(id => $('#' + id).addEventListener('change', e => e.stopPropagation()));
 function updateStats(text){
   if(typeof poTrack === 'function') poTrack(L.count);
   const fmS = S.statsStyle === 'lcd' ? numS : fmt;
@@ -4263,7 +4325,7 @@ $('#impReplace').onclick = () => {
   const activeIdx = Math.max(0, d.docs.findIndex(x => x.id === d.active));
   DOCS = {docs: docs.length ? docs : [cleanDoc({})], active:null, trash:(d.trash || []).slice(0, MAXTRASH).map(cleanDoc)};
   DOCS.active = DOCS.docs[Math.min(activeIdx, DOCS.docs.length - 1)].id;
-  if(d.settings){ const keep = pickPer(); Object.assign(S, d.settings); PER.forEach(k => S[k] = keep[k]); applyLook(); }
+  if(d.settings){ const keep = pickPer(); Object.assign(S, d.settings); PER.forEach(k => S[k] = keep[k]); updKin(); applyLook(); }
   restoreImgs(d.imgs);
   if(d.logs && typeof d.logs === 'object'){ WLOG = d.logs; LOGP.dirty = true; logSave(); }
   closeImp(); applyDoc(curDoc()); save();
@@ -4605,6 +4667,7 @@ const SETMAP = [
   ['sHalfFont','halfFont'], ['sRubyLv','rubyLv'], ['sRubyFmt','rubyFmt'], ['sRubyGap','lineGap'], ['sCharScale','charScale'], ['sRubyShow','rubyShow','chk'], ['sTwPos','twPos'], ['sMemoWL','memoWL','chk'], ['sSticky','stickyRuler','chk'], ['sExportMemo','exportMemo','chk'], ['sImeGap','imeGap'], ['sPaperAlign','paperAlign'], ['sStatsPos','statsPos'], ['sStatsStyle','statsStyle'], ['sLcdColor','lcdColor'], ['sSpeedWin','speedWin'], ['sSpeedMax','speedMax'], ['sPomoFace','pomoFace'], ['sPomoWork','pomoWork','num'], ['sPomoShort','pomoShort','num'], ['sPomoLong','pomoLong','num'], ['sPomoEvery','pomoEvery','num'], ['sHardWrap','hardWrap','chk'], ['sGkSize','gkSize'], ['sGkCols','gkCols','num'], ['sGyobi','gyobi'], ['sGkRows','gkRows','num']
 ];
 function fillSettings(){
+  kinUI();
   for(const [id, key, t] of SETMAP){
     const el = $('#'+id);
     if(t === 'chk') el.checked = !!S[key];
@@ -4880,6 +4943,7 @@ document.addEventListener('visibilitychange', () => { if(document.visibilityStat
 
 if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => render());
 const c0 = load();
+updKin();
 applyLook();
 poLoad();
 setTwBtn();
