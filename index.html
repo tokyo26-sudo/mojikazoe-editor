@@ -594,6 +594,10 @@ body.simple #helpDlg .simpleNote{display:block}
 #stats.gBand #gauge .eh,#stats.gBand #gauge .sh{flex-direction:column;margin:0;gap:0}
 #stats.gBand #gauge .esub,#stats.gBand #gauge .ssub{display:none}
 #stats.gBand #meterMini{display:none!important}
+#poGo *,#poSkip *,#poReset *,#pomoSide *,#lTm *,#pomoMini *{pointer-events:none}
+.poset{border:1px solid var(--uiline);background:var(--btn);color:var(--uiink);border-radius:14px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:3px}
+.poset .ic{width:14px;height:14px}
+.poset:hover{background:var(--btnh)}
 #meter,#meterMini{display:none}
 #stats.meterOn.side #meter{display:block}
 #stats.meterOn.side .plainOnly{display:none!important}
@@ -679,7 +683,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.48</small></h1>
+  <h1>文字かぞえエディタ<small>v0.49</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -1027,7 +1031,7 @@ body.simple #helpDlg .simpleNote{display:block}
   <div class="pdots" id="poDots"></div>
   <div class="psum" id="poSum"></div>
   <div class="pbtns"><button class="btn" id="poGo"><i class="ic" data-i="player-play"></i><span>はじめる</span></button><button class="btn" id="poSkip" title="次へ飛ばす"><i class="ic" data-i="player-skip-forward"></i></button><button class="btn" id="poReset" title="はじめから"><i class="ic" data-i="refresh"></i></button></div>
-  <div class="pnote">時間は ⚙️ の「たいまー」たぶで変えられる</div>
+  <div class="pnote"><button type="button" id="poSet" class="poset"><i class="ic" data-i="settings"></i>で時間設定</button></div>
 </div>
 <dialog id="trashDlg"><div class="dlghead"><h2><i class="ic" data-i="trash"></i> ごみ箱</h2><button class="btn sm" id="trashX" aria-label="閉じる">✕</button></div>
   <ol id="trashList"></ol>
@@ -3148,12 +3152,13 @@ function poTick(){
     const k = S.pomoEvery, f = PO.done % k === 0 && PO.done && PO.phase === 'long' ? k : PO.done % k;
     $('#poDots').innerHTML = Array.from({length:k}, (_, i) => '<i' + (i < f ? ' class="f"' : '') + '></i>').join('');
     $('#poSum').innerHTML = (rest ? 'さっきの回 ' : 'この回 ') + '<b>' + sgn(sess) + '字</b>　今日 <b>' + day.rounds + '回・' + sgn(day.written) + '字</b>';
-    $('#poGo').innerHTML = '<i class="ic">' + icon(PO.running ? 'player-pause' : 'player-play') + '</i><span>' + (PO.running ? 'とめる' : (left < full ? 'つづける' : 'はじめる')) + '</span>';
+    { const gh = '<i class="ic">' + icon(PO.running ? 'player-pause' : 'player-play') + '</i><span>' + (PO.running ? 'とめる' : (left < full ? 'つづける' : 'はじめる')) + '</span>'; const gb = $('#poGo'); if(gb.dataset.h !== gh){ gb.innerHTML = gh; gb.dataset.h = gh; } }
   }
 }
 ['#pomoSide', '#pomoMini'].forEach(sel => $(sel).addEventListener('click', e => { const p = $('#pomo'); p.hidden = false; poTick(); e.stopPropagation(); }));
 $('#bPomo').onclick = e => { const p = $('#pomo'); p.hidden = !p.hidden; poTick(); e.stopPropagation(); };
 $('#poGo').onclick = () => PO.running ? poPause() : poStart();
+$('#poSet').onclick = () => { $('#pomo').hidden = true; openSettings(); showTab('pomo'); };
 $('#poSkip').onclick = () => poNext(PO.running);
 $('#poReset').onclick = () => { if(PO.done || poLeft() < pdur(PO.phase)){ if(!confirm('たいまーをはじめからにする？（回した数も0にもどるヨ）')) return; } poReset(); };
 document.addEventListener('pointerdown', e => { const p = $('#pomo'); if(!p.hidden && !p.contains(e.target) && !e.target.closest('#bPomo, #pomoSide, #pomoMini')) p.hidden = true; });
