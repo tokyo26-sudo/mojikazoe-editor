@@ -565,6 +565,31 @@ body.simple #helpDlg .simpleNote{display:block}
 #stHint.act:hover{opacity:1}
 #stats.bottom #dimW input{width:2.8em;padding:1px 3px}
 #stats.bottom #dimW #stHint{font-size:11px}
+
+.gcar .godo.mini{font-size:13px;margin:-40px auto 6px;position:relative;padding:2px;border-width:1.5px}
+.gecg{background:#04140c;border:2px solid #1d3b2b;border-radius:14px;padding:8px 8px 6px;color:#5cff9d;font-family:"SF Mono",Menlo,Consolas,monospace}
+.gecg .eh{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;margin:0 2px 5px}
+.gecg .eh b{font-size:20px;color:#7dffb4;font-weight:600}
+.gecg #eHeart{color:#7a2f2f;transition:color .1s}
+.gecg #eHeart.on{color:#ff5b5b}
+.gecg canvas,.gseis canvas{display:block;width:100%;height:auto;border-radius:6px}
+.gecg .esub{font-size:11px;color:#3fbf78;text-align:center;margin-top:4px;min-height:1em}
+.gecg .esub b{color:#7dffb4}
+.gecg .esub .over{color:#ff6b6b}
+.gseis{background:#e9e1cb;border:2px solid #b9a982;border-radius:14px;padding:8px 8px 6px;color:#4a3f2a}
+.gseis .sh{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;margin:0 2px 5px}
+.gseis .sh b{font-size:22px;color:#c0462b;font-weight:700}
+.gseis .sh span:last-child b{font-size:16px;color:#4a3f2a}
+.gseis canvas{border:1px solid #cbbf9f}
+.gseis .ssub{display:flex;justify-content:space-between;font-size:11px;margin:5px 2px 0}
+.gseis .ssub b{font-size:15px}
+.gseis .ssub .over{color:#c0462b}
+#stats.gBand #gauge{display:block;order:5}
+#stats.gBand #gauge .gecg,#stats.gBand #gauge .gseis{display:flex;align-items:center;gap:8px;padding:3px 8px;border-radius:9px}
+#stats.gBand #gauge canvas{width:200px;height:46px}
+#stats.gBand #gauge .eh,#stats.gBand #gauge .sh{flex-direction:column;margin:0;gap:0}
+#stats.gBand #gauge .esub,#stats.gBand #gauge .ssub{display:none}
+#stats.gBand #meterMini{display:none!important}
 #meter,#meterMini{display:none}
 #stats.meterOn.side #meter{display:block}
 #stats.meterOn.side .plainOnly{display:none!important}
@@ -592,7 +617,7 @@ body.simple #helpDlg .simpleNote{display:block}
 .minis{display:flex;justify-content:space-around;gap:4px}
 #meter .minis svg{width:46%}
 #stats.side #meterMini{display:none!important}
-#stats.meterOn:not(.side):not(.st-lcd) #cntW{display:none}
+#stats.meterOn:not(.side):not(.st-lcd):not(.gBand) #cntW{display:none}
 #stats:not(.meterOn) #meter{display:none!important}
 #meter .arc.zero{opacity:0}
 .minis .mv{font-size:16px;fill:var(--uiink);font-family:system-ui,sans-serif;font-weight:600}
@@ -650,7 +675,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.44</small></h1>
+  <h1>文字かぞえエディタ<small>v0.46</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -933,9 +958,9 @@ body.simple #helpDlg .simpleNote{display:block}
 
     <h4 id="h-meter">文字数の見せかた</h4>
     <ul>
-      <li>⚙️ の「見た目」で7種類：ふつうの数字・液晶・めーたー・車のメーター・回る数字・VUメーター・2連メーター</li>
+      <li>⚙️ の「見た目」で9種類：ふつうの数字・液晶・めーたー・スピードメーター・心電図・地震計・回る数字・VUメーター・2連メーター</li>
       <li>液晶の色は4つ＋テーマに合わせる。たいまーのデジタルも同じ色になるヨ</li>
-      <li>VUと2連は「書く勢い（字/分）」の針つき。変換中の字も数えるから、打ってるとぐりぐり動くダカラ</li>
+      <li>スピードメーター・心電図・地震計・VU・2連は「書く勢い（字/分）」が見える。変換中の字も数えるから、打ってるとぐりぐり動くダカラ。スピードメーターは0〜100字/分、地震計は勢いで震度0〜7が出るヨ</li>
     </ul>
 
     <h4 id="h-side">柱（右がわの列）</h4>
@@ -1050,7 +1075,7 @@ body.simple #helpDlg .simpleNote{display:block}
   <div class="row sok" data-tab="paper"><label for="sPaperAlign">紙の置き場所</label>
     <select id="sPaperAlign"><option value="left">左に寄せる</option><option value="center">まんなか</option><option value="right">右に寄せる</option></select></div>
   <div class="row" data-tab="look"><label for="sStatsStyle">文字数の見せかた</label>
-    <select id="sStatsStyle"><option value="plain">ふつうの数字</option><option value="lcd">液晶</option><option value="meter">めーたー</option><option value="car">車のメーター</option><option value="odo">回る数字</option><option value="vu">VUメーター</option><option value="twin">2連メーター</option></select></div>
+    <select id="sStatsStyle"><option value="plain">ふつうの数字</option><option value="lcd">液晶</option><option value="meter">めーたー</option><option value="car">スピードメーター</option><option value="ecg">心電図</option><option value="seis">地震計</option><option value="odo">回る数字</option><option value="vu">VUメーター</option><option value="twin">2連メーター</option></select></div>
   <div class="row" data-tab="look"><label for="sLcdColor">液晶の色<br><small>（液晶と、たいまーのデジタル）</small></label>
     <select id="sLcdColor"><option value="auto">テーマに合わせる</option><option value="A">液晶</option><option value="B">赤LED</option><option value="C">モダン</option><option value="D">細め</option></select></div>
   <div class="row" data-tab="look"><label for="sSpeedWin">勢いメーターの針<br><small>（VU・2連。変換中の字も数える）</small></label>
@@ -1811,7 +1836,9 @@ function updateMeter(){
 }
 
 /* ---------- 液晶・いろいろメーター ---------- */
-const G_STY = ['lcd','car','odo','vu','twin'];
+const G_STY = ['lcd','car','odo','vu','twin','ecg','seis'];
+const ANIM_STY = ['car','vu','twin','ecg','seis'];
+const WAVE = {beats:[], kick:0, lastBeat:0};
 function lcdKey(){
   if(S.lcdColor && S.lcdColor !== 'auto') return S.lcdColor;
   const t = S.theme || '';
@@ -1830,7 +1857,12 @@ const SPD = {hist:[], last:0, cur:0};
 ta.addEventListener('input', e => {
   const n = ta.value.length, d = n - SPD.last; SPD.last = n;
   const it = e.inputType || '';
-  if(d > 0 && d <= 12 && !/Paste|Drop|history/i.test(it)) SPD.hist.push([performance.now(), d]);
+  if(d > 0 && d <= 12 && !/Paste|Drop|history/i.test(it)){
+    const now = performance.now(); SPD.hist.push([now, d]);
+    if(now - WAVE.lastBeat < 160 && WAVE.beats.length){ const b = WAVE.beats[WAVE.beats.length - 1]; b.a = Math.min(1.25, b.a + .12); }
+    else { WAVE.beats.push({t:0, a:Math.min(1, .5 + d*.15)}); WAVE.lastBeat = now; }
+    WAVE.kick = Math.min(1.6, WAVE.kick + .5 + d*.12);
+  }
 });
 function speedNow(){
   const w = (+S.speedWin || 3) * 1000, now = performance.now();
@@ -1852,8 +1884,8 @@ function dialSVG(o){
     if(M){ const q = GP(cx, cy, r - r*.33, a); t += '<text x="'+q[0].toFixed(1)+'" y="'+(q[1]+3.5).toFixed(1)+'" text-anchor="middle" font-size="'+(r > 60 ? 11 : 9)+'" fill="#EDE8DA" font-family="system-ui,sans-serif">'+lab(v)+'</text>'; }
   }
   if(o.mark != null && o.mark <= max){ const a = a0 + (a1-a0)*o.mark/max, p = GP(cx, cy, r+9, a), p1 = GP(cx, cy, r+15, a-4), p2 = GP(cx, cy, r+15, a+4); t += '<polygon points="'+[p,p1,p2].map(q => q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+'" fill="#FFD24A"/>'; }
-  t += '<text x="'+cx+'" y="'+(cy + r*.42)+'" text-anchor="middle" font-size="9" fill="#8E877A" font-family="system-ui,sans-serif">'+unit+'</text>';
-  t += '<text id="'+id+'V" x="'+cx+'" y="'+(cy + r*.42 + (r > 60 ? 19 : 14))+'" text-anchor="middle" font-size="'+(r > 60 ? 16 : 12)+'" fill="#EDE8DA" font-family="SF Mono,Menlo,Consolas,monospace" font-weight="600"></text>';
+  if(!o.noTxt) t += '<text x="'+cx+'" y="'+(cy + r*.42)+'" text-anchor="middle" font-size="9" fill="#8E877A" font-family="system-ui,sans-serif">'+unit+'</text>';
+  if(!o.noTxt) t += '<text id="'+id+'V" x="'+cx+'" y="'+(cy + r*.42 + (r > 60 ? 19 : 14))+'" text-anchor="middle" font-size="'+(r > 60 ? 16 : 12)+'" fill="#EDE8DA" font-family="SF Mono,Menlo,Consolas,monospace" font-weight="600"></text>';
   t += '<g id="'+id+'" data-a0="'+a0+'" data-a1="'+a1+'" data-max="'+max+'" data-cx="'+cx+'" data-cy="'+cy+'" transform="rotate('+a0+' '+cx+' '+cy+')"><line x1="'+cx+'" y1="'+(cy + r*.18)+'" x2="'+cx+'" y2="'+(cy - r + 5)+'" stroke="'+ndl+'" stroke-width="3" stroke-linecap="round"/></g><circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.11)+'" fill="#2A2824" stroke="#55514A" stroke-width="2"/>';
   return t;
 }
@@ -1889,8 +1921,11 @@ function buildGauge(sty, key){
       + '<div class="lr" id="lSessR" hidden><span id="lSessL">この回</span><span id="lSess"></span></div></div>';
     $('#lTm').onclick = () => { const p = $('#pomo'); p.hidden = false; poTick(); };
   } else if(sty === 'car'){
-    const c = charScale();
-    g.innerHTML = '<div class="gpn"><svg viewBox="0 0 220 178">' + dialSVG({id:'gCar', cx:110, cy:100, r:80, a0:-135, a1:135, max:c.max, step:c.step, red:c.red, mark:c.mark, lab:c.lab, unit:c.unit, ndl:'#FF5A3C'}) + '</svg><div class="gsub" style="justify-content:center"><span id="gRest"></span></div></div>';
+    g.innerHTML = '<div class="gpn gcar"><svg viewBox="0 0 220 192">' + dialSVG({id:'gCar', cx:110, cy:96, r:80, a0:-135, a1:135, max:100, step:20, red:80, lab:v => String(v), unit:'', ndl:'#FF5A3C', noTxt:true}) + '<text id="gCarV" x="110" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#EDE8DA" font-family="SF Mono,Menlo,Consolas,monospace">0</text><text x="110" y="151" text-anchor="middle" font-size="9" fill="#8E877A" font-family="system-ui,sans-serif">字/分</text></svg><div class="godo mini" id="gOdo"></div><div class="gsub" style="justify-content:center"><span id="gRest"></span></div></div>';
+  } else if(sty === 'ecg'){
+    g.innerHTML = '<div class="gecg"><div class="eh"><span>勢い <b id="eBpm">0</b> 字/分</span><span><span id="eHeart">♥</span> <b id="eCnt">0</b> 字</span></div><canvas id="wCv" width="480" height="220"></canvas><div class="esub" id="gRest"></div></div>';
+  } else if(sty === 'seis'){
+    g.innerHTML = '<div class="gseis"><div class="sh"><span>震度 <b id="sLv">0</b></span><span><b id="sBpm">0</b> 字/分</span></div><canvas id="wCv" width="480" height="220"></canvas><div class="ssub"><span>文字数 <b id="sCnt">0</b></span><span id="gRest"></span></div></div>';
   } else if(sty === 'odo'){
     g.innerHTML = '<div class="gpn gvu" style="padding:12px 8px"><div style="text-align:center;font-size:11px;letter-spacing:.15em;color:#B9B2A2">文字数</div><div class="godo" id="gOdo"></div><div class="gbar"><i id="gOdoB"></i></div><div class="gsub" style="justify-content:center"><span id="gRest"></span></div></div>';
   } else if(sty === 'vu'){
@@ -1916,9 +1951,11 @@ function restTxt(n){
 }
 function updateGauge(){
   const sty = S.statsStyle, st = $('#stats');
-  if(!G_STY.includes(sty) || !st.classList.contains('side')){ if(gKey){ $('#gauge').innerHTML = ''; gKey = ''; } return; }
-  const c = (sty === 'car' || sty === 'twin') ? charScale() : null;
-  const key = sty + '|' + (c ? c.max + '/' + c.red : '');
+  const band = (sty === 'ecg' || sty === 'seis') && !st.classList.contains('side') && !st.classList.contains('bottom');
+  st.classList.toggle('gBand', band);
+  if(!G_STY.includes(sty) || (!st.classList.contains('side') && !band)){ if(gKey){ $('#gauge').innerHTML = ''; gKey = ''; } return; }
+  const c = sty === 'twin' ? charScale() : null;
+  const key = sty + '|' + (c ? c.max + '/' + c.red : '') + (band ? '|band' : '');
   if(key !== gKey) buildGauge(sty, key);
   const n = L.count, goal = S.goal | 0;
   if(sty === 'lcd'){
@@ -1934,9 +1971,11 @@ function updateGauge(){
     lcdTimer();
   } else {
     const gc = $('#gCnt'); if(gc) gc.textContent = fmt(n);
-    const gr = $('#gRest'); if(gr) gr.innerHTML = restTxt(n) || (sty === 'odo' || sty === 'car' ? '目盛りは ' + EC() + '字×' + ER() + '行' : '');
-    if(sty === 'odo') gOdo(n);
-    const v = $('#gCarV') || $('#gTaV'); if(v) v.textContent = fmt(n);
+    const gr = $('#gRest'); if(gr) gr.innerHTML = restTxt(n) || (sty === 'odo' ? '目盛りは ' + EC() + '字×' + ER() + '行' : '');
+    if(sty === 'odo' || sty === 'car') gOdo(n);
+    const v = $('#gTaV'); if(v) v.textContent = fmt(n);
+    const ec = $('#eCnt'); if(ec) ec.textContent = fmt(n);
+    const sc = $('#sCnt'); if(sc) sc.textContent = fmt(n);
   }
   gLoop();
 }
@@ -1949,8 +1988,66 @@ function gOdo(n){
   o.querySelectorAll('.stp').forEach((e, i) => { e.style.transform = 'translateY(' + (-1.35 * +ds[i]) + 'em)'; });
   o.querySelector('.hf').textContent = n - whole > 0.01 ? '.5' : '';
   const goal = S.goal | 0, b = $('#gOdoB');
+  if(!b) return;
   b.style.width = (goal > 0 ? Math.min(100, n / goal * 100) : Math.min(100, L.bodyUsed / ER() * 100)) + '%';
   b.style.background = goal > 0 && n > goal ? '#D83A2A' : '#FF5A3C';
+}
+
+/* 心電図・震度計 */
+function shindo(v){ return v < .5 ? '0' : v < 10 ? '1' : v < 25 ? '2' : v < 40 ? '3' : v < 55 ? '4' : v < 65 ? '5弱' : v < 75 ? '5強' : v < 85 ? '6弱' : v < 95 ? '6強' : '7'; }
+function qrs(t){ if(t < 0 || t > 1) return 0; if(t < .12) return Math.sin(t/.12*Math.PI)*.12; if(t < .2) return 0; if(t < .24) return -(t-.2)/.04*.15; if(t < .3) return -.15 + (t-.24)/.06*1.15; if(t < .36) return 1 - (t-.3)/.06*1.35; if(t < .42) return -.35 + (t-.36)/.06*.35; if(t < .6) return 0; if(t < .85) return Math.sin((t-.6)/.25*Math.PI)*.22; return 0; }
+const WB = {buf:null, pos:0, acc:0, ph:0, amp:0, sty:''};
+function waveStep(sty, dt){
+  const cv = $('#wCv'); if(!cv) return;
+  const W = cv.width, H = cv.height, x = cv.getContext('2d');
+  if(!WB.buf || WB.buf.length !== W || WB.sty !== sty){ WB.buf = new Float32Array(W); WB.pos = 0; WB.sty = sty; }
+  const pxs = (sty === 'ecg' ? 70 : 45) * (W / 240), beatLen = .3;
+  WB.acc += pxs * dt;
+  let n = Math.floor(WB.acc); WB.acc -= n;
+  if(n > W) n = W;
+  WB.amp += (Math.min(1, GN.spd / 100) - WB.amp) * Math.min(1, dt * 3);
+  for(let i = 0; i < n; i++){
+    const tstep = 1 / pxs;
+    let v = 0;
+    if(sty === 'ecg'){
+      for(const b of WAVE.beats){ v += qrs(b.t / beatLen) * b.a; b.t += tstep; }
+      WAVE.beats = WAVE.beats.filter(b => b.t < beatLen);
+      v += (Math.random() - .5) * .012;
+    } else {
+      WB.ph += tstep * (9 + Math.random() * 7);
+      const a = WB.amp * .75 + WAVE.kick * .35;
+      v = a * (Math.sin(WB.ph * Math.PI * 2) * .6 + (Math.random() - .5) * .9) + (Math.random() - .5) * .02;
+      WAVE.kick *= Math.pow(.02, tstep);
+    }
+    WB.buf[WB.pos] = Math.max(-1.1, Math.min(1.1, v)); WB.pos = (WB.pos + 1) % W;
+  }
+  if(sty === 'ecg'){
+    x.fillStyle = '#04140c'; x.fillRect(0, 0, W, H);
+    x.strokeStyle = '#0d2a1b'; x.lineWidth = 1; x.beginPath();
+    for(let gx = 0; gx < W; gx += 24){ x.moveTo(gx + .5, 0); x.lineTo(gx + .5, H); }
+    for(let gy = 0; gy < H; gy += 24){ x.moveTo(0, gy + .5); x.lineTo(W, gy + .5); }
+    x.stroke();
+    x.strokeStyle = '#4dff95'; x.lineWidth = 3; x.shadowColor = '#4dff95'; x.shadowBlur = 8;
+    x.beginPath();
+    for(let i = 0; i < W; i++){ const k = (WB.pos + i) % W, y = H*.6 - WB.buf[k]*H*.45; i ? x.lineTo(i, y) : x.moveTo(i, y); }
+    x.stroke(); x.shadowBlur = 0;
+    const hh = $('#eHeart'); if(hh) hh.classList.toggle('on', WAVE.beats.length > 0);
+  } else {
+    x.fillStyle = '#f6f1e3'; x.fillRect(0, 0, W, H);
+    x.strokeStyle = '#ddd2b8'; x.lineWidth = 1; x.beginPath();
+    for(let gy = 22; gy < H; gy += 22){ x.moveTo(0, gy + .5); x.lineTo(W, gy + .5); }
+    const off = (WB.pos) % 40;
+    for(let gx = W - off; gx > 0; gx -= 40){ x.moveTo(gx + .5, 0); x.lineTo(gx + .5, H); }
+    x.stroke();
+    const px = W - 34;
+    x.strokeStyle = '#1b1b1b'; x.lineWidth = 2; x.beginPath();
+    for(let i = 0; i < px; i++){ const k = (WB.pos - px + i + W*2) % W, y = H/2 - WB.buf[k]*H*.42; i ? x.lineTo(i, y) : x.moveTo(i, y); }
+    x.stroke();
+    const yy = H/2 - WB.buf[(WB.pos - 1 + W) % W]*H*.42;
+    x.strokeStyle = '#7a6a4f'; x.lineWidth = 3; x.beginPath(); x.moveTo(px, yy); x.lineTo(W, H/2); x.stroke();
+    x.fillStyle = '#c0462b'; x.beginPath(); x.arc(px, yy, 4, 0, Math.PI*2); x.fill();
+    x.fillStyle = '#7a6a4f'; x.fillRect(W - 8, H/2 - 14, 8, 28);
+  }
 }
 let gRaf = 0, gLast = 0, gTxtT = 0;
 function gLoop(){
@@ -1958,12 +2055,14 @@ function gLoop(){
   const step = now => {
     gRaf = 0;
     const sty = S.statsStyle;
-    if(!['car','vu','twin'].includes(sty) || !$('#stats').classList.contains('side') || document.hidden) return;
+    const stc = $('#stats').classList;
+    if(!ANIM_STY.includes(sty) || !(stc.contains('side') || stc.contains('gBand')) || document.hidden){ gLast = 0; return; }
     const dt = Math.min(.1, (now - (gLast || now)) / 1000); gLast = now;
     const tc = L.count, ts = speedNow();
     GN.chars += (tc - GN.chars) * Math.min(1, dt * 7);
     GN.spd += (ts - GN.spd) * Math.min(1, dt * (+S.speedWin === 8 ? 3 : 6));
-    if(sty === 'car') setNeedle('gCar', GN.chars);
+    if(sty === 'car') setNeedle('gCar', GN.spd);
+    if(sty === 'ecg' || sty === 'seis') waveStep(sty, dt);
     if(sty === 'twin'){ setNeedle('gTa', GN.chars); setNeedle('gTb', GN.spd); }
     if(sty === 'vu') setNeedle('gVu', GN.spd);
     if(now - gTxtT > 250){
@@ -1972,8 +2071,12 @@ function gLoop(){
       const a = $('#gVuV'); if(a) a.textContent = sv;
       const b = $('#gTbV'); if(b) b.textContent = sv;
       const pk = $('#gVuP'); if(pk) pk.setAttribute('fill', GN.spd > 150 ? '#FF4A2A' : '#4A2620');
+      const cv2 = $('#gCarV'); if(cv2) cv2.textContent = sv;
+      const eb = $('#eBpm'); if(eb) eb.textContent = sv;
+      const sb = $('#sBpm'); if(sb) sb.textContent = sv;
+      const sl = $('#sLv'); if(sl) sl.textContent = shindo(GN.spd);
     }
-    const idle = Math.abs(tc - GN.chars) < .3 && GN.spd < .3 && !SPD.hist.length;
+    const idle = sty !== 'ecg' && sty !== 'seis' && Math.abs(tc - GN.chars) < .3 && GN.spd < .3 && !SPD.hist.length;
     if(!idle) gRaf = requestAnimationFrame(step); else gLast = 0;
   };
   gRaf = requestAnimationFrame(step);
@@ -2769,7 +2872,7 @@ const VIS = {
   sGkSize:[['14x10','140字', svgB(gridSvg(7,5,4.2,'#d24a2c',15,8))],['20x10','200字', svgB(gridSvg(10,5,3.4,'#d24a2c',13,8))],['20x20','400字', svgB(gridSvg(10,10,3.2,'#d24a2c',14,3))],['custom','自分で', svgB(gridSvg(6,4,4.5,'#d24a2c',16,10) + T(30,36,'?',8))]],
   sGyobi:[['std','今の', svgB('<rect x="22" y="2" width="16" height="34" fill="#fff" stroke="#d24a2c" stroke-width=".8"/>' + gyoSVG('top', true, 'std', '#d24a2c').svg.replace('<svg ', '<svg x="22" y="5" width="16" height="'+(16*gyoSpec('top','std').h/80)+'" ') + gyoSVG('bot', true, 'std', '#d24a2c').svg.replace('<svg ', '<svg x="22" y="'+(33-16*gyoSpec('bot','std').h/80)+'" width="16" height="'+(16*gyoSpec('bot','std').h/80)+'" '))],['two','下だけ2本線', svgB('<rect x="22" y="2" width="16" height="34" fill="#fff" stroke="#d24a2c" stroke-width=".8"/>' + gyoSVG('top', true, 'two', '#d24a2c').svg.replace('<svg ', '<svg x="22" y="5" width="16" height="'+(16*gyoSpec('top','two').h/80)+'" ') + gyoSVG('bot', true, 'two', '#d24a2c').svg.replace('<svg ', '<svg x="22" y="'+(33-16*gyoSpec('bot','two').h/80)+'" width="16" height="'+(16*gyoSpec('bot','two').h/80)+'" '))],['fuchi','縁どり', svgB('<rect x="22" y="2" width="16" height="34" fill="#fff" stroke="#d24a2c" stroke-width=".8"/>' + gyoSVG('top', true, 'fuchi', '#d24a2c').svg.replace('<svg ', '<svg x="22" y="5" width="16" height="'+(16*gyoSpec('top','fuchi').h/80)+'" ') + gyoSVG('bot', true, 'fuchi', '#d24a2c').svg.replace('<svg ', '<svg x="22" y="'+(33-16*gyoSpec('bot','fuchi').h/80)+'" width="16" height="'+(16*gyoSpec('bot','fuchi').h/80)+'" '))]],
   sStatsPos:[['right','右がわ', svgB('<rect x="4" y="4" width="52" height="30" fill="none" stroke="#bbb"/><rect x="8" y="8" width="30" height="22" fill="#fff" stroke="#ccc"/><rect x="41" y="8" width="11" height="3" fill="#d24a2c"/><rect x="41" y="13" width="11" height="2" fill="#999"/><rect x="41" y="17" width="11" height="2" fill="#999"/>')],['left','左がわ', svgB('<rect x="4" y="4" width="52" height="30" fill="none" stroke="#bbb"/><rect x="22" y="8" width="30" height="22" fill="#fff" stroke="#ccc"/><rect x="8" y="8" width="11" height="3" fill="#d24a2c"/><rect x="8" y="13" width="11" height="2" fill="#999"/><rect x="8" y="17" width="11" height="2" fill="#999"/>')],['top','上の帯', svgB('<rect x="4" y="4" width="52" height="30" fill="none" stroke="#bbb"/><rect x="7" y="7" width="46" height="4" fill="#d24a2c"/><rect x="12" y="14" width="36" height="17" fill="#fff" stroke="#ccc"/>')]],
-  sStatsStyle:[['plain','ふつうの数字','<span style="font-size:18px;font-weight:bold">2,340<small style="font-size:10px"> 字</small></span>'],['lcd','液晶','<span style="display:inline-block;background:#C7CFB0;border-radius:4px;padding:4px 5px;font:13px DSEG7C;line-height:1;position:relative;color:rgba(34,40,26,.12)"><span style="color:rgba(34,40,26,.12)">8888</span><span style="position:absolute;right:5px;top:4px;color:#22281A">2340</span></span>'],['meter','めーたー', svgB('<path d="M17.01 33.5 A15 15 0 1 1 42.99 33.5" fill="none" stroke="#ccc" stroke-width="4" stroke-linecap="round"/><path d="M17.01 33.5 A15 15 0 0 1 22.5 13.01" fill="none" stroke="#b4441f" stroke-width="4" stroke-linecap="round"/><line x1="30" y1="26" x2="24.5" y2="16.47" stroke="#c0462b" stroke-width="2" stroke-linecap="round"/><circle cx="30" cy="26" r="2.5" fill="#c0462b"/>')],['car','車のメーター', svgB('<rect x="2" y="1" width="56" height="36" rx="6" fill="#141413"/><circle cx="30" cy="21" r="14" fill="#1C1B19" stroke="#3A3833" stroke-width="1.5"/><path d="M42.95 22.13 A13 13 0 0 1 39.19 30.19" fill="none" stroke="#D83A2A" stroke-width="2.5"/><line x1="30" y1="21" x2="21" y2="13" stroke="#FF5A3C" stroke-width="1.8" stroke-linecap="round"/><circle cx="30" cy="21" r="2" fill="#55514A"/>')],['odo','回る数字','<span style="display:inline-flex;gap:1px;background:#0E0E0D;padding:2px;border-radius:3px;font:500 15px Georgia,serif"><span style="background:#1C1B19;color:#EDE8DA;padding:0 2px">0</span><span style="background:#1C1B19;color:#EDE8DA;padding:0 2px">2</span><span style="background:#1C1B19;color:#EDE8DA;padding:0 2px">3</span><span style="background:#E9E4D6;color:#1C1B19;padding:0 2px">4</span></span>'],['vu','VUメーター', svgB('<rect x="3" y="3" width="54" height="32" rx="3" fill="#EFE6CC" stroke="#3A3833" stroke-width="2"/><path d="M12 22 A30 30 0 0 1 48 22" fill="none" stroke="#2C2C2A" stroke-width="1"/><path d="M40 17.72 A30 30 0 0 1 48 22" fill="none" stroke="#C8321F" stroke-width="3"/><line x1="32.9" y1="36" x2="40" y2="11" stroke="#141413" stroke-width="1.3"/>')],['twin','2連メーター', svgB('<rect x="2" y="5" width="56" height="28" rx="5" fill="#141413"/><circle cx="17" cy="19" r="11" fill="#1C1B19" stroke="#3A3833"/><circle cx="43" cy="19" r="11" fill="#1C1B19" stroke="#3A3833"/><line x1="17" y1="19" x2="11" y2="13" stroke="#FF5A3C" stroke-width="1.6"/><line x1="43" y1="19" x2="50" y2="15" stroke="#50DCFF" stroke-width="1.6"/>')]],
+  sStatsStyle:[['plain','ふつうの数字','<span style="font-size:18px;font-weight:bold">2,340<small style="font-size:10px"> 字</small></span>'],['lcd','液晶','<span style="display:inline-block;background:#C7CFB0;border-radius:4px;padding:4px 5px;font:13px DSEG7C;line-height:1;position:relative;color:rgba(34,40,26,.12)"><span style="color:rgba(34,40,26,.12)">8888</span><span style="position:absolute;right:5px;top:4px;color:#22281A">2340</span></span>'],['meter','めーたー', svgB('<path d="M17.01 33.5 A15 15 0 1 1 42.99 33.5" fill="none" stroke="#ccc" stroke-width="4" stroke-linecap="round"/><path d="M17.01 33.5 A15 15 0 0 1 22.5 13.01" fill="none" stroke="#b4441f" stroke-width="4" stroke-linecap="round"/><line x1="30" y1="26" x2="24.5" y2="16.47" stroke="#c0462b" stroke-width="2" stroke-linecap="round"/><circle cx="30" cy="26" r="2.5" fill="#c0462b"/>')],['car','スピードメーター', svgB('<rect x="2" y="1" width="56" height="36" rx="6" fill="#141413"/><circle cx="30" cy="21" r="14" fill="#1C1B19" stroke="#3A3833" stroke-width="1.5"/><path d="M42.95 22.13 A13 13 0 0 1 39.19 30.19" fill="none" stroke="#D83A2A" stroke-width="2.5"/><line x1="30" y1="21" x2="21" y2="13" stroke="#FF5A3C" stroke-width="1.8" stroke-linecap="round"/><circle cx="30" cy="21" r="2" fill="#55514A"/>')],['odo','回る数字','<span style="display:inline-flex;gap:1px;background:#0E0E0D;padding:2px;border-radius:3px;font:500 15px Georgia,serif"><span style="background:#1C1B19;color:#EDE8DA;padding:0 2px">0</span><span style="background:#1C1B19;color:#EDE8DA;padding:0 2px">2</span><span style="background:#1C1B19;color:#EDE8DA;padding:0 2px">3</span><span style="background:#E9E4D6;color:#1C1B19;padding:0 2px">4</span></span>'],['ecg','心電図', svgB('<rect x="2" y="3" width="56" height="32" rx="4" fill="#04140c"/><path d="M4 23H18L21 20L24 23H26L28 26L31 9L34 29L36 23H56" fill="none" stroke="#4dff95" stroke-width="1.6"/>')],['seis','地震計', svgB('<rect x="2" y="3" width="56" height="32" rx="3" fill="#f6f1e3" stroke="#b9a982"/><path d="M4 19L8 18L10 21L13 15L15 23L17 12L19 26L21 14L23 22L25 17L27 20L30 19L34 19L38 18L42 20L46 19" fill="none" stroke="#1b1b1b" stroke-width="1"/><line x1="46" y1="19" x2="56" y2="19" stroke="#7a6a4f" stroke-width="2"/><circle cx="46" cy="19" r="1.6" fill="#c0462b"/>')],['vu','VUメーター', svgB('<rect x="3" y="3" width="54" height="32" rx="3" fill="#EFE6CC" stroke="#3A3833" stroke-width="2"/><path d="M12 22 A30 30 0 0 1 48 22" fill="none" stroke="#2C2C2A" stroke-width="1"/><path d="M40 17.72 A30 30 0 0 1 48 22" fill="none" stroke="#C8321F" stroke-width="3"/><line x1="32.9" y1="36" x2="40" y2="11" stroke="#141413" stroke-width="1.3"/>')],['twin','2連メーター', svgB('<rect x="2" y="5" width="56" height="28" rx="5" fill="#141413"/><circle cx="17" cy="19" r="11" fill="#1C1B19" stroke="#3A3833"/><circle cx="43" cy="19" r="11" fill="#1C1B19" stroke="#3A3833"/><line x1="17" y1="19" x2="11" y2="13" stroke="#FF5A3C" stroke-width="1.6"/><line x1="43" y1="19" x2="50" y2="15" stroke="#50DCFF" stroke-width="1.6"/>')]],
   sLcdColor:[['auto','テーマに合わせる','<span style="font-size:11px">自動</span>'],['A','液晶','<span style="display:inline-block;background:#C7CFB0;border-radius:4px;padding:4px 5px;font:13px DSEG7C;line-height:1;position:relative;color:rgba(34,40,26,.12)"><span style="color:rgba(34,40,26,.12)">8888</span><span style="position:absolute;right:5px;top:4px;color:#22281A">2340</span></span>'],['B','赤LED','<span style="display:inline-block;background:#1A1A18;border-radius:4px;padding:4px 5px;font:13px DSEG7C;line-height:1;position:relative;color:rgba(255,90,60,.14)"><span style="color:rgba(255,90,60,.14)">8888</span><span style="position:absolute;right:5px;top:4px;color:#FF5A3C">2340</span></span>'],['C','モダン','<span style="display:inline-block;background:#fff;border-radius:4px;padding:4px 5px;font:13px DSEG7M;line-height:1;position:relative;color:#e6e1d6"><span style="color:#e6e1d6">8888</span><span style="position:absolute;right:5px;top:4px;color:#c0462b">2340</span></span>'],['D','細め','<span style="display:inline-block;background:#0B1418;border-radius:4px;padding:4px 5px;font:13px DSEG7L;line-height:1;position:relative;color:rgba(80,220,255,.12)"><span style="color:rgba(80,220,255,.12)">8888</span><span style="position:absolute;right:5px;top:4px;color:#50DCFF">2340</span></span>']],
   sSpeedWin:[['3','敏感', svgB('<path d="M6 30 L14 30 L17 8 L21 30 L27 30 L30 12 L33 30 L40 30 L43 6 L46 30 L54 30" fill="none" stroke="#d24a2c" stroke-width="1.6"/>')],['8','ふつう', svgB('<path d="M6 30 Q18 30 22 18 T38 14 T54 22" fill="none" stroke="#d24a2c" stroke-width="1.6"/>')]],
   sPomoFace:[['digital','デジタル','<span style="display:inline-block;background:#C7CFB0;border-radius:4px;padding:4px 5px;font:13px DSEG7C;line-height:1;position:relative;color:rgba(34,40,26,.12)"><span style="color:rgba(34,40,26,.12)">88:88</span><span style="position:absolute;right:5px;top:4px;color:#22281A">24:59</span></span>'],['ring','マル', svgB('<circle cx="30" cy="19" r="14" fill="none" stroke="#ddd" stroke-width="3"/><path d="M30 5 A14 14 0 1 1 16 19" fill="none" stroke="#b4441f" stroke-width="3" stroke-linecap="round"/><text x="30" y="22" font-size="8" text-anchor="middle" fill="#222" font-family="monospace">24:59</text>')],['kitchen','キッチンタイマー', svgB('<circle cx="30" cy="19" r="15" fill="#fff" stroke="#999"/><path d="M30 19 L30 7 A12 12 0 0 1 41 23 Z" fill="#D85A30"/><line x1="30" y1="19" x2="41" y2="23" stroke="#222" stroke-width="1.6"/><circle cx="30" cy="19" r="2" fill="#222"/>')]],
