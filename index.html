@@ -569,7 +569,9 @@ body.simple #helpDlg .simpleNote{display:block}
 .gcar .godo.mini{font-size:13px;margin:-40px auto 6px;position:relative;padding:2px;border-width:1.5px}
 .gecg{background:#04140c;border:2px solid #1d3b2b;border-radius:14px;padding:8px 8px 6px;color:#5cff9d;font-family:"SF Mono",Menlo,Consolas,monospace}
 .gecg .eh{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;margin:0 2px 5px}
-.gecg .eh b{font-size:20px;color:#7dffb4;font-weight:600}
+.gecg .eh{height:24px;overflow:hidden}
+.gecg .eh b{font-size:20px;color:#7dffb4;font-weight:600;display:inline-block;min-width:2.1em;text-align:right;font-variant-numeric:tabular-nums;line-height:1}
+.gecg #eCnt{min-width:3em}
 .gecg #eHeart{color:#7a2f2f;transition:color .1s}
 .gecg #eHeart.on{color:#ff5b5b}
 .gecg canvas,.gseis canvas{display:block;width:100%;height:auto;border-radius:6px}
@@ -578,8 +580,10 @@ body.simple #helpDlg .simpleNote{display:block}
 .gecg .esub .over{color:#ff6b6b}
 .gseis{background:#e9e1cb;border:2px solid #b9a982;border-radius:14px;padding:8px 8px 6px;color:#4a3f2a}
 .gseis .sh{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;margin:0 2px 5px}
-.gseis .sh b{font-size:22px;color:#c0462b;font-weight:700}
-.gseis .sh span:last-child b{font-size:16px;color:#4a3f2a}
+.gseis .sh{height:26px;overflow:hidden}
+.gseis .sh b{font-size:22px;color:#c0462b;font-weight:700;display:inline-block;min-width:2.1em;text-align:right;line-height:1;font-variant-numeric:tabular-nums}
+
+.gseis .ssub b{display:inline-block;min-width:2.6em;font-variant-numeric:tabular-nums}
 .gseis canvas{border:1px solid #cbbf9f}
 .gseis .ssub{display:flex;justify-content:space-between;font-size:11px;margin:5px 2px 0}
 .gseis .ssub b{font-size:15px}
@@ -675,7 +679,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.46</small></h1>
+  <h1>文字かぞえエディタ<small>v0.48</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -958,9 +962,9 @@ body.simple #helpDlg .simpleNote{display:block}
 
     <h4 id="h-meter">文字数の見せかた</h4>
     <ul>
-      <li>⚙️ の「見た目」で9種類：ふつうの数字・液晶・めーたー・スピードメーター・心電図・地震計・回る数字・VUメーター・2連メーター</li>
+      <li>⚙️ の「見た目」で9種類：ふつうの数字・液晶・めーたー・スピードメーター・心電図・記録計・回る数字・VUメーター・2連メーター</li>
       <li>液晶の色は4つ＋テーマに合わせる。たいまーのデジタルも同じ色になるヨ</li>
-      <li>スピードメーター・心電図・地震計・VU・2連は「書く勢い（字/分）」が見える。変換中の字も数えるから、打ってるとぐりぐり動くダカラ。スピードメーターは0〜100字/分、地震計は勢いで震度0〜7が出るヨ</li>
+      <li>スピードメーター・心電図・記録計・VU・2連は「書く勢い（字/分）」が見える。変換中の字も数えるから、打ってるとぐりぐり動くダカラ。目盛りのいちばん右は100・200・300字/分から選べるヨ（⚙️ の「見た目」）</li>
     </ul>
 
     <h4 id="h-side">柱（右がわの列）</h4>
@@ -1075,11 +1079,13 @@ body.simple #helpDlg .simpleNote{display:block}
   <div class="row sok" data-tab="paper"><label for="sPaperAlign">紙の置き場所</label>
     <select id="sPaperAlign"><option value="left">左に寄せる</option><option value="center">まんなか</option><option value="right">右に寄せる</option></select></div>
   <div class="row" data-tab="look"><label for="sStatsStyle">文字数の見せかた</label>
-    <select id="sStatsStyle"><option value="plain">ふつうの数字</option><option value="lcd">液晶</option><option value="meter">めーたー</option><option value="car">スピードメーター</option><option value="ecg">心電図</option><option value="seis">地震計</option><option value="odo">回る数字</option><option value="vu">VUメーター</option><option value="twin">2連メーター</option></select></div>
+    <select id="sStatsStyle"><option value="plain">ふつうの数字</option><option value="lcd">液晶</option><option value="meter">めーたー</option><option value="car">スピードメーター</option><option value="ecg">心電図</option><option value="seis">記録計</option><option value="odo">回る数字</option><option value="vu">VUメーター</option><option value="twin">2連メーター</option></select></div>
   <div class="row" data-tab="look"><label for="sLcdColor">液晶の色<br><small>（液晶と、たいまーのデジタル）</small></label>
     <select id="sLcdColor"><option value="auto">テーマに合わせる</option><option value="A">液晶</option><option value="B">赤LED</option><option value="C">モダン</option><option value="D">細め</option></select></div>
-  <div class="row" data-tab="look"><label for="sSpeedWin">勢いメーターの針<br><small>（VU・2連。変換中の字も数える）</small></label>
+  <div class="row" data-tab="look"><label for="sSpeedWin">勢いメーターの針<br><small>（スピード・心電図・記録計・VU・2連。変換中の字も数える）</small></label>
     <select id="sSpeedWin"><option value="3">敏感（3秒）</option><option value="8">ふつう（8秒）</option></select></div>
+  <div class="row" data-tab="look"><label for="sSpeedMax">勢いメーターの目盛り<br><small>（いちばん右が何字/分か）</small></label>
+    <select id="sSpeedMax"><option value="100">100字/分</option><option value="200">200字/分</option><option value="300">300字/分</option></select></div>
   <div class="row sok" data-tab="paper"><label for="sStatsPos">文字数などの置き場所</label>
     <select id="sStatsPos"><option value="right">右がわ</option><option value="left">左がわ</option><option value="top">上の帯</option></select></div>
   <div class="row sok" data-tab="paper"><label for="sSize">マスの大きさ</label>
@@ -1170,7 +1176,7 @@ body.simple #helpDlg .simpleNote{display:block}
 const KEY = 'mojikazoe-editor';
 const NO_START = '、。，．,.）)］]｝}」』】〕〉》〙〗’”ゝゞヽヾ々ーぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶ・：；:;!?！？‼⁇⁈⁉';
 const NO_END = '（(［[｛{「『【〔〈《〘〖‘“';
-const DEF = {sideHidden:false, cols:19, rows:50, kinsoku:'hang', head:'#', genko:false, font:'mincho', size:'auto', vert:false, goal:0, theme:'kinari', grid:true, pair:true, tcy3:'squeeze', lines:'grid', margin:false, wrap:'word', sv:9, gkColor:'shu', order:'asc', halfFont:'fit', rubyLv:'none', rubyFmt:'aozora', rubyGap:false, rubyShow:true, twOn:false, twPos:'upper', memoWL:true, stickyRuler:true, exportMemo:true, imeGap:'some', charScale:'0.74', lineGap:'none', hardWrap:false, statsPos:'right', paperAlign:'center', statsStyle:'meter', lcdColor:'A', pomoFace:'digital', speedWin:'3', pomoWork:25, pomoShort:5, pomoLong:15, pomoEvery:4, split:false, cmp:false, splitOther:'', splitSide:'left', yureSets:[], yureActive:'builtin', scrollLink:true, uiMode:'simple', fullBak:null, gkSize:'20x20', gkCols:20, gkRows:20, gyobi:'std'};
+const DEF = {sideHidden:false, cols:19, rows:50, kinsoku:'hang', head:'#', genko:false, font:'mincho', size:'auto', vert:false, goal:0, theme:'kinari', grid:true, pair:true, tcy3:'squeeze', lines:'grid', margin:false, wrap:'word', sv:9, gkColor:'shu', order:'asc', halfFont:'fit', rubyLv:'none', rubyFmt:'aozora', rubyGap:false, rubyShow:true, twOn:false, twPos:'upper', memoWL:true, stickyRuler:true, exportMemo:true, imeGap:'some', charScale:'0.74', lineGap:'none', hardWrap:false, statsPos:'right', paperAlign:'center', statsStyle:'meter', lcdColor:'A', pomoFace:'digital', speedWin:'3', pomoWork:25, pomoShort:5, pomoLong:15, pomoEvery:4, split:false, cmp:false, splitOther:'', splitSide:'left', yureSets:[], yureActive:'builtin', scrollLink:true, uiMode:'simple', fullBak:null, gkSize:'20x20', gkCols:20, gkRows:20, gyobi:'std', speedMax:'300'};
 const SYS_MIN = '"BIZ UDPMincho","BIZ UDMincho","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif';
 const SYS_GOT = '"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP",sans-serif';
 /* g: Google Fonts の名前（使うときだけ読み込む） */
@@ -1838,6 +1844,8 @@ function updateMeter(){
 /* ---------- 液晶・いろいろメーター ---------- */
 const G_STY = ['lcd','car','odo','vu','twin','ecg','seis'];
 const ANIM_STY = ['car','vu','twin','ecg','seis'];
+const SMX = () => +S.speedMax || 300;
+const SSTEP = {100:{car:20, vuMin:10, vuMaj:50, twin:20}, 200:{car:40, vuMin:10, vuMaj:50, twin:50}, 300:{car:50, vuMin:20, vuMaj:100, twin:100}};
 const WAVE = {beats:[], kick:0, lastBeat:0};
 function lcdKey(){
   if(S.lcdColor && S.lcdColor !== 'auto') return S.lcdColor;
@@ -1896,11 +1904,11 @@ function charScale(){
   return {max, step, red: goal > 0 ? goal : null, mark: goal > 0 ? goal : null, lab: v => big ? String(+(v/100).toFixed(1)) : String(v), unit: big ? '×100字' : '字'};
 }
 function vuSVG(){
-  const cx = 110, cy = 196, r = 150, a0 = -32, a1 = 32, max = 200, red = 150;
+  const cx = 110, cy = 196, r = 150, a0 = -32, a1 = 32, max = SMX(), red = max * .8, ss = SSTEP[max] || SSTEP[300];
   let t = '<svg viewBox="0 0 220 130"><defs><clipPath id="vuClip"><rect x="7" y="7" width="206" height="96"/></clipPath></defs><rect x="5" y="5" width="210" height="120" rx="6" fill="#EFE6CC" stroke="#3A3833" stroke-width="3"/>';
   t += '<path d="'+arcD(a0, a0 + (a1-a0)*red/max, r-12, cx, cy)+'" fill="none" stroke="#2C2C2A" stroke-width="1.2"/><path d="'+arcD(a0 + (a1-a0)*red/max, a1, r-12, cx, cy)+'" fill="none" stroke="#C8321F" stroke-width="6"/>';
-  for(let v = 0; v <= max; v += 10){
-    const a = a0 + (a1-a0)*v/max, M = v % 50 === 0, p0 = GP(cx, cy, r-12, a), p1 = GP(cx, cy, r - (M ? 26 : 19), a), c = v > red ? '#C8321F' : '#2C2C2A';
+  for(let v = 0; v <= max; v += ss.vuMin){
+    const a = a0 + (a1-a0)*v/max, M = v % ss.vuMaj === 0, p0 = GP(cx, cy, r-12, a), p1 = GP(cx, cy, r - (M ? 26 : 19), a), c = v > red ? '#C8321F' : '#2C2C2A';
     t += '<line x1="'+p0[0].toFixed(1)+'" y1="'+p0[1].toFixed(1)+'" x2="'+p1[0].toFixed(1)+'" y2="'+p1[1].toFixed(1)+'" stroke="'+c+'" stroke-width="'+(M ? 2 : 1)+'"/>';
     if(M){ const q = GP(cx, cy, r, a); t += '<text x="'+q[0].toFixed(1)+'" y="'+q[1].toFixed(1)+'" text-anchor="middle" font-size="11" fill="'+c+'" font-family="system-ui,sans-serif">'+v+'</text>'; }
   }
@@ -1921,18 +1929,18 @@ function buildGauge(sty, key){
       + '<div class="lr" id="lSessR" hidden><span id="lSessL">この回</span><span id="lSess"></span></div></div>';
     $('#lTm').onclick = () => { const p = $('#pomo'); p.hidden = false; poTick(); };
   } else if(sty === 'car'){
-    g.innerHTML = '<div class="gpn gcar"><svg viewBox="0 0 220 192">' + dialSVG({id:'gCar', cx:110, cy:96, r:80, a0:-135, a1:135, max:100, step:20, red:80, lab:v => String(v), unit:'', ndl:'#FF5A3C', noTxt:true}) + '<text id="gCarV" x="110" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#EDE8DA" font-family="SF Mono,Menlo,Consolas,monospace">0</text><text x="110" y="151" text-anchor="middle" font-size="9" fill="#8E877A" font-family="system-ui,sans-serif">字/分</text></svg><div class="godo mini" id="gOdo"></div><div class="gsub" style="justify-content:center"><span id="gRest"></span></div></div>';
+    g.innerHTML = '<div class="gpn gcar"><svg viewBox="0 0 220 192">' + dialSVG({id:'gCar', cx:110, cy:96, r:80, a0:-135, a1:135, max:SMX(), step:(SSTEP[SMX()] || SSTEP[300]).car, red:SMX()*.8, lab:v => String(v), unit:'', ndl:'#FF5A3C', noTxt:true}) + '<text id="gCarV" x="110" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#EDE8DA" font-family="SF Mono,Menlo,Consolas,monospace">0</text><text x="110" y="151" text-anchor="middle" font-size="9" fill="#8E877A" font-family="system-ui,sans-serif">字/分</text></svg><div class="godo mini" id="gOdo"></div><div class="gsub" style="justify-content:center"><span id="gRest"></span></div></div>';
   } else if(sty === 'ecg'){
     g.innerHTML = '<div class="gecg"><div class="eh"><span>勢い <b id="eBpm">0</b> 字/分</span><span><span id="eHeart">♥</span> <b id="eCnt">0</b> 字</span></div><canvas id="wCv" width="480" height="220"></canvas><div class="esub" id="gRest"></div></div>';
   } else if(sty === 'seis'){
-    g.innerHTML = '<div class="gseis"><div class="sh"><span>震度 <b id="sLv">0</b></span><span><b id="sBpm">0</b> 字/分</span></div><canvas id="wCv" width="480" height="220"></canvas><div class="ssub"><span>文字数 <b id="sCnt">0</b></span><span id="gRest"></span></div></div>';
+    g.innerHTML = '<div class="gseis"><div class="sh"><span>文字速度 <b id="sBpm">0</b> 字/分</span></div><canvas id="wCv" width="480" height="220"></canvas><div class="ssub"><span>文字数 <b id="sCnt">0</b></span><span id="gRest"></span></div></div>';
   } else if(sty === 'odo'){
     g.innerHTML = '<div class="gpn gvu" style="padding:12px 8px"><div style="text-align:center;font-size:11px;letter-spacing:.15em;color:#B9B2A2">文字数</div><div class="godo" id="gOdo"></div><div class="gbar"><i id="gOdoB"></i></div><div class="gsub" style="justify-content:center"><span id="gRest"></span></div></div>';
   } else if(sty === 'vu'){
     g.innerHTML = '<div class="gpn gvu">' + vuSVG() + subRow() + '</div>';
   } else if(sty === 'twin'){
     const c = charScale();
-    g.innerHTML = '<div class="gpn"><svg viewBox="0 0 220 112">' + dialSVG({id:'gTa', cx:55, cy:56, r:46, a0:-135, a1:135, max:c.max, step:c.step, red:c.red, mark:c.mark, lab:v => c.lab(v), unit:c.unit, ndl:'#FF5A3C'}) + dialSVG({id:'gTb', cx:165, cy:56, r:46, a0:-135, a1:135, max:200, step:50, red:150, lab:v => String(v), unit:'字/分', ndl:'#50DCFF'}) + '</svg>' + subRow() + '</div>';
+    g.innerHTML = '<div class="gpn"><svg viewBox="0 0 220 112">' + dialSVG({id:'gTa', cx:55, cy:56, r:46, a0:-135, a1:135, max:c.max, step:c.step, red:c.red, mark:c.mark, lab:v => c.lab(v), unit:c.unit, ndl:'#FF5A3C'}) + dialSVG({id:'gTb', cx:165, cy:56, r:46, a0:-135, a1:135, max:SMX(), step:(SSTEP[SMX()] || SSTEP[300]).twin, red:SMX()*.8, lab:v => String(v), unit:'字/分', ndl:'#50DCFF'}) + '</svg>' + subRow() + '</div>';
   } else g.innerHTML = '';
   gKey = key;
 }
@@ -1955,7 +1963,7 @@ function updateGauge(){
   st.classList.toggle('gBand', band);
   if(!G_STY.includes(sty) || (!st.classList.contains('side') && !band)){ if(gKey){ $('#gauge').innerHTML = ''; gKey = ''; } return; }
   const c = sty === 'twin' ? charScale() : null;
-  const key = sty + '|' + (c ? c.max + '/' + c.red : '') + (band ? '|band' : '');
+  const key = sty + '|' + (c ? c.max + '/' + c.red : '') + (band ? '|band' : '') + '|' + SMX();
   if(key !== gKey) buildGauge(sty, key);
   const n = L.count, goal = S.goal | 0;
   if(sty === 'lcd'){
@@ -1993,8 +2001,7 @@ function gOdo(n){
   b.style.background = goal > 0 && n > goal ? '#D83A2A' : '#FF5A3C';
 }
 
-/* 心電図・震度計 */
-function shindo(v){ return v < .5 ? '0' : v < 10 ? '1' : v < 25 ? '2' : v < 40 ? '3' : v < 55 ? '4' : v < 65 ? '5弱' : v < 75 ? '5強' : v < 85 ? '6弱' : v < 95 ? '6強' : '7'; }
+/* 心電図・記録計 */
 function qrs(t){ if(t < 0 || t > 1) return 0; if(t < .12) return Math.sin(t/.12*Math.PI)*.12; if(t < .2) return 0; if(t < .24) return -(t-.2)/.04*.15; if(t < .3) return -.15 + (t-.24)/.06*1.15; if(t < .36) return 1 - (t-.3)/.06*1.35; if(t < .42) return -.35 + (t-.36)/.06*.35; if(t < .6) return 0; if(t < .85) return Math.sin((t-.6)/.25*Math.PI)*.22; return 0; }
 const WB = {buf:null, pos:0, acc:0, ph:0, amp:0, sty:''};
 function waveStep(sty, dt){
@@ -2005,7 +2012,7 @@ function waveStep(sty, dt){
   WB.acc += pxs * dt;
   let n = Math.floor(WB.acc); WB.acc -= n;
   if(n > W) n = W;
-  WB.amp += (Math.min(1, GN.spd / 100) - WB.amp) * Math.min(1, dt * 3);
+  WB.amp += (Math.min(1, GN.spd / SMX()) - WB.amp) * Math.min(1, dt * 3);
   for(let i = 0; i < n; i++){
     const tstep = 1 / pxs;
     let v = 0;
@@ -2015,7 +2022,7 @@ function waveStep(sty, dt){
       v += (Math.random() - .5) * .012;
     } else {
       WB.ph += tstep * (9 + Math.random() * 7);
-      const a = WB.amp * .75 + WAVE.kick * .35;
+      const a = WB.amp * .72 + WAVE.kick * .18;
       v = a * (Math.sin(WB.ph * Math.PI * 2) * .6 + (Math.random() - .5) * .9) + (Math.random() - .5) * .02;
       WAVE.kick *= Math.pow(.02, tstep);
     }
@@ -2070,11 +2077,10 @@ function gLoop(){
       const sv = Math.round(GN.spd < .5 ? 0 : GN.spd);
       const a = $('#gVuV'); if(a) a.textContent = sv;
       const b = $('#gTbV'); if(b) b.textContent = sv;
-      const pk = $('#gVuP'); if(pk) pk.setAttribute('fill', GN.spd > 150 ? '#FF4A2A' : '#4A2620');
+      const pk = $('#gVuP'); if(pk) pk.setAttribute('fill', GN.spd > SMX()*.8 ? '#FF4A2A' : '#4A2620');
       const cv2 = $('#gCarV'); if(cv2) cv2.textContent = sv;
       const eb = $('#eBpm'); if(eb) eb.textContent = sv;
       const sb = $('#sBpm'); if(sb) sb.textContent = sv;
-      const sl = $('#sLv'); if(sl) sl.textContent = shindo(GN.spd);
     }
     const idle = sty !== 'ecg' && sty !== 'seis' && Math.abs(tc - GN.chars) < .3 && GN.spd < .3 && !SPD.hist.length;
     if(!idle) gRaf = requestAnimationFrame(step); else gLast = 0;
@@ -2872,8 +2878,9 @@ const VIS = {
   sGkSize:[['14x10','140字', svgB(gridSvg(7,5,4.2,'#d24a2c',15,8))],['20x10','200字', svgB(gridSvg(10,5,3.4,'#d24a2c',13,8))],['20x20','400字', svgB(gridSvg(10,10,3.2,'#d24a2c',14,3))],['custom','自分で', svgB(gridSvg(6,4,4.5,'#d24a2c',16,10) + T(30,36,'?',8))]],
   sGyobi:[['std','今の', svgB('<rect x="22" y="2" width="16" height="34" fill="#fff" stroke="#d24a2c" stroke-width=".8"/>' + gyoSVG('top', true, 'std', '#d24a2c').svg.replace('<svg ', '<svg x="22" y="5" width="16" height="'+(16*gyoSpec('top','std').h/80)+'" ') + gyoSVG('bot', true, 'std', '#d24a2c').svg.replace('<svg ', '<svg x="22" y="'+(33-16*gyoSpec('bot','std').h/80)+'" width="16" height="'+(16*gyoSpec('bot','std').h/80)+'" '))],['two','下だけ2本線', svgB('<rect x="22" y="2" width="16" height="34" fill="#fff" stroke="#d24a2c" stroke-width=".8"/>' + gyoSVG('top', true, 'two', '#d24a2c').svg.replace('<svg ', '<svg x="22" y="5" width="16" height="'+(16*gyoSpec('top','two').h/80)+'" ') + gyoSVG('bot', true, 'two', '#d24a2c').svg.replace('<svg ', '<svg x="22" y="'+(33-16*gyoSpec('bot','two').h/80)+'" width="16" height="'+(16*gyoSpec('bot','two').h/80)+'" '))],['fuchi','縁どり', svgB('<rect x="22" y="2" width="16" height="34" fill="#fff" stroke="#d24a2c" stroke-width=".8"/>' + gyoSVG('top', true, 'fuchi', '#d24a2c').svg.replace('<svg ', '<svg x="22" y="5" width="16" height="'+(16*gyoSpec('top','fuchi').h/80)+'" ') + gyoSVG('bot', true, 'fuchi', '#d24a2c').svg.replace('<svg ', '<svg x="22" y="'+(33-16*gyoSpec('bot','fuchi').h/80)+'" width="16" height="'+(16*gyoSpec('bot','fuchi').h/80)+'" '))]],
   sStatsPos:[['right','右がわ', svgB('<rect x="4" y="4" width="52" height="30" fill="none" stroke="#bbb"/><rect x="8" y="8" width="30" height="22" fill="#fff" stroke="#ccc"/><rect x="41" y="8" width="11" height="3" fill="#d24a2c"/><rect x="41" y="13" width="11" height="2" fill="#999"/><rect x="41" y="17" width="11" height="2" fill="#999"/>')],['left','左がわ', svgB('<rect x="4" y="4" width="52" height="30" fill="none" stroke="#bbb"/><rect x="22" y="8" width="30" height="22" fill="#fff" stroke="#ccc"/><rect x="8" y="8" width="11" height="3" fill="#d24a2c"/><rect x="8" y="13" width="11" height="2" fill="#999"/><rect x="8" y="17" width="11" height="2" fill="#999"/>')],['top','上の帯', svgB('<rect x="4" y="4" width="52" height="30" fill="none" stroke="#bbb"/><rect x="7" y="7" width="46" height="4" fill="#d24a2c"/><rect x="12" y="14" width="36" height="17" fill="#fff" stroke="#ccc"/>')]],
-  sStatsStyle:[['plain','ふつうの数字','<span style="font-size:18px;font-weight:bold">2,340<small style="font-size:10px"> 字</small></span>'],['lcd','液晶','<span style="display:inline-block;background:#C7CFB0;border-radius:4px;padding:4px 5px;font:13px DSEG7C;line-height:1;position:relative;color:rgba(34,40,26,.12)"><span style="color:rgba(34,40,26,.12)">8888</span><span style="position:absolute;right:5px;top:4px;color:#22281A">2340</span></span>'],['meter','めーたー', svgB('<path d="M17.01 33.5 A15 15 0 1 1 42.99 33.5" fill="none" stroke="#ccc" stroke-width="4" stroke-linecap="round"/><path d="M17.01 33.5 A15 15 0 0 1 22.5 13.01" fill="none" stroke="#b4441f" stroke-width="4" stroke-linecap="round"/><line x1="30" y1="26" x2="24.5" y2="16.47" stroke="#c0462b" stroke-width="2" stroke-linecap="round"/><circle cx="30" cy="26" r="2.5" fill="#c0462b"/>')],['car','スピードメーター', svgB('<rect x="2" y="1" width="56" height="36" rx="6" fill="#141413"/><circle cx="30" cy="21" r="14" fill="#1C1B19" stroke="#3A3833" stroke-width="1.5"/><path d="M42.95 22.13 A13 13 0 0 1 39.19 30.19" fill="none" stroke="#D83A2A" stroke-width="2.5"/><line x1="30" y1="21" x2="21" y2="13" stroke="#FF5A3C" stroke-width="1.8" stroke-linecap="round"/><circle cx="30" cy="21" r="2" fill="#55514A"/>')],['odo','回る数字','<span style="display:inline-flex;gap:1px;background:#0E0E0D;padding:2px;border-radius:3px;font:500 15px Georgia,serif"><span style="background:#1C1B19;color:#EDE8DA;padding:0 2px">0</span><span style="background:#1C1B19;color:#EDE8DA;padding:0 2px">2</span><span style="background:#1C1B19;color:#EDE8DA;padding:0 2px">3</span><span style="background:#E9E4D6;color:#1C1B19;padding:0 2px">4</span></span>'],['ecg','心電図', svgB('<rect x="2" y="3" width="56" height="32" rx="4" fill="#04140c"/><path d="M4 23H18L21 20L24 23H26L28 26L31 9L34 29L36 23H56" fill="none" stroke="#4dff95" stroke-width="1.6"/>')],['seis','地震計', svgB('<rect x="2" y="3" width="56" height="32" rx="3" fill="#f6f1e3" stroke="#b9a982"/><path d="M4 19L8 18L10 21L13 15L15 23L17 12L19 26L21 14L23 22L25 17L27 20L30 19L34 19L38 18L42 20L46 19" fill="none" stroke="#1b1b1b" stroke-width="1"/><line x1="46" y1="19" x2="56" y2="19" stroke="#7a6a4f" stroke-width="2"/><circle cx="46" cy="19" r="1.6" fill="#c0462b"/>')],['vu','VUメーター', svgB('<rect x="3" y="3" width="54" height="32" rx="3" fill="#EFE6CC" stroke="#3A3833" stroke-width="2"/><path d="M12 22 A30 30 0 0 1 48 22" fill="none" stroke="#2C2C2A" stroke-width="1"/><path d="M40 17.72 A30 30 0 0 1 48 22" fill="none" stroke="#C8321F" stroke-width="3"/><line x1="32.9" y1="36" x2="40" y2="11" stroke="#141413" stroke-width="1.3"/>')],['twin','2連メーター', svgB('<rect x="2" y="5" width="56" height="28" rx="5" fill="#141413"/><circle cx="17" cy="19" r="11" fill="#1C1B19" stroke="#3A3833"/><circle cx="43" cy="19" r="11" fill="#1C1B19" stroke="#3A3833"/><line x1="17" y1="19" x2="11" y2="13" stroke="#FF5A3C" stroke-width="1.6"/><line x1="43" y1="19" x2="50" y2="15" stroke="#50DCFF" stroke-width="1.6"/>')]],
+  sStatsStyle:[['plain','ふつうの数字','<span style="font-size:18px;font-weight:bold">2,340<small style="font-size:10px"> 字</small></span>'],['lcd','液晶','<span style="display:inline-block;background:#C7CFB0;border-radius:4px;padding:4px 5px;font:13px DSEG7C;line-height:1;position:relative;color:rgba(34,40,26,.12)"><span style="color:rgba(34,40,26,.12)">8888</span><span style="position:absolute;right:5px;top:4px;color:#22281A">2340</span></span>'],['meter','めーたー', svgB('<path d="M17.01 33.5 A15 15 0 1 1 42.99 33.5" fill="none" stroke="#ccc" stroke-width="4" stroke-linecap="round"/><path d="M17.01 33.5 A15 15 0 0 1 22.5 13.01" fill="none" stroke="#b4441f" stroke-width="4" stroke-linecap="round"/><line x1="30" y1="26" x2="24.5" y2="16.47" stroke="#c0462b" stroke-width="2" stroke-linecap="round"/><circle cx="30" cy="26" r="2.5" fill="#c0462b"/>')],['car','スピードメーター', svgB('<rect x="2" y="1" width="56" height="36" rx="6" fill="#141413"/><circle cx="30" cy="21" r="14" fill="#1C1B19" stroke="#3A3833" stroke-width="1.5"/><path d="M42.95 22.13 A13 13 0 0 1 39.19 30.19" fill="none" stroke="#D83A2A" stroke-width="2.5"/><line x1="30" y1="21" x2="21" y2="13" stroke="#FF5A3C" stroke-width="1.8" stroke-linecap="round"/><circle cx="30" cy="21" r="2" fill="#55514A"/>')],['odo','回る数字','<span style="display:inline-flex;gap:1px;background:#0E0E0D;padding:2px;border-radius:3px;font:500 15px Georgia,serif"><span style="background:#1C1B19;color:#EDE8DA;padding:0 2px">0</span><span style="background:#1C1B19;color:#EDE8DA;padding:0 2px">2</span><span style="background:#1C1B19;color:#EDE8DA;padding:0 2px">3</span><span style="background:#E9E4D6;color:#1C1B19;padding:0 2px">4</span></span>'],['ecg','心電図', svgB('<rect x="2" y="3" width="56" height="32" rx="4" fill="#04140c"/><path d="M4 23H18L21 20L24 23H26L28 26L31 9L34 29L36 23H56" fill="none" stroke="#4dff95" stroke-width="1.6"/>')],['seis','記録計', svgB('<rect x="2" y="3" width="56" height="32" rx="3" fill="#f6f1e3" stroke="#b9a982"/><path d="M4 19L8 18L10 21L13 15L15 23L17 12L19 26L21 14L23 22L25 17L27 20L30 19L34 19L38 18L42 20L46 19" fill="none" stroke="#1b1b1b" stroke-width="1"/><line x1="46" y1="19" x2="56" y2="19" stroke="#7a6a4f" stroke-width="2"/><circle cx="46" cy="19" r="1.6" fill="#c0462b"/>')],['vu','VUメーター', svgB('<rect x="3" y="3" width="54" height="32" rx="3" fill="#EFE6CC" stroke="#3A3833" stroke-width="2"/><path d="M12 22 A30 30 0 0 1 48 22" fill="none" stroke="#2C2C2A" stroke-width="1"/><path d="M40 17.72 A30 30 0 0 1 48 22" fill="none" stroke="#C8321F" stroke-width="3"/><line x1="32.9" y1="36" x2="40" y2="11" stroke="#141413" stroke-width="1.3"/>')],['twin','2連メーター', svgB('<rect x="2" y="5" width="56" height="28" rx="5" fill="#141413"/><circle cx="17" cy="19" r="11" fill="#1C1B19" stroke="#3A3833"/><circle cx="43" cy="19" r="11" fill="#1C1B19" stroke="#3A3833"/><line x1="17" y1="19" x2="11" y2="13" stroke="#FF5A3C" stroke-width="1.6"/><line x1="43" y1="19" x2="50" y2="15" stroke="#50DCFF" stroke-width="1.6"/>')]],
   sLcdColor:[['auto','テーマに合わせる','<span style="font-size:11px">自動</span>'],['A','液晶','<span style="display:inline-block;background:#C7CFB0;border-radius:4px;padding:4px 5px;font:13px DSEG7C;line-height:1;position:relative;color:rgba(34,40,26,.12)"><span style="color:rgba(34,40,26,.12)">8888</span><span style="position:absolute;right:5px;top:4px;color:#22281A">2340</span></span>'],['B','赤LED','<span style="display:inline-block;background:#1A1A18;border-radius:4px;padding:4px 5px;font:13px DSEG7C;line-height:1;position:relative;color:rgba(255,90,60,.14)"><span style="color:rgba(255,90,60,.14)">8888</span><span style="position:absolute;right:5px;top:4px;color:#FF5A3C">2340</span></span>'],['C','モダン','<span style="display:inline-block;background:#fff;border-radius:4px;padding:4px 5px;font:13px DSEG7M;line-height:1;position:relative;color:#e6e1d6"><span style="color:#e6e1d6">8888</span><span style="position:absolute;right:5px;top:4px;color:#c0462b">2340</span></span>'],['D','細め','<span style="display:inline-block;background:#0B1418;border-radius:4px;padding:4px 5px;font:13px DSEG7L;line-height:1;position:relative;color:rgba(80,220,255,.12)"><span style="color:rgba(80,220,255,.12)">8888</span><span style="position:absolute;right:5px;top:4px;color:#50DCFF">2340</span></span>']],
+  sSpeedMax:[['100','100', svgB('<path d="M10 32A20 20 0 0 1 50 32" fill="none" stroke="#ccc" stroke-width="3"/><line x1="30" y1="32" x2="44" y2="16" stroke="#d24a2c" stroke-width="2"/>' + T(30,37,'100',7))],['200','200', svgB('<path d="M10 32A20 20 0 0 1 50 32" fill="none" stroke="#ccc" stroke-width="3"/><line x1="30" y1="32" x2="34" y2="12" stroke="#d24a2c" stroke-width="2"/>' + T(30,37,'200',7))],['300','300', svgB('<path d="M10 32A20 20 0 0 1 50 32" fill="none" stroke="#ccc" stroke-width="3"/><line x1="30" y1="32" x2="22" y2="14" stroke="#d24a2c" stroke-width="2"/>' + T(30,37,'300',7))]],
   sSpeedWin:[['3','敏感', svgB('<path d="M6 30 L14 30 L17 8 L21 30 L27 30 L30 12 L33 30 L40 30 L43 6 L46 30 L54 30" fill="none" stroke="#d24a2c" stroke-width="1.6"/>')],['8','ふつう', svgB('<path d="M6 30 Q18 30 22 18 T38 14 T54 22" fill="none" stroke="#d24a2c" stroke-width="1.6"/>')]],
   sPomoFace:[['digital','デジタル','<span style="display:inline-block;background:#C7CFB0;border-radius:4px;padding:4px 5px;font:13px DSEG7C;line-height:1;position:relative;color:rgba(34,40,26,.12)"><span style="color:rgba(34,40,26,.12)">88:88</span><span style="position:absolute;right:5px;top:4px;color:#22281A">24:59</span></span>'],['ring','マル', svgB('<circle cx="30" cy="19" r="14" fill="none" stroke="#ddd" stroke-width="3"/><path d="M30 5 A14 14 0 1 1 16 19" fill="none" stroke="#b4441f" stroke-width="3" stroke-linecap="round"/><text x="30" y="22" font-size="8" text-anchor="middle" fill="#222" font-family="monospace">24:59</text>')],['kitchen','キッチンタイマー', svgB('<circle cx="30" cy="19" r="15" fill="#fff" stroke="#999"/><path d="M30 19 L30 7 A12 12 0 0 1 41 23 Z" fill="#D85A30"/><line x1="30" y1="19" x2="41" y2="23" stroke="#222" stroke-width="1.6"/><circle cx="30" cy="19" r="2" fill="#222"/>')]],
   sRubyShow:null
@@ -4463,7 +4470,7 @@ const SETMAP = [
   ['sCols','cols','num'], ['sRows','rows','num'], ['sKin','kinsoku'], ['sHead','head'], ['sGenko','genko','chk'],
   ['sFont','font'], ['sSize','size'], ['sTheme','theme'], ['sLines','lines'], ['sMargin','margin','chk'],
   ['sWrap','wrap'], ['sGkColor','gkColor'], ['sOrder','order'], ['sPair','pair','bool'], ['sTcy3','tcy3'],
-  ['sHalfFont','halfFont'], ['sRubyLv','rubyLv'], ['sRubyFmt','rubyFmt'], ['sRubyGap','lineGap'], ['sCharScale','charScale'], ['sRubyShow','rubyShow','chk'], ['sTwPos','twPos'], ['sMemoWL','memoWL','chk'], ['sSticky','stickyRuler','chk'], ['sExportMemo','exportMemo','chk'], ['sImeGap','imeGap'], ['sPaperAlign','paperAlign'], ['sStatsPos','statsPos'], ['sStatsStyle','statsStyle'], ['sLcdColor','lcdColor'], ['sSpeedWin','speedWin'], ['sPomoFace','pomoFace'], ['sPomoWork','pomoWork','num'], ['sPomoShort','pomoShort','num'], ['sPomoLong','pomoLong','num'], ['sPomoEvery','pomoEvery','num'], ['sHardWrap','hardWrap','chk'], ['sGkSize','gkSize'], ['sGkCols','gkCols','num'], ['sGyobi','gyobi'], ['sGkRows','gkRows','num']
+  ['sHalfFont','halfFont'], ['sRubyLv','rubyLv'], ['sRubyFmt','rubyFmt'], ['sRubyGap','lineGap'], ['sCharScale','charScale'], ['sRubyShow','rubyShow','chk'], ['sTwPos','twPos'], ['sMemoWL','memoWL','chk'], ['sSticky','stickyRuler','chk'], ['sExportMemo','exportMemo','chk'], ['sImeGap','imeGap'], ['sPaperAlign','paperAlign'], ['sStatsPos','statsPos'], ['sStatsStyle','statsStyle'], ['sLcdColor','lcdColor'], ['sSpeedWin','speedWin'], ['sSpeedMax','speedMax'], ['sPomoFace','pomoFace'], ['sPomoWork','pomoWork','num'], ['sPomoShort','pomoShort','num'], ['sPomoLong','pomoLong','num'], ['sPomoEvery','pomoEvery','num'], ['sHardWrap','hardWrap','chk'], ['sGkSize','gkSize'], ['sGkCols','gkCols','num'], ['sGyobi','gyobi'], ['sGkRows','gkRows','num']
 ];
 function fillSettings(){
   for(const [id, key, t] of SETMAP){
