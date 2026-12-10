@@ -554,6 +554,16 @@ body.simple #helpDlg .simpleNote{display:block}
 #imgDlg .ixp{overflow:auto;background:repeating-conic-gradient(#e7e3da 0 25%,#f1ede4 0 50%) 0 0/18px 18px;display:flex;align-items:flex-start;justify-content:center;padding:16px}
 #imgDlg .ixp canvas{max-width:100%;height:auto;box-shadow:0 2px 12px rgba(0,0,0,.18);background:#fff}
 @media (max-width:760px){#imgDlg .ixb{grid-template-columns:1fr;overflow:auto}#imgDlg .ixc{border-right:0;order:2}#imgDlg .ixp{order:1;max-height:45vh}}
+
+#dimW{display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap}
+#dimW input{width:3.6em;padding:2px 4px;border:1px solid var(--uiline);border-radius:4px;background:var(--btn);color:var(--uiink);font:inherit}
+#dimW input:disabled{opacity:.55}
+#stats.side #dimW input#stRows{width:4.4em}
+#stHint{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;padding:0 2px;cursor:default}
+#stHint.act{color:var(--accent);cursor:pointer;text-decoration:underline dotted;opacity:.85}
+#stHint.act:hover{opacity:1}
+#stats.bottom #dimW input{width:2.8em;padding:1px 3px}
+#stats.bottom #dimW #stHint{font-size:11px}
 #meter,#meterMini{display:none}
 #stats.meterOn.side #meter{display:block}
 #stats.meterOn.side .plainOnly{display:none!important}
@@ -639,7 +649,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple">シンプル</button><button type="button" data-m="full">全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.41</small></h1>
+  <h1>文字かぞえエディタ<small>v0.42</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -727,6 +737,7 @@ body.simple #helpDlg .simpleNote{display:block}
   <span id="meterMini"></span>
   <span class="plainOnly" id="cntW"><i class="ic" data-i="pencil"></i>文字数 <span class="big" id="cnt">0</span> 字</span>
   <span><i class="ic" data-i="target"></i>目標 <input id="goal" type="number" min="0" step="100" placeholder="なし" inputmode="numeric"> <span id="rest" class="plainOnly"></span><span class="bar plainOnly" id="bar"><i></i></span></span>
+  <span id="dimW"><i class="ic" data-i="layout-grid"></i>1行 <input id="stCols" type="number" min="1" max="200" inputmode="numeric" aria-label="1行の字数">字 × <input id="stRows" type="number" min="1" max="5000" inputmode="numeric" aria-label="行数">行 <button type="button" id="stHint" hidden></button></span>
   <span class="plainOnly"><i class="ic" data-i="list-numbers"></i>行 <span class="num" id="lines">0</span></span>
   <span class="plainOnly"><i class="ic" data-i="files"></i>枚数 <span class="num" id="pages">0</span></span>
   <span class="st" id="genkoW"><i class="ic" data-i="file-text"></i><span id="genko" hidden></span></span>
@@ -1007,7 +1018,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <dialog id="dlg">
   <div class="dlghead"><h2>設定</h2><button class="btn sm" id="dlgX" aria-label="閉じる">✕</button></div>
   <div class="tabs" role="tablist">
-    <button class="tab on" data-t="paper"><i class="ic" data-i="file"></i>紙</button>
+    <button class="tab on" data-t="paper"><i class="ic" data-i="file"></i>紙と文字数</button>
     <button class="tab" data-t="look"><i class="ic" data-i="palette"></i>見た目</button>
     <button class="tab" data-t="kumi"><i class="ic" data-i="layout-grid"></i>組みかた</button>
     <button class="tab" data-t="ruby"><i class="ic" data-i="language-hiragana"></i>ルビ</button>
@@ -1033,8 +1044,8 @@ body.simple #helpDlg .simpleNote{display:block}
   <div class="row nogk" data-tab="paper"><label for="sRubyGap2">行間</label><select id="sRubyGap2"><option value="none">なし</option><option value="small">すこし</option><option value="ruby">ルビぶん</option><option value="wide">ひろめ</option></select></div>
   <div class="row" data-tab="paper"><label for="sTwPos">「行固定」で書いてる行を置く場所</label>
     <select id="sTwPos"><option value="top">いちばん上</option><option value="upper">ちょと上（前の数行が見える）</option><option value="center">まんなか</option></select></div>
-  <div class="row nogk" data-tab="paper"><label for="sMemoWL">メモの「W17 L300」で字数と行数を合わせる</label><input id="sMemoWL" type="checkbox"></div>
-  <div class="row nogk" data-tab="paper"><label for="sSticky">上の目盛りを固定する<br><small>（縦書きは右の目盛り）</small></label><input id="sSticky" type="checkbox"></div>
+  <div class="row nogk" data-tab="paper"><label for="sMemoWL">メモの「W◯ L◯」で字数と行数をあわせる</label><input id="sMemoWL" type="checkbox"></div>
+  <div class="row nogk" data-tab="paper"><label for="sSticky">上の文字数の目盛りを固定する<br><small>（縦書きは右の目盛り）</small></label><input id="sSticky" type="checkbox"></div>
   <div class="row sok" data-tab="paper"><label for="sPaperAlign">紙の置き場所</label>
     <select id="sPaperAlign"><option value="left">左に寄せる</option><option value="center">まんなか</option><option value="right">右に寄せる</option></select></div>
   <div class="row" data-tab="look"><label for="sStatsStyle">文字数の見せかた</label>
@@ -1114,6 +1125,8 @@ body.simple #helpDlg .simpleNote{display:block}
       <option value="none">なし</option>
     </select></div>
   <div class="row" data-tab="count"><label for="sGenko">原稿用紙（400字）換算を出す</label><input id="sGenko" type="checkbox"></div>
+  <div class="row" data-tab="pomo"><label for="sLcdColor2">液晶の色<br><small>（見た目タブの「液晶の色」と同じ）</small></label>
+    <select id="sLcdColor2"><option value="auto">テーマに合わせる</option><option value="A">液晶</option><option value="B">赤LED</option><option value="C">モダン</option><option value="D">細め</option></select></div>
   <div class="row" data-tab="pomo"><label for="sPomoFace">たいまーの見た目</label>
     <select id="sPomoFace"><option value="digital">デジタル</option><option value="ring">マル</option><option value="kitchen">キッチンタイマー</option></select></div>
   <div class="row" data-tab="pomo"><label for="sPomoWork">書く時間（分）</label><span class="numw"><button type="button" data-step="-1" data-for="sPomoWork"><i class="ic" data-i="minus"></i></button><input id="sPomoWork" type="number" min="1" max="180"><button type="button" data-step="1" data-for="sPomoWork"><i class="ic" data-i="plus"></i></button></span></div>
@@ -2596,6 +2609,40 @@ $('#ixInk').addEventListener('input', e => { IX.ink = e.target.value; ixSync(); 
 const ixSave = type => { clearTimeout(ixT); ixDraw(); $('#ixCv').toBlob(bl => { if(!bl){ toast('画像にできなかった'); return; } saveBlob(bl, fileBase() + (type === 'png' ? '.png' : '.jpg')); toast(type.toUpperCase() + ' で保存したヨ'); }, type === 'png' ? 'image/png' : 'image/jpeg', .92); };
 $('#ixPng').onclick = () => ixSave('png');
 $('#ixJpg').onclick = () => ixSave('jpg');
+
+/* ---------- 設定の並び ---------- */
+(() => {
+  const order = {paper:['sCols','sRows'], look:['sPreset','sCharScale','sTheme','sFont'], ruby:['sRubyShow'], pomo:['sPomoWork','sPomoShort','sPomoLong','sPomoEvery','sPomoFace','sLcdColor2']};
+  for(const t in order){
+    const first = document.querySelector('#dlg [data-tab="' + t + '"]'); if(!first) continue;
+    const par = first.parentNode; let anchor = first;
+    const rows = order[t].map(id => { const l = document.querySelector('#dlg label[for="' + id + '"]'); return l ? l.closest('.row') : null; }).filter(Boolean);
+    for(const r of rows){ if(r !== anchor) par.insertBefore(r, anchor); else anchor = r.nextElementSibling; }
+    if(t === 'pomo'){ const note = document.querySelector('#dlg .note[data-tab="pomo"]'); const last = rows[3]; if(note && last) par.insertBefore(note, last.nextElementSibling); }
+  }
+})();
+/* ---------- 柱の字数×行数 ---------- */
+function dimUpdate(){
+  const c = $('#stCols'), r = $('#stRows'), h = $('#stHint');
+  if(!c) return;
+  const gk = isGK(), memo = !gk && memoWL() && (M.w || M.l);
+  if(document.activeElement !== c) c.value = EC();
+  if(document.activeElement !== r) r.value = ER();
+  c.disabled = gk || (memo && !!M.w); r.disabled = gk || (memo && !!M.l);
+  $('#dimW').classList.toggle('locked', gk || !!memo);
+  let t = '', act = null;
+  if(gk) t = '原稿用紙の大きさで決まるヨ';
+  else if(memo) t = 'メモで決めてるヨ';
+  else { const goal = S.goal | 0; if(goal > 0){ const need = Math.ceil(goal / EC()); if(need !== ER()){ t = '目標なら ' + need + '行'; act = need; } } }
+  h.textContent = t; h.hidden = !t; h.dataset.v = act || ''; h.classList.toggle('act', !!act);
+}
+['stCols', 'stRows'].forEach(id => $('#' + id).addEventListener('change', e => {
+  const k = id === 'stCols' ? 'cols' : 'rows', lim = k === 'cols' ? [1, 200] : [1, 5000];
+  const v = Math.max(lim[0], Math.min(lim[1], parseInt(e.target.value, 10) || S[k]));
+  S[k] = v; e.target.value = v; render(); save();
+}));
+['stCols', 'stRows'].forEach(id => $('#' + id).addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); e.target.blur(); focusTA(); } }));
+$('#stHint').onclick = () => { const v = +$('#stHint').dataset.v; if(!v) return; S.rows = v; render(); save(); toast('行数を ' + v + ' にしたヨ'); };
 function updateStats(text){
   if(typeof poTrack === 'function') poTrack(L.count);
   const fmS = S.statsStyle === 'lcd' ? numS : fmt;
@@ -2621,6 +2668,7 @@ function updateStats(text){
     gk.innerHTML = '原稿用紙換算 <span class="num">' + (g.used ? Math.ceil(g.used/20) : 0) + '</span> 枚（' + g.used + '行）';
   } else gk.hidden = true;
   updateMeter();
+  dimUpdate();
 }
 
 let secList = [];
@@ -2701,6 +2749,7 @@ const VIS = {
   sRubyShow:null
 };
 VIS.sRubyGap = VIS.sRubyGap2;
+VIS.sLcdColor2 = VIS.sLcdColor;
 function buildTiles(){
   for(const id in VIS){
     const conf = VIS[id]; if(!conf) continue;
@@ -3472,7 +3521,7 @@ function applyTokens(out){
   renderRuby();
 }
 function computeAuto(){
-  if(S.rubyLv === 'none'){ rubyA = []; return; }
+  if(S.rubyLv === 'none' || S.rubyShow === false){ rubyA = []; return; }
   if(worker && wReady){
     const text = ta.value, lines = [], bases = [];
     let b = 0;
@@ -3506,7 +3555,7 @@ function computeAuto(){
 }
 let rubyT = 0;
 function scheduleRuby(ms){
-  if(S.rubyLv !== 'none') ensureTokenizer();
+  if(S.rubyLv !== 'none' && S.rubyShow !== false) ensureTokenizer();
   clearTimeout(rubyT);
   rubyT = setTimeout(() => { computeAuto(); renderRuby(); }, ms === undefined ? 300 : ms);
 }
@@ -4293,7 +4342,7 @@ function fillSettings(){
     else if(t === 'bool') el.value = S[key] ? '1' : '0';
     else el.value = S[key] === undefined ? DEF[key] : S[key];
   }
-  $('#sRubyGap2').value = S.lineGap || 'none'; $('#sPreset').value = '';
+  $('#sRubyGap2').value = S.lineGap || 'none'; $('#sPreset').value = ''; $('#sLcdColor2').value = S.lcdColor || 'A';
   syncSettingRows();
   buildTiles(); refreshTiles();
 }
@@ -4301,6 +4350,8 @@ function syncSettingRows(){
   const gk = $('#sLines').value === 'genkou';
   document.querySelectorAll('#dlg .gkonly').forEach(r => r.style.display = gk ? '' : 'none');
   document.querySelectorAll('#dlg .nogk').forEach(r => r.style.display = gk ? 'none' : '');
+  const rbOff = !$('#sRubyShow').checked;
+  document.querySelectorAll('#dlg [data-tab=ruby]').forEach(r => { if(!r.querySelector('#sRubyShow')) r.classList.toggle('dis', rbOff); });
   document.querySelectorAll('#dlg .gkcus').forEach(r => r.style.display = gk && $('#sGkSize').value === 'custom' ? '' : 'none');
   ['sCols','sRows'].forEach(id => $('#'+id).closest('.row').classList.toggle('dis', gk));
   showTab(curTab);
@@ -4336,6 +4387,8 @@ $('#dlgClose').onclick = closeDlg;
 $('#dlgX').onclick = closeDlg;
 dlg.addEventListener('change', e => {
   if(e.target && e.target.id === 'sRubyGap2') $('#sRubyGap').value = e.target.value;
+  if(e.target && e.target.id === 'sLcdColor2') $('#sLcdColor').value = e.target.value;
+  if(e.target && e.target.id === 'sLcdColor') $('#sLcdColor2').value = e.target.value;
   if(e.target && e.target.id === 'sRubyGap') $('#sRubyGap2').value = e.target.value;
   if(e.target && e.target.id === 'sPreset' && e.target.value){
     const pr = e.target.value === 'editor' ? {cs:'0.95', gap:'wide', lines:'none'} : {cs:'0.74', gap:'none', lines:'grid'};
