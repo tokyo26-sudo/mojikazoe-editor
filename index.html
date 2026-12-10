@@ -528,6 +528,32 @@ body.simple .tiles[data-for=sLines] .tile[data-v=genkou],body.simple .tiles[data
 #helpDlg .simpleNote{display:none;background:var(--btn);border:1px solid var(--uiline);border-radius:8px;padding:6px 10px;font-size:13px;margin-top:8px}
 body.simple #helpDlg .simpleNote{display:block}
 @media (max-width:480px){ header .modeSw{display:none} }
+
+#imgDlg{width:min(1100px,96vw);max-width:96vw;max-height:92vh;padding:0;overflow:hidden}
+#imgDlg[open]{display:flex;flex-direction:column}
+#imgDlg .ixh{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--uiline)}
+#imgDlg .ixh b{font-size:15px}
+#imgDlg .ixh .ic{width:16px;height:16px;vertical-align:-3px}
+#imgDlg .ixh span{flex:1;color:var(--muted);font-size:12px}
+#imgDlg .ixb{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:0;flex:1}
+#imgDlg .ixc{overflow:auto;padding:8px 14px 14px;border-right:1px solid var(--uiline);font-size:13px}
+#imgDlg .ixl{color:var(--muted);font-size:12px;margin:10px 0 4px}
+#imgDlg .ixs{display:flex;flex-wrap:wrap;gap:4px}
+#imgDlg .ixs button{border:1px solid var(--uiline);background:var(--btn);color:var(--uiink);border-radius:6px;padding:4px 8px;font:inherit;font-size:12px;cursor:pointer}
+#imgDlg .ixs button.on{border:2px solid var(--accent);padding:3px 7px;font-weight:bold}
+#imgDlg .ixsw button,#imgDlg .ixpick{width:26px;height:26px;padding:0;border-radius:50%;background:var(--sw);box-sizing:border-box;border:1px solid var(--uiline);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
+#imgDlg .ixsw button.on{border:3px solid var(--accent);padding:0}
+#imgDlg .ixpick{background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}
+#imgDlg .ixpick input{opacity:0;width:100%;height:100%;cursor:pointer}
+#imgDlg .ixn{display:flex;gap:10px;margin-top:6px}
+#imgDlg .ixn input{width:4em;padding:3px 5px;border:1px solid var(--uiline);border-radius:5px;background:var(--btn);color:var(--uiink)}
+#imgDlg select{width:100%;padding:5px;border:1px solid var(--uiline);border-radius:6px;background:var(--btn);color:var(--uiink)}
+#imgDlg .ixbtn{display:flex;gap:6px;margin-top:14px}
+#imgDlg .ixbtn .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+#imgDlg .ixbtn .ic{width:15px;height:15px}
+#imgDlg .ixp{overflow:auto;background:repeating-conic-gradient(#e7e3da 0 25%,#f1ede4 0 50%) 0 0/18px 18px;display:flex;align-items:flex-start;justify-content:center;padding:16px}
+#imgDlg .ixp canvas{max-width:100%;height:auto;box-shadow:0 2px 12px rgba(0,0,0,.18);background:#fff}
+@media (max-width:760px){#imgDlg .ixb{grid-template-columns:1fr;overflow:auto}#imgDlg .ixc{border-right:0;order:2}#imgDlg .ixp{order:1;max-height:45vh}}
 #meter,#meterMini{display:none}
 #stats.meterOn.side #meter{display:block}
 #stats.meterOn.side .plainOnly{display:none!important}
@@ -613,7 +639,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple">シンプル</button><button type="button" data-m="full">全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.40</small></h1>
+  <h1>文字かぞえエディタ<small>v0.41</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -645,6 +671,7 @@ body.simple #helpDlg .simpleNote{display:block}
   <button class="btn dbtn" id="bTxt"><i class="ic" data-i="file-download"></i>.txt で書き出す</button>
   <button class="btn dbtn fo" id="bMd"><i class="ic" data-i="markdown"></i>.md で書き出す（画像があれば .zip）</button>
   <button class="btn dbtn fo" id="bDocx"><i class="ic" data-i="file-word"></i>Word（.docx）で書き出す</button>
+  <button class="btn dbtn fo" id="bPng"><i class="ic" data-i="photo"></i>画像（PNG・JPG）で書き出す</button>
   <button class="btn dbtn fo" id="bNew"><i class="ic" data-i="file-plus"></i>新しく書く（新しいたぶ）</button>
   <button class="btn dbtn fo" id="bTrash"><i class="ic" data-i="trash"></i>ごみ箱</button>
   <h3 class="fo">まるごと</h3>
@@ -756,6 +783,34 @@ body.simple #helpDlg .simpleNote{display:block}
   <button data-cmd="rcopy">ルビつきでコピー</button>
 </div>
 <div id="toast"></div>
+<dialog id="imgDlg">
+  <div class="ixh"><b><i class="ic" data-i="photo"></i> 画像で書き出す</b><span id="ixInfo"></span><button class="btn sm" id="ixX" aria-label="閉じる">✕</button></div>
+  <div class="ixb">
+    <div class="ixc">
+      <div class="ixl">用紙</div>
+      <div class="ixs" data-k="paper"><button data-v="14x10">原稿用紙140字</button><button data-v="20x10">200字</button><button data-v="20x20">400字</button><button data-v="custom">原稿用紙（自分で）</button><button data-v="grid">マス目</button><button data-v="note">ノート罫</button></div>
+      <div class="ixn" id="ixNum"><label>1行 <input type="number" id="ixCols" min="5" max="60"> 字</label><label><span id="ixRowsL">行</span> <input type="number" id="ixRows" min="2" max="200"> 行</label></div>
+      <div class="ixl">向き</div>
+      <div class="ixs" data-k="vert"><button data-v="1">縦書き</button><button data-v="0">横書き</button></div>
+      <div class="ixl ixgk">魚尾</div>
+      <div class="ixs ixgk" data-k="gyobi"><button data-v="std">今の</button><button data-v="two">下だけ2本線</button><button data-v="fuchi">縁どり</button></div>
+      <div class="ixl">線の色</div>
+      <div class="ixs ixsw" data-k="line"><button data-v="#d24a2c" style="--sw:#d24a2c" title="朱"></button><button data-v="#555555" style="--sw:#555" title="墨"></button><button data-v="#2f64b5" style="--sw:#2f64b5" title="青"></button><button data-v="#3d8a4f" style="--sw:#3d8a4f" title="緑"></button><button data-v="#b9c9dc" style="--sw:#b9c9dc" title="うす青"></button></div>
+      <div class="ixl">書体</div>
+      <select id="ixFont"></select>
+      <div class="ixl">字の色</div>
+      <div class="ixs ixsw" data-k="ink"><button data-v="#222222" style="--sw:#222" title="黒"></button><button data-v="#555555" style="--sw:#555" title="墨"></button><button data-v="#1f3a68" style="--sw:#1f3a68" title="紺"></button><button data-v="#5a3a22" style="--sw:#5a3a22" title="茶"></button><label class="ixpick" title="好きな色"><input type="color" id="ixInk"></label></div>
+      <div class="ixl">紙の色</div>
+      <div class="ixs ixsw" data-k="bg"><button data-v="#fffef8" style="--sw:#fffef8" title="生成り"></button><button data-v="#ffffff" style="--sw:#fff" title="白"></button><button data-v="#f4ecd8" style="--sw:#f4ecd8" title="クリーム"></button></div>
+      <div class="ixl">画像の幅（1枚ぶん）</div>
+      <div class="ixs" data-k="width"><button data-v="600">600</button><button data-v="800">800</button><button data-v="1200">1200</button><button data-v="1600">1600</button></div>
+      <div class="ixbtn"><button class="btn" id="ixPng"><i class="ic" data-i="file-download"></i>PNGで保存</button><button class="btn" id="ixJpg"><i class="ic" data-i="file-download"></i>JPGで保存</button></div>
+      <div class="note" id="ixSrc"></div>
+    </div>
+    <div class="ixp"><canvas id="ixCv"></canvas></div>
+  </div>
+</dialog>
+
 <dialog id="helpDlg">
   <div class="hh"><i class="ic" data-i="help"></i><b>使い方ダカラ</b><button class="btn sm" id="helpX" aria-label="閉じる">✕</button></div>
   <div class="hb">
@@ -787,7 +842,7 @@ body.simple #helpDlg .simpleNote{display:block}
       <li>紙をクリックしたらそのまま書けるノ。1行の字数と行数は ⚙️ の「紙」で決める</li>
       <li>行数をはみ出した行は色が変わる。止めはしないから安心して書いてネ</li>
       <li>禁則（「。」が行の頭に来ないようにするやつ）は ⚙️ の「組みかた」で選べる。ふだんは前の行にぶら下げ</li>
-      <li>「原稿用紙」の線にすると、20×20の本物っぽい原稿用紙になるヨ。魚尾つき</li>
+      <li>「原稿用紙」の線にすると、本物っぽい原稿用紙になるヨ。大きさは140字・200字・400字・自分で決める、から選べる。魚尾のかたちも3つ</li>
     </ul>
 
     <h4 id="h-memo">メモと区切り線</h4>
@@ -881,6 +936,7 @@ body.simple #helpDlg .simpleNote{display:block}
     <h4 id="h-out">書き出し・コピー</h4>
     <ul>
       <li>メニューから .txt、.md、Word（.docx）で書き出せる</li>
+      <li>「画像（PNG・JPG）で書き出す」：選んだところ（選んでなければ本文ぜんぶ）を、原稿用紙やマス目の画像にできる。用紙・向き・魚尾・色・書体を変えながらプレビューで見られるヨ。入りきらないときは長い1枚になるダカラ</li>
       <li>画像の目印は、txt だと「［画像01／ファイル名／キャプション］」の1行になる。md は画像といっしょに zip。Word は本物の画像が入って、その下に Word の図表番号（画像01／ファイル名／キャプション）がつくヨ</li>
       <li>「全部コピー（本文だけ／メモも入れる）」もメニューにある</li>
       <li>⚙️ の「数える」で「マスの右はしで折り返したところにも改行を入れる」をオンにすると、ふつうのエディタに字数ぴったりで貼れるダカラ</li>
@@ -963,6 +1019,12 @@ body.simple #helpDlg .simpleNote{display:block}
     <select id="sLines"><option value="grid">マス目</option><option value="note">ノート罫</option><option value="dot">点線ノート</option><option value="genkou">原稿用紙（20×20）</option><option value="none">なし</option></select></div>
   <div class="row sok" data-tab="paper"><label for="sCols">1行の字数</label><span class="numw"><button type="button" data-step="-1" data-for="sCols"><i class="ic" data-i="minus"></i></button><input id="sCols" type="number" min="1" max="200"><button type="button" data-step="1" data-for="sCols"><i class="ic" data-i="plus"></i></button></span></div>
   <div class="row sok" data-tab="paper"><label for="sRows">行数</label><span class="numw"><button type="button" data-step="-1" data-for="sRows"><i class="ic" data-i="minus"></i></button><input id="sRows" type="number" min="1" max="5000"><button type="button" data-step="1" data-for="sRows"><i class="ic" data-i="plus"></i></button></span></div>
+  <div class="row gkonly" data-tab="paper"><label for="sGkSize">原稿用紙の大きさ</label>
+    <select id="sGkSize"><option value="14x10">140字</option><option value="20x10">200字</option><option value="20x20">400字</option><option value="custom">自分で決める</option></select></div>
+  <div class="row gkonly gkcus" data-tab="paper"><label for="sGkCols">原稿用紙の1行の字数</label><span class="numw"><button type="button" data-step="-1" data-for="sGkCols"><i class="ic" data-i="minus"></i></button><input id="sGkCols" type="number" min="5" max="40"><button type="button" data-step="1" data-for="sGkCols"><i class="ic" data-i="plus"></i></button></span></div>
+  <div class="row gkonly gkcus" data-tab="paper"><label for="sGkRows">原稿用紙の行数<br><small>（偶数だけ。まんなかに魚尾が入るヨ）</small></label><span class="numw"><button type="button" data-step="-2" data-for="sGkRows"><i class="ic" data-i="minus"></i></button><input id="sGkRows" type="number" min="4" max="40" step="2"><button type="button" data-step="2" data-for="sGkRows"><i class="ic" data-i="plus"></i></button></span></div>
+  <div class="row gkonly" data-tab="paper"><label for="sGyobi">魚尾のかたち</label>
+    <select id="sGyobi"><option value="std">今の</option><option value="two">下だけ2本線</option><option value="fuchi">縁どり</option></select></div>
   <div class="row gkonly" data-tab="paper"><label for="sGkColor">原稿用紙の罫の色</label>
     <select id="sGkColor"><option value="shu">朱色</option><option value="theme">色のパターンに合わせる</option><option value="black">黒</option><option value="blue">青</option><option value="green">緑</option></select></div>
   <div class="row gkonly" data-tab="paper"><label for="sOrder">原稿用紙の並べかた<br><small>（縦書きは横に並ぶから「上」は「右」になるヨ）</small></label>
@@ -1069,7 +1131,7 @@ body.simple #helpDlg .simpleNote{display:block}
 const KEY = 'mojikazoe-editor';
 const NO_START = '、。，．,.）)］]｝}」』】〕〉》〙〗’”ゝゞヽヾ々ーぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶ・：；:;!?！？‼⁇⁈⁉';
 const NO_END = '（(［[｛{「『【〔〈《〘〖‘“';
-const DEF = {sideHidden:false, cols:19, rows:50, kinsoku:'hang', head:'#', genko:false, font:'mincho', size:'auto', vert:false, goal:0, theme:'kinari', grid:true, pair:true, tcy3:'squeeze', lines:'grid', margin:false, wrap:'word', sv:9, gkColor:'shu', order:'asc', halfFont:'fit', rubyLv:'none', rubyFmt:'aozora', rubyGap:false, rubyShow:true, twOn:false, twPos:'upper', memoWL:true, stickyRuler:true, exportMemo:true, imeGap:'some', charScale:'0.74', lineGap:'none', hardWrap:false, statsPos:'right', paperAlign:'center', statsStyle:'meter', lcdColor:'A', pomoFace:'digital', speedWin:'3', pomoWork:25, pomoShort:5, pomoLong:15, pomoEvery:4, split:false, cmp:false, splitOther:'', splitSide:'left', yureSets:[], yureActive:'builtin', scrollLink:true, uiMode:'simple', fullBak:null};
+const DEF = {sideHidden:false, cols:19, rows:50, kinsoku:'hang', head:'#', genko:false, font:'mincho', size:'auto', vert:false, goal:0, theme:'kinari', grid:true, pair:true, tcy3:'squeeze', lines:'grid', margin:false, wrap:'word', sv:9, gkColor:'shu', order:'asc', halfFont:'fit', rubyLv:'none', rubyFmt:'aozora', rubyGap:false, rubyShow:true, twOn:false, twPos:'upper', memoWL:true, stickyRuler:true, exportMemo:true, imeGap:'some', charScale:'0.74', lineGap:'none', hardWrap:false, statsPos:'right', paperAlign:'center', statsStyle:'meter', lcdColor:'A', pomoFace:'digital', speedWin:'3', pomoWork:25, pomoShort:5, pomoLong:15, pomoEvery:4, split:false, cmp:false, splitOther:'', splitSide:'left', yureSets:[], yureActive:'builtin', scrollLink:true, uiMode:'simple', fullBak:null, gkSize:'20x20', gkCols:20, gkRows:20, gyobi:'std'};
 const SYS_MIN = '"BIZ UDPMincho","BIZ UDMincho","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif';
 const SYS_GOT = '"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP",sans-serif';
 /* g: Google Fonts の名前（使うときだけ読み込む） */
@@ -1221,9 +1283,12 @@ function memoInfo(text){
 }
 const WRE = /(?:^|[\s])[Ww]\s*[:=]?\s*(\d+)(?=$|[\s])/m, LRE = /(?:^|[\s])[Ll]\s*[:=]?\s*(\d+)(?=$|[\s])/m;
 const memoWL = () => S.memoWL !== false && M.has;
-const EC = () => isGK() ? 20 : (memoWL() && M.w ? M.w : S.cols);
-const ER = () => isGK() ? 20 : (memoWL() && M.l ? M.l : S.rows);
-function layoutOpts(){ return {cols:EC(), mode:S.kinsoku, vert:S.vert, pair:!!S.pair, tcy3:S.tcy3, wrap:S.wrap, bodyStart:M.bodyStart, page:isGK() ? 20 : 0}; }
+const GKS = {'14x10':[14, 10], '20x10':[20, 10], '20x20':[20, 20]};
+function gkDim(){ if(S.gkSize === 'custom'){ const c = Math.max(5, Math.min(40, S.gkCols | 0 || 20)); let r = Math.max(4, Math.min(40, S.gkRows | 0 || 20)); if(r % 2) r++; return [c, r]; } return GKS[S.gkSize] || [20, 20]; }
+const GC = () => gkDim()[0], GR = () => gkDim()[1];
+const EC = () => isGK() ? GC() : (memoWL() && M.w ? M.w : S.cols);
+const ER = () => isGK() ? GR() : (memoWL() && M.l ? M.l : S.rows);
+function layoutOpts(){ return {cols:EC(), mode:S.kinsoku, vert:S.vert, pair:!!S.pair, tcy3:S.tcy3, wrap:S.wrap, bodyStart:M.bodyStart, page:isGK() ? GR() : 0}; }
 function lowerBound(b){
   const a = L.cells; let lo = 0, hi = a.length;
   while(lo < hi){ const m = (lo + hi) >> 1; if(a[m].i < b) lo = m + 1; else hi = m; }
@@ -1254,12 +1319,43 @@ function prevB(b){ const k = lowerBound(b); return k === 0 ? 0 : L.cells[k-1].i;
 
 /* ---------- 位置 ---------- */
 const GKC = {shu:'#d24a2c', black:'#555', blue:'#2f64b5', green:'#3d8a4f'};
+const GYO = {
+  std:{top:{h:74, ops:[['f','M0 0H80V11H0Z'], ['f','M0 20H80V74L40 48L0 74Z']]}, bot:'mirror'},
+  two:{top:'std', bot:{h:20, ops:[['f','M0 2H80V7H0Z'], ['f','M0 13H80V18H0Z']]}},
+  fuchi:{top:{h:80, ops:[['s','M0 1.6H80',3.2], ['f','M0 9H80V58L40 34L0 58Z'], ['s','M0 77L40 53L80 77',3.2]]}, bot:'two'}
+};
+function gyoSpec(which, style){
+  const st = GYO[style || S.gyobi] || GYO.std;
+  let sp = st[which === 'top' ? 'top' : 'bot'], flip = false;
+  if(sp === 'mirror'){ sp = st.top; flip = true; }
+  if(typeof sp === 'string') sp = GYO[sp][which === 'top' ? 'top' : 'bot'];
+  if(sp === 'mirror'){ sp = GYO.std.top; flip = true; }
+  return {h:sp.h, ops:sp.ops, flip};
+}
+function gyoSVG(which, vert, style, color){
+  const sp = gyoSpec(which, style), col = color || 'var(--gk)';
+  let inner = sp.ops.map(o => o[0] === 'f' ? '<path d="'+o[1]+'" fill="'+col+'"/>' : '<path d="'+o[1]+'" fill="none" stroke="'+col+'" stroke-width="'+o[2]+'"/>').join('');
+  if(sp.flip) inner = '<g transform="translate(0 '+sp.h+') scale(1 -1)">'+inner+'</g>';
+  if(!vert) return {h:sp.h, svg:'<svg viewBox="0 0 '+sp.h+' 80" preserveAspectRatio="none"><g transform="matrix(0 1 1 0 0 0)">'+inner+'</g></svg>'};
+  return {h:sp.h, svg:'<svg viewBox="0 0 80 '+sp.h+'" preserveAspectRatio="none">'+inner+'</svg>'};
+}
+function gyoCanvas(x, which, vert, X, Y, size, style, color){
+  const sp = gyoSpec(which, style), k = size / 80;
+  x.save(); x.translate(X, Y);
+  if(!vert) x.transform(0, 1, 1, 0, 0, 0);
+  x.scale(k, k);
+  if(sp.flip){ x.translate(0, sp.h); x.scale(1, -1); }
+  for(const o of sp.ops){ const p = new Path2D(o[1]); if(o[0] === 'f'){ x.fillStyle = color; x.fill(p); } else { x.strokeStyle = color; x.lineWidth = o[2]; x.stroke(p); } }
+  x.restore();
+  return sp.h * k;
+}
 function gkGeo(){
   const g = {}, P = cs + Math.round(cs*.45);
   g.P = P; g.gap = P - cs; g.B = Math.round(cs*1.3);
   g.padX = Math.round(cs*1.2); g.padT = Math.round(cs*1.1); g.padB = Math.round(cs*1.4);
-  if(S.vert){ g.tw = 20*P + g.B; g.th = 20*cs; }
-  else { g.tw = 20*cs; g.th = 20*P + g.B; }
+  g.C = GC(); g.R = GR(); g.H2 = g.R / 2;
+  if(S.vert){ g.tw = g.R*P + g.B; g.th = g.C*cs; }
+  else { g.tw = g.C*cs; g.th = g.R*P + g.B; }
   g.sw = g.tw + 2*g.padX; g.sh = g.th + g.padT + g.padB;
   g.m = 8; g.sg = Math.round(cs*1.2);
   return g;
@@ -1269,12 +1365,12 @@ function sheetTop(sheet){ const g = G.gk; return S.vert ? g.m : g.m + sheetK(she
 function sheetLeft(sheet){ const g = G.gk; return S.vert ? g.m + (G.nSheets - 1 - sheetK(sheet))*(g.sw + g.sg) : g.m; }
 function pos(line, col){
   if(G.gk){
-    const g = G.gk, sh = Math.floor(line/20), li = line % 20, top = sheetTop(sh);
+    const g = G.gk, sh = Math.floor(line/g.R), li = line % g.R, top = sheetTop(sh);
     if(S.vert){
       const rx = sheetLeft(sh) + g.padX + g.tw;
-      return [rx - (li+1)*g.P - (li >= 10 ? g.B : 0), top + g.padT + col*cs];
+      return [rx - (li+1)*g.P - (li >= g.H2 ? g.B : 0), top + g.padT + col*cs];
     }
-    return [g.m + g.padX + col*cs, top + g.padT + li*g.P + (li >= 10 ? g.B : 0) + g.gap];
+    return [g.m + g.padX + col*cs, top + g.padT + li*g.P + (li >= g.H2 ? g.B : 0) + g.gap];
   }
   if(!S.vert) return [G.RL + col*cs, G.RT + line*G.LP + G.gap];
   return [G.W - G.RR - (line+1)*G.LP, G.RT + col*cs];
@@ -1283,8 +1379,8 @@ function cellSize(){
   if(S.size !== 'auto') return SIZES[S.size] || 28;
   if(isGK()){
     const pad = window.innerWidth <= 760 ? 18 : 34;
-    const v = !S.vert ? Math.floor((scroller.clientWidth - pad - 16) / (20 + 2.4))
-                      : Math.floor((scroller.clientHeight - pad - 16) / (20 + 2.5));
+    const v = !S.vert ? Math.floor((scroller.clientWidth - pad - 16) / (GC() + 2.4))
+                      : Math.floor((scroller.clientHeight - pad - 16) / (GC() + 2.5));
     return Math.max(14, Math.min(40, v));
   }
   const pad = window.innerWidth <= 760 ? 18 : 34;
@@ -1351,7 +1447,7 @@ function render(textOverride, opts){
   if(isGK()){
     G.gk = gkGeo();
     const g = G.gk;
-    G.nSheets = Math.max(1, Math.ceil(Math.max(L.used, L.endLine + 1) / 20));
+    G.nSheets = Math.max(1, Math.ceil(Math.max(L.used, L.endLine + 1) / g.R));
     if(v){ G.W = G.nSheets*g.sw + (G.nSheets - 1)*g.sg + 2*g.m; G.H = g.sh + 2*g.m; }
     else { G.W = g.sw + 2*g.m; G.H = G.nSheets*g.sh + (G.nSheets - 1)*g.sg + 2*g.m; }
     paper.style.width = G.W + 'px'; paper.style.height = G.H + 'px';
@@ -1367,23 +1463,23 @@ function render(textOverride, opts){
       h += box(x0, top, g.sw, g.sh, 'sheet');
       h += box(tx - 4, ty - 4, g.tw + 8, g.th + 8, 'gframe');
       if(v){
-        for(let li = 0; li < 20; li++){ const p = pos(sh*20 + li, 0); h += box(p[0], p[1], cs, 20*cs, 'gcol'); }
-        const bx = tx + 10*g.P;
+        for(let li = 0; li < g.R; li++){ const p = pos(sh*g.R + li, 0); h += box(p[0], p[1], cs, g.C*cs, 'gcol'); }
+        const bx = tx + g.H2*g.P;
         h += box(bx, ty, g.B, g.th, 'gband');
-        const fw = Math.round(g.B*.66), fh = Math.round(fw*80/80);
-        h += '<div class="gyo" style="left:'+(bx + (g.B - fw)/2)+'px;top:'+(ty + Math.round(cs*1.6))+'px;width:'+fw+'px;height:'+fh+'px"><svg viewBox="0 0 80 74"><rect x="0" y="0" width="80" height="11" fill="var(--gk)"/><path d="M0 20H80V74L40 48L0 74Z" fill="var(--gk)"/></svg></div>';
-        h += '<div class="gyo" style="left:'+(bx + (g.B - fw)/2)+'px;top:'+(ty + g.th - Math.round(cs*1.6) - fh)+'px;width:'+fw+'px;height:'+fh+'px"><svg viewBox="0 0 80 74"><rect x="0" y="63" width="80" height="11" fill="var(--gk)"/><path d="M0 54H80V0L40 26L0 0Z" fill="var(--gk)"/></svg></div>';
+        const gt = gyoSVG('top', true), gb = gyoSVG('bot', true), fht = g.B*gt.h/80, fhb = g.B*gb.h/80;
+        h += '<div class="gyo" style="left:'+bx+'px;top:'+(ty + Math.round(cs*1.4))+'px;width:'+g.B+'px;height:'+fht+'px">'+gt.svg+'</div>';
+        h += '<div class="gyo" style="left:'+bx+'px;top:'+(ty + g.th - Math.round(cs*1.4) - fhb)+'px;width:'+g.B+'px;height:'+fhb+'px">'+gb.svg+'</div>';
         h += '<div class="gno" style="left:'+bx+'px;top:'+(ty + g.th/2 - cs)+'px;width:'+g.B+'px;height:'+(2*cs)+'px;writing-mode:vertical-rl;text-orientation:upright">'+(sh+1)+'</div>';
       } else {
-        for(let li = 0; li < 20; li++){ const p = pos(sh*20 + li, 0); h += box(p[0], p[1], 20*cs, cs, 'grow'); }
-        const by = ty + 10*g.P;
+        for(let li = 0; li < g.R; li++){ const p = pos(sh*g.R + li, 0); h += box(p[0], p[1], g.C*cs, cs, 'grow'); }
+        const by = ty + g.H2*g.P;
         h += box(tx, by, g.tw, g.B, 'gbandh');
-        const fh = Math.round(g.B*.66), fw = Math.round(fh*74/80), fy = by + (g.B - fh)/2;
-        h += '<div class="gyo" style="left:'+(tx + Math.round(cs*1.6))+'px;top:'+fy+'px;width:'+fw+'px;height:'+fh+'px"><svg viewBox="0 0 74 80"><rect x="0" y="0" width="11" height="80" fill="var(--gk)"/><path d="M20 0H74L48 40L74 80H20Z" fill="var(--gk)"/></svg></div>';
-        h += '<div class="gyo" style="left:'+(tx + g.tw - Math.round(cs*1.6) - fw)+'px;top:'+fy+'px;width:'+fw+'px;height:'+fh+'px"><svg viewBox="0 0 74 80"><rect x="63" y="0" width="11" height="80" fill="var(--gk)"/><path d="M54 0H0L26 40L0 80H54Z" fill="var(--gk)"/></svg></div>';
+        const gt = gyoSVG('top', false), gb = gyoSVG('bot', false), fwt = g.B*gt.h/80, fwb = g.B*gb.h/80;
+        h += '<div class="gyo" style="left:'+(tx + Math.round(cs*1.4))+'px;top:'+by+'px;width:'+fwt+'px;height:'+g.B+'px">'+gt.svg+'</div>';
+        h += '<div class="gyo" style="left:'+(tx + g.tw - Math.round(cs*1.4) - fwb)+'px;top:'+by+'px;width:'+fwb+'px;height:'+g.B+'px">'+gb.svg+'</div>';
         h += '<div class="gno" style="left:'+(tx + g.tw/2 - cs)+'px;top:'+by+'px;width:'+(2*cs)+'px;height:'+g.B+'px">'+(sh+1)+'</div>';
       }
-      h += '<div class="gno" style="left:'+tx+'px;top:'+(ty + g.th + 6)+'px;width:'+(6*cs)+'px;height:'+cs+'px;justify-content:flex-start;font-size:max(9px,calc(var(--cs)*.32))">20×20</div>';
+      h += '<div class="gno" style="left:'+tx+'px;top:'+(ty + g.th + 6)+'px;width:'+(6*cs)+'px;height:'+cs+'px;justify-content:flex-start;font-size:max(9px,calc(var(--cs)*.32))">'+g.C+'×'+g.R+'</div>';
     }
     bgL.innerHTML = h;
     $('#rl').innerHTML = '';
@@ -1584,8 +1680,8 @@ function updateCaret(scroll){
   markSection(f);
   const ps = $('#posst');
   if(G.gk || cp.line >= L.bodyLine){
-    const ln = G.gk ? cp.line % 20 + 1 : cp.line - L.bodyLine + 1;
-    const pre = G.gk ? (Math.floor(cp.line/20) + 1) + '枚目 ' : '';
+    const ln = G.gk ? cp.line % G.gk.R + 1 : cp.line - L.bodyLine + 1;
+    const pre = G.gk ? (Math.floor(cp.line/G.gk.R) + 1) + '枚目 ' : '';
     ps.textContent = 'いま ' + pre + ln + '行目 ' + (Math.floor(cp.col + EPS) + 1) + 'マス目（本文 ' + fmt(countChars(ta.value.slice(M.bodyStart, f))) + ' 字まで）';
   } else ps.textContent = 'いま メモの中';
   const curc = Math.floor(cp.col + EPS);
@@ -2330,6 +2426,176 @@ document.querySelectorAll('.modeSw button').forEach(b => b.addEventListener('cli
 const doUndo = redo => { focusTA(); document.execCommand(redo ? 'redo' : 'undo'); };
 ['bUndo', 'bUndo2'].forEach(id => { const b = $('#' + id); b.addEventListener('mousedown', e => e.preventDefault()); b.onclick = () => doUndo(false); });
 ['bRedo', 'bRedo2'].forEach(id => { const b = $('#' + id); b.addEventListener('mousedown', e => e.preventDefault()); b.onclick = () => doUndo(true); });
+
+/* ---------- 画像で書き出す ---------- */
+const IX = {paper:'20x20', cols:20, rows:20, vert:true, gyobi:'std', line:'#d24a2c', ink:'#222222', bg:'#fffef8', width:800, font:'mincho', text:''};
+const ixDlg = $('#imgDlg');
+const IX_ROT = 'ー―‐…‥（）「」『』〔〕【】〈〉《》｛｝［］～〜−－＝：；｜→←↑↓(){}[]<>-=~:;|_';
+const IX_PUN = '、。，．';
+const IX_SMALL = 'ぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶ';
+function ixDims(){
+  if(GKS[IX.paper]) return {gk:true, cols:GKS[IX.paper][0], rows:GKS[IX.paper][1]};
+  const c = Math.max(5, Math.min(60, IX.cols | 0 || 20));
+  let r = Math.max(2, Math.min(200, IX.rows | 0 || 20));
+  if(IX.paper === 'custom'){ r = Math.max(4, Math.min(40, r)); if(r % 2) r++; return {gk:true, cols:Math.min(40, c), rows:r}; }
+  return {gk:false, cols:c, rows:r, note:IX.paper === 'note'};
+}
+function ixSync(){
+  ixDlg.querySelectorAll('.ixs').forEach(g => { const k = g.dataset.k; g.querySelectorAll('button').forEach(b => b.classList.toggle('on', String(IX[k] === true ? 1 : IX[k] === false ? 0 : IX[k]) === b.dataset.v)); });
+  const d = ixDims(), custom = IX.paper === 'custom' || IX.paper === 'grid' || IX.paper === 'note';
+  $('#ixNum').style.display = custom ? '' : 'none';
+  $('#ixRowsL').textContent = d.gk ? '1枚' : '最低';
+  $('#ixRows').step = d.gk ? 2 : 1;
+  $('#ixCols').value = d.cols; $('#ixRows').value = d.rows;
+  ixDlg.querySelectorAll('.ixgk').forEach(e => e.style.display = d.gk ? '' : 'none');
+}
+function ixGeo(d, used){
+  const cs = 40, g = {cs};
+  if(d.gk){
+    const P = cs + Math.round(cs*.45), B = Math.round(cs*1.3), padX = Math.round(cs*1.2), padT = Math.round(cs*1.1), padB = Math.round(cs*1.4), H2 = d.rows/2;
+    const tw = IX.vert ? d.rows*P + B : d.cols*cs, th = IX.vert ? d.cols*cs : d.rows*P + B;
+    const sw = tw + 2*padX, sh = th + padT + padB, m = Math.round(cs*.6), sg = Math.round(cs*1.2);
+    const n = Math.max(1, Math.ceil(used / d.rows));
+    Object.assign(g, {P, B, padX, padT, padB, H2, tw, th, sw, sh, m, sg, n, gap:P - cs});
+    g.W = IX.vert ? n*sw + (n-1)*sg + 2*m : sw + 2*m;
+    g.H = IX.vert ? sh + 2*m : n*sh + (n-1)*sg + 2*m;
+    g.unitW = sw + 2*m;
+    g.sheet = k => IX.vert ? [m + (n-1-k)*(sw + sg), m] : [m, m + k*(sh + sg)];
+    g.pos = (line, col) => { const k = Math.floor(line / d.rows), li = line % d.rows, [x0, y0] = g.sheet(k);
+      if(IX.vert) return [x0 + padX + tw - (li+1)*P - (li >= H2 ? B : 0), y0 + padT + col*cs];
+      return [x0 + padX + col*cs, y0 + padT + li*P + (li >= H2 ? B : 0) + (P - cs)]; };
+  } else {
+    const LP = d.note ? Math.round(cs*1.6) : cs, pad = cs, nl = Math.max(d.rows, used);
+    Object.assign(g, {LP, pad, nl});
+    g.W = IX.vert ? nl*LP + 2*pad : d.cols*cs + 2*pad;
+    g.H = IX.vert ? d.cols*cs + 2*pad : nl*LP + 2*pad;
+    g.unitW = g.W;
+    const off = (LP - cs) / 2;
+    g.pos = (line, col) => IX.vert ? [g.W - pad - (line+1)*LP + off, pad + col*cs] : [pad + col*cs, pad + line*LP + off];
+  }
+  return g;
+}
+let ixImgs = {};
+function ixDraw(){
+  const d = ixDims(), text = IX.text;
+  const Lx = layout(text, {cols:d.cols, mode:S.kinsoku, vert:IX.vert, pair:!!S.pair, tcy3:S.tcy3, wrap:S.wrap, bodyStart:0, page:d.gk ? d.rows : 0});
+  const g = ixGeo(d, Lx.used), cs = g.cs;
+  let sc = IX.width / g.unitW;
+  const lim = 16000, area = 120e6;
+  if(g.W*sc > lim) sc = lim / g.W;
+  if(g.H*sc > lim) sc = Math.min(sc, lim / g.H);
+  if(g.W*g.H*sc*sc > area) sc = Math.sqrt(area / (g.W*g.H));
+  const cv = $('#ixCv'); cv.width = Math.round(g.W*sc); cv.height = Math.round(g.H*sc);
+  const x = cv.getContext('2d'); x.setTransform(sc, 0, 0, sc, 0, 0);
+  x.fillStyle = IX.bg; x.fillRect(0, 0, g.W, g.H);
+  x.strokeStyle = IX.line; x.lineWidth = 1;
+  const rect = (a, b, w, h) => x.strokeRect(Math.round(a) + .5, Math.round(b) + .5, Math.round(w), Math.round(h));
+  if(d.gk){
+    for(let k = 0; k < g.n; k++){
+      const [x0, y0] = g.sheet(k), tx = x0 + g.padX, ty = y0 + g.padT;
+      x.lineWidth = 2; rect(tx - 4, ty - 4, g.tw + 8, g.th + 8); x.lineWidth = 1;
+      for(let li = 0; li < d.rows; li++){ const [a, b] = g.pos(k*d.rows + li, 0); for(let c = 0; c < d.cols; c++) IX.vert ? rect(a, b + c*cs, cs, cs) : rect(a + c*cs, b, cs, cs); }
+      if(IX.vert){
+        const bx = tx + g.H2*g.P; x.beginPath(); x.moveTo(bx + .5, ty); x.lineTo(bx + .5, ty + g.th); x.moveTo(bx + g.B - .5, ty); x.lineTo(bx + g.B - .5, ty + g.th); x.stroke();
+        gyoCanvas(x, 'top', true, bx, ty + Math.round(cs*1.4), g.B, IX.gyobi, IX.line);
+        const hb = gyoSpec('bot', IX.gyobi).h * g.B / 80; gyoCanvas(x, 'bot', true, bx, ty + g.th - Math.round(cs*1.4) - hb, g.B, IX.gyobi, IX.line);
+      } else {
+        const by = ty + g.H2*g.P; x.beginPath(); x.moveTo(tx, by + .5); x.lineTo(tx + g.tw, by + .5); x.moveTo(tx, by + g.B - .5); x.lineTo(tx + g.tw, by + g.B - .5); x.stroke();
+        gyoCanvas(x, 'top', false, tx + Math.round(cs*1.4), by, g.B, IX.gyobi, IX.line);
+        const hb = gyoSpec('bot', IX.gyobi).h * g.B / 80; gyoCanvas(x, 'bot', false, tx + g.tw - Math.round(cs*1.4) - hb, by, g.B, IX.gyobi, IX.line);
+      }
+    }
+  } else if(!d.note){
+    for(let l = 0; l < g.nl; l++){ const [a, b] = g.pos(l, 0); for(let c = 0; c < d.cols; c++) IX.vert ? rect(a, b + c*cs, cs, cs) : rect(a + c*cs, b, cs, cs); }
+  } else {
+    x.beginPath();
+    for(let l = 0; l <= g.nl; l++){
+      if(IX.vert){ const xx = Math.round(g.W - g.pad - l*g.LP) + .5; x.moveTo(xx, g.pad); x.lineTo(xx, g.H - g.pad); }
+      else { const yy = Math.round(g.pad + l*g.LP) + .5; x.moveTo(g.pad, yy); x.lineTo(g.W - g.pad, yy); }
+    }
+    x.stroke();
+  }
+  const fam = useFont(IX.font);
+  const fs = cs * (parseFloat(S.charScale) || .74);
+  x.fillStyle = IX.ink; x.textAlign = 'center'; x.textBaseline = 'middle';
+  const put = (ch, cx, cy, rot, size, sx) => { x.save(); x.translate(cx, cy); if(rot) x.rotate(Math.PI/2); if(sx && sx < 1) x.scale(sx, 1); x.font = size + 'px ' + fam; x.fillText(ch, 0, 0); x.restore(); };
+  for(const c of Lx.cells){
+    if(c.nl || c.sp) continue;
+    if(c.img){
+      const a = g.pos(c.line, 0), b = g.pos(c.line + c.rows - 1, d.cols - 1);
+      const x0 = Math.min(a[0], b[0]) + 2, y0 = Math.min(a[1], b[1]) + 2, x1 = Math.max(a[0], b[0]) + cs - 2, y1 = Math.max(a[1], b[1]) + cs - 2;
+      x.save(); x.setLineDash([6, 4]); x.strokeStyle = IX.line; x.lineWidth = 1.5; x.strokeRect(x0, y0, x1 - x0, y1 - y0); x.restore();
+      const im = ixImgs[c.img.id];
+      if(im && im.complete && im.naturalWidth){ const bw = (x1 - x0) * (IX.vert ? .9 : .45), bh = (y1 - y0) * (IX.vert ? .55 : .9), r = Math.min(bw / im.naturalWidth, bh / im.naturalHeight); const w = im.naturalWidth*r, h = im.naturalHeight*r; x.drawImage(im, IX.vert ? x0 + (x1 - x0 - w)/2 : x0 + 8, IX.vert ? y0 + 8 : y0 + (y1 - y0 - h)/2, w, h); }
+      x.save(); x.fillStyle = IX.line; x.font = Math.round(cs*.36) + 'px system-ui,sans-serif'; x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+      x.fillText(imgMarker(c.img.no, c.img), IX.vert ? x0 + 6 : x0 + (x1 - x0)*.5, y1 - 8, (x1 - x0) * (IX.vert ? .95 : .48)); x.restore();
+      continue;
+    }
+    if(c.kind && !c.lead) continue;
+    const [px, py] = g.pos(c.line, c.col);
+    const w = (c.kind ? 1 : c.w) * cs;
+    if(c.kind === 'tcy'){ const t = c.txt; x.font = fs*(t.length >= 3 ? .72 : .9) + 'px ' + fam; const mw = x.measureText(t).width; put(t, px + cs/2, py + cs/2, false, fs*(t.length >= 3 ? .72 : .9), Math.min(1, (cs - 2) / mw)); continue; }
+    if(!IX.vert){
+      if(c.half){ put(c.s, px + w/2, py + cs/2, false, fs); continue; }
+      put(c.s, px + cs/2, py + cs/2 + 1, false, fs); continue;
+    }
+    if(c.half){ put(c.s, px + cs/2, py + w/2, c.kind !== 'up', fs); continue; }
+    if(IX_PUN.includes(c.s)){ put(c.s, px + cs/2 + cs*.42, py + cs/2 - cs*.44, false, fs); continue; }
+    if(IX_SMALL.includes(c.s)){ put(c.s, px + cs/2 + cs*.1, py + cs/2 - cs*.1, false, fs); continue; }
+    put(c.s, px + cs/2, py + cs/2 + (IX_ROT.includes(c.s) ? 0 : 1), IX_ROT.includes(c.s), fs);
+  }
+  const n = countChars(text);
+  $('#ixInfo').textContent = cv.width + '×' + cv.height + 'px・' + fmt(n) + '字' + (d.gk ? '・' + g.n + '枚' : '') + (sc < IX.width / g.unitW - 1e-6 ? '（大きすぎるから少し小さくしたヨ）' : '');
+}
+let ixT = 0;
+async function ixRedraw(){
+  clearTimeout(ixT);
+  ixT = setTimeout(async () => {
+    const fam = useFont(IX.font);
+    try{ if(document.fonts && fam) await Promise.race([document.fonts.load('40px ' + fam, IX.text.slice(0, 200) || 'あ'), new Promise(r => setTimeout(r, 2500))]); }catch(err){}
+    ixDraw();
+  }, 60);
+}
+function openImgExport(){
+  closeDrawer();
+  let a = ta.selectionStart, b = ta.selectionEnd, src = '選んだところ';
+  if(a === b){ a = M.bodyStart; b = ta.value.length; src = '本文ぜんぶ'; }
+  IX.text = ta.value.slice(a, b);
+  if(!IX.text.trim()){ toast('書き出す字がないヨ'); return; }
+  IX.vert = !!S.vert; IX.font = S.font; IX.gyobi = S.gyobi || 'std';
+  if(isGK()){ IX.paper = S.gkSize || '20x20'; IX.cols = GC(); IX.rows = GR(); IX.line = GKC[S.gkColor] || GKC.shu; }
+  else { IX.paper = S.lines === 'note' || S.lines === 'dot' ? 'note' : 'grid'; IX.cols = EC(); IX.rows = Math.min(ER(), 200); IX.line = IX.paper === 'note' ? '#b9c9dc' : '#c9b99a'; }
+  ixImgs = {};
+  TOK_RE.lastIndex = 0; let m;
+  while((m = TOK_RE.exec(IX.text))){ const id = parseTok(m[1]).id, th = THUMB[id]; if(th && th.startsWith('data:')){ const im = new Image(); im.onload = () => ixRedraw(); im.src = th; ixImgs[id] = im; } }
+  TOK_RE.lastIndex = 0;
+  const fsel = $('#ixFont'); if(!fsel.options.length) fsel.innerHTML = $('#sFont').innerHTML;
+  fsel.value = IX.font;
+  $('#ixInk').value = IX.ink;
+  $('#ixSrc').textContent = src + '（' + fmt(countChars(IX.text)) + '字）を画像にするヨ。行番号やメモは入らないダカラ';
+  ixSync();
+  ixDlg.showModal ? ixDlg.showModal() : ixDlg.setAttribute('open', '');
+  ixRedraw();
+}
+$('#bPng').onclick = openImgExport;
+$('#ixX').onclick = () => ixDlg.close ? ixDlg.close() : ixDlg.removeAttribute('open');
+ixDlg.addEventListener('click', e => {
+  if(e.target === ixDlg){ $('#ixX').click(); return; }
+  const b = e.target.closest('.ixs button'); if(!b) return;
+  const k = b.parentElement.dataset.k, v = b.dataset.v;
+  if(k === 'vert') IX.vert = v === '1';
+  else if(k === 'width') IX.width = +v;
+  else if(k === 'paper'){ IX.paper = v; if(GKS[v]){ IX.cols = GKS[v][0]; IX.rows = GKS[v][1]; } else if(v === 'note' && IX.line === '#d24a2c') IX.line = '#b9c9dc'; }
+  else IX[k] = v;
+  ixSync(); ixRedraw();
+});
+$('#ixCols').addEventListener('change', e => { IX.cols = +e.target.value; ixSync(); ixRedraw(); });
+$('#ixRows').addEventListener('change', e => { IX.rows = +e.target.value; ixSync(); ixRedraw(); });
+$('#ixFont').addEventListener('change', e => { IX.font = e.target.value; ixRedraw(); });
+$('#ixInk').addEventListener('input', e => { IX.ink = e.target.value; ixSync(); ixRedraw(); });
+const ixSave = type => { clearTimeout(ixT); ixDraw(); $('#ixCv').toBlob(bl => { if(!bl){ toast('画像にできなかった'); return; } saveBlob(bl, fileBase() + (type === 'png' ? '.png' : '.jpg')); toast(type.toUpperCase() + ' で保存したヨ'); }, type === 'png' ? 'image/png' : 'image/jpeg', .92); };
+$('#ixPng').onclick = () => ixSave('png');
+$('#ixJpg').onclick = () => ixSave('jpg');
 function updateStats(text){
   if(typeof poTrack === 'function') poTrack(L.count);
   const fmS = S.statsStyle === 'lcd' ? numS : fmt;
@@ -2425,6 +2691,8 @@ const VIS = {
   sRubyFmt:[['aozora','青空文庫式','<span style="font-size:10px">｜漢字《かんじ》</span>'],['narou','なろう式','<span style="font-size:10px">|漢字《かんじ》</span>'],['html','HTML','<span style="font-size:8px;font-family:monospace">&lt;ruby&gt;漢字&lt;rt&gt;…</span>'],['denden','でんでん式','<span style="font-size:10px">{漢字|かんじ}</span>'],['none','ルビなし','<span style="font-size:11px">漢字</span>']],
   sHead:[['#','#','<span style="font-size:12px"><b>#</b> はじめに</span>'],['・','・','<span style="font-size:12px"><b>・</b>はじめに</span>'],['none','なし','<span style="font-size:12px;color:#999">はじめに</span>']],
   sPaperAlign:[['left','左に寄せる', svgB('<rect x="4" y="4" width="52" height="30" fill="none" stroke="#bbb"/><rect x="7" y="8" width="20" height="22" fill="#fff" stroke="#d24a2c"/>')],['center','まんなか', svgB('<rect x="4" y="4" width="52" height="30" fill="none" stroke="#bbb"/><rect x="20" y="8" width="20" height="22" fill="#fff" stroke="#d24a2c"/>')],['right','右に寄せる', svgB('<rect x="4" y="4" width="52" height="30" fill="none" stroke="#bbb"/><rect x="33" y="8" width="20" height="22" fill="#fff" stroke="#d24a2c"/>')]],
+  sGkSize:[['14x10','140字', svgB(gridSvg(7,5,4.2,'#d24a2c',15,8))],['20x10','200字', svgB(gridSvg(10,5,3.4,'#d24a2c',13,8))],['20x20','400字', svgB(gridSvg(10,10,3.2,'#d24a2c',14,3))],['custom','自分で', svgB(gridSvg(6,4,4.5,'#d24a2c',16,10) + T(30,36,'?',8))]],
+  sGyobi:[['std','今の', svgB('<rect x="22" y="2" width="16" height="34" fill="#fff" stroke="#d24a2c" stroke-width=".8"/>' + gyoSVG('top', true, 'std', '#d24a2c').svg.replace('<svg ', '<svg x="22" y="5" width="16" height="'+(16*gyoSpec('top','std').h/80)+'" ') + gyoSVG('bot', true, 'std', '#d24a2c').svg.replace('<svg ', '<svg x="22" y="'+(33-16*gyoSpec('bot','std').h/80)+'" width="16" height="'+(16*gyoSpec('bot','std').h/80)+'" '))],['two','下だけ2本線', svgB('<rect x="22" y="2" width="16" height="34" fill="#fff" stroke="#d24a2c" stroke-width=".8"/>' + gyoSVG('top', true, 'two', '#d24a2c').svg.replace('<svg ', '<svg x="22" y="5" width="16" height="'+(16*gyoSpec('top','two').h/80)+'" ') + gyoSVG('bot', true, 'two', '#d24a2c').svg.replace('<svg ', '<svg x="22" y="'+(33-16*gyoSpec('bot','two').h/80)+'" width="16" height="'+(16*gyoSpec('bot','two').h/80)+'" '))],['fuchi','縁どり', svgB('<rect x="22" y="2" width="16" height="34" fill="#fff" stroke="#d24a2c" stroke-width=".8"/>' + gyoSVG('top', true, 'fuchi', '#d24a2c').svg.replace('<svg ', '<svg x="22" y="5" width="16" height="'+(16*gyoSpec('top','fuchi').h/80)+'" ') + gyoSVG('bot', true, 'fuchi', '#d24a2c').svg.replace('<svg ', '<svg x="22" y="'+(33-16*gyoSpec('bot','fuchi').h/80)+'" width="16" height="'+(16*gyoSpec('bot','fuchi').h/80)+'" '))]],
   sStatsPos:[['right','右がわ', svgB('<rect x="4" y="4" width="52" height="30" fill="none" stroke="#bbb"/><rect x="8" y="8" width="30" height="22" fill="#fff" stroke="#ccc"/><rect x="41" y="8" width="11" height="3" fill="#d24a2c"/><rect x="41" y="13" width="11" height="2" fill="#999"/><rect x="41" y="17" width="11" height="2" fill="#999"/>')],['left','左がわ', svgB('<rect x="4" y="4" width="52" height="30" fill="none" stroke="#bbb"/><rect x="22" y="8" width="30" height="22" fill="#fff" stroke="#ccc"/><rect x="8" y="8" width="11" height="3" fill="#d24a2c"/><rect x="8" y="13" width="11" height="2" fill="#999"/><rect x="8" y="17" width="11" height="2" fill="#999"/>')],['top','上の帯', svgB('<rect x="4" y="4" width="52" height="30" fill="none" stroke="#bbb"/><rect x="7" y="7" width="46" height="4" fill="#d24a2c"/><rect x="12" y="14" width="36" height="17" fill="#fff" stroke="#ccc"/>')]],
   sStatsStyle:[['plain','ふつうの数字','<span style="font-size:18px;font-weight:bold">2,340<small style="font-size:10px"> 字</small></span>'],['lcd','液晶','<span style="display:inline-block;background:#C7CFB0;border-radius:4px;padding:4px 5px;font:13px DSEG7C;line-height:1;position:relative;color:rgba(34,40,26,.12)"><span style="color:rgba(34,40,26,.12)">8888</span><span style="position:absolute;right:5px;top:4px;color:#22281A">2340</span></span>'],['meter','めーたー', svgB('<path d="M14 32 A17 17 0 1 1 46 32" fill="none" stroke="#ccc" stroke-width="4" stroke-linecap="round"/><path d="M14 32 A17 17 0 0 1 28 15" fill="none" stroke="#b4441f" stroke-width="4" stroke-linecap="round"/><line x1="30" y1="30" x2="25" y2="17" stroke="#c0462b" stroke-width="2"/><circle cx="30" cy="30" r="2.5" fill="#c0462b"/>')],['car','車のメーター', svgB('<rect x="2" y="1" width="56" height="36" rx="6" fill="#141413"/><circle cx="30" cy="21" r="14" fill="#1C1B19" stroke="#3A3833" stroke-width="1.5"/><path d="M38.5 30.5 A13 13 0 0 0 42.6 17" fill="none" stroke="#D83A2A" stroke-width="2.5"/><line x1="30" y1="21" x2="21" y2="13" stroke="#FF5A3C" stroke-width="1.8" stroke-linecap="round"/><circle cx="30" cy="21" r="2" fill="#55514A"/>')],['odo','回る数字','<span style="display:inline-flex;gap:1px;background:#0E0E0D;padding:2px;border-radius:3px;font:500 15px Georgia,serif"><span style="background:#1C1B19;color:#EDE8DA;padding:0 2px">0</span><span style="background:#1C1B19;color:#EDE8DA;padding:0 2px">2</span><span style="background:#1C1B19;color:#EDE8DA;padding:0 2px">3</span><span style="background:#E9E4D6;color:#1C1B19;padding:0 2px">4</span></span>'],['vu','VUメーター', svgB('<rect x="3" y="3" width="54" height="32" rx="3" fill="#EFE6CC" stroke="#3A3833" stroke-width="2"/><path d="M12 22 A30 30 0 0 1 48 22" fill="none" stroke="#2C2C2A" stroke-width="1"/><path d="M40 17 A30 30 0 0 1 48 22" fill="none" stroke="#C8321F" stroke-width="3"/><line x1="30" y1="36" x2="40" y2="11" stroke="#141413" stroke-width="1.3"/>')],['twin','2連メーター', svgB('<rect x="2" y="5" width="56" height="28" rx="5" fill="#141413"/><circle cx="17" cy="19" r="11" fill="#1C1B19" stroke="#3A3833"/><circle cx="43" cy="19" r="11" fill="#1C1B19" stroke="#3A3833"/><line x1="17" y1="19" x2="11" y2="13" stroke="#FF5A3C" stroke-width="1.6"/><line x1="43" y1="19" x2="50" y2="15" stroke="#50DCFF" stroke-width="1.6"/>')]],
   sLcdColor:[['auto','テーマに合わせる','<span style="font-size:11px">自動</span>'],['A','液晶','<span style="display:inline-block;background:#C7CFB0;border-radius:4px;padding:4px 5px;font:13px DSEG7C;line-height:1;position:relative;color:rgba(34,40,26,.12)"><span style="color:rgba(34,40,26,.12)">8888</span><span style="position:absolute;right:5px;top:4px;color:#22281A">2340</span></span>'],['B','赤LED','<span style="display:inline-block;background:#1A1A18;border-radius:4px;padding:4px 5px;font:13px DSEG7C;line-height:1;position:relative;color:rgba(255,90,60,.14)"><span style="color:rgba(255,90,60,.14)">8888</span><span style="position:absolute;right:5px;top:4px;color:#FF5A3C">2340</span></span>'],['C','モダン','<span style="display:inline-block;background:#fff;border-radius:4px;padding:4px 5px;font:13px DSEG7M;line-height:1;position:relative;color:#e6e1d6"><span style="color:#e6e1d6">8888</span><span style="position:absolute;right:5px;top:4px;color:#c0462b">2340</span></span>'],['D','細め','<span style="display:inline-block;background:#0B1418;border-radius:4px;padding:4px 5px;font:13px DSEG7L;line-height:1;position:relative;color:rgba(80,220,255,.12)"><span style="color:rgba(80,220,255,.12)">8888</span><span style="position:absolute;right:5px;top:4px;color:#50DCFF">2340</span></span>']],
@@ -3778,17 +4046,17 @@ function hit(e){
     let li;
     if(S.vert){
       let dx = sheetLeft(sh) + g.padX + g.tw - x;
-      if(dx >= 10*g.P) dx = Math.max(10*g.P, dx - g.B);
+      if(dx >= g.H2*g.P) dx = Math.max(g.H2*g.P, dx - g.B);
       li = Math.floor(dx / g.P);
       colf = (y - top - g.padT) / cs;
     } else {
       let dy = y - top - g.padT;
-      if(dy >= 10*g.P) dy = Math.max(10*g.P, dy - g.B);
+      if(dy >= g.H2*g.P) dy = Math.max(g.H2*g.P, dy - g.B);
       li = Math.floor(dy / g.P);
       colf = (x - g.m - g.padX) / cs;
     }
-    li = Math.max(0, Math.min(19, li));
-    return indexAt(sh*20 + li, Math.max(0, colf));
+    li = Math.max(0, Math.min(g.R - 1, li));
+    return indexAt(sh*g.R + li, Math.max(0, colf));
   }
   if(!S.vert){ line = Math.floor((y - G.RT) / G.LP); colf = (x - G.RL) / cs; }
   else { line = Math.floor((G.W - G.RR - x) / G.LP); colf = (y - G.RT) / cs; }
@@ -4016,7 +4284,7 @@ const SETMAP = [
   ['sCols','cols','num'], ['sRows','rows','num'], ['sKin','kinsoku'], ['sHead','head'], ['sGenko','genko','chk'],
   ['sFont','font'], ['sSize','size'], ['sTheme','theme'], ['sLines','lines'], ['sMargin','margin','chk'],
   ['sWrap','wrap'], ['sGkColor','gkColor'], ['sOrder','order'], ['sPair','pair','bool'], ['sTcy3','tcy3'],
-  ['sHalfFont','halfFont'], ['sRubyLv','rubyLv'], ['sRubyFmt','rubyFmt'], ['sRubyGap','lineGap'], ['sCharScale','charScale'], ['sRubyShow','rubyShow','chk'], ['sTwPos','twPos'], ['sMemoWL','memoWL','chk'], ['sSticky','stickyRuler','chk'], ['sExportMemo','exportMemo','chk'], ['sImeGap','imeGap'], ['sPaperAlign','paperAlign'], ['sStatsPos','statsPos'], ['sStatsStyle','statsStyle'], ['sLcdColor','lcdColor'], ['sSpeedWin','speedWin'], ['sPomoFace','pomoFace'], ['sPomoWork','pomoWork','num'], ['sPomoShort','pomoShort','num'], ['sPomoLong','pomoLong','num'], ['sPomoEvery','pomoEvery','num'], ['sHardWrap','hardWrap','chk']
+  ['sHalfFont','halfFont'], ['sRubyLv','rubyLv'], ['sRubyFmt','rubyFmt'], ['sRubyGap','lineGap'], ['sCharScale','charScale'], ['sRubyShow','rubyShow','chk'], ['sTwPos','twPos'], ['sMemoWL','memoWL','chk'], ['sSticky','stickyRuler','chk'], ['sExportMemo','exportMemo','chk'], ['sImeGap','imeGap'], ['sPaperAlign','paperAlign'], ['sStatsPos','statsPos'], ['sStatsStyle','statsStyle'], ['sLcdColor','lcdColor'], ['sSpeedWin','speedWin'], ['sPomoFace','pomoFace'], ['sPomoWork','pomoWork','num'], ['sPomoShort','pomoShort','num'], ['sPomoLong','pomoLong','num'], ['sPomoEvery','pomoEvery','num'], ['sHardWrap','hardWrap','chk'], ['sGkSize','gkSize'], ['sGkCols','gkCols','num'], ['sGyobi','gyobi'], ['sGkRows','gkRows','num']
 ];
 function fillSettings(){
   for(const [id, key, t] of SETMAP){
@@ -4033,6 +4301,7 @@ function syncSettingRows(){
   const gk = $('#sLines').value === 'genkou';
   document.querySelectorAll('#dlg .gkonly').forEach(r => r.style.display = gk ? '' : 'none');
   document.querySelectorAll('#dlg .nogk').forEach(r => r.style.display = gk ? 'none' : '');
+  document.querySelectorAll('#dlg .gkcus').forEach(r => r.style.display = gk && $('#sGkSize').value === 'custom' ? '' : 'none');
   ['sCols','sRows'].forEach(id => $('#'+id).closest('.row').classList.toggle('dis', gk));
   showTab(curTab);
 }
@@ -4080,10 +4349,11 @@ dlg.addEventListener('change', e => {
     if(t === 'chk') S[key] = el.checked;
     else if(t === 'bool') S[key] = el.value === '1';
     else if(t === 'num'){
-      const lim = key === 'cols' ? [1, 200] : key === 'pomoEvery' ? [1, 12] : key.startsWith('pomo') ? [1, 180] : [1, 5000];
+      const lim = key === 'cols' ? [1, 200] : key === 'pomoEvery' ? [1, 12] : key.startsWith('pomo') ? [1, 180] : key === 'gkCols' ? [5, 40] : key === 'gkRows' ? [4, 40] : [1, 5000];
       S[key] = Math.max(lim[0], Math.min(lim[1], parseInt(el.value, 10) || DEF[key]));
     } else S[key] = el.value;
   }
+  if(S.gkRows % 2){ S.gkRows++; $('#sGkRows').value = S.gkRows; }
   syncSettingRows();
   refreshTiles();
   applyLook();
