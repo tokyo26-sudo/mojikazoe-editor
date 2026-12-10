@@ -389,6 +389,13 @@ main.sideL #stats.side .swaprow{justify-content:flex-start}
 .dtab .tx{border:0;background:transparent;color:inherit;width:18px;height:18px;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;opacity:.55}
 .dtab .tx:hover{background:var(--btnh);opacity:1}
 .dtab .tx .ic{width:12px;height:12px}
+.dtab .ts{border:0;background:transparent;color:inherit;width:18px;height:18px;border-radius:4px;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;opacity:.55;position:relative}
+.dtab.on .ts,.dtab:hover .ts,.dtab .ts.dirty{display:inline-flex}
+.dtab .ts:hover{background:var(--btnh);opacity:1}
+.dtab .ts .ic{width:13px;height:13px}
+.dtab .ts.dirty{opacity:.9}
+.dtab .ts.dirty::after{content:"";position:absolute;right:0;top:1px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+@media (hover:none){.dtab .ts{display:inline-flex}}
 .dtab input{font:inherit;font-size:12px;width:120px;border:1px solid var(--accent);border-radius:4px;padding:1px 4px;background:var(--btn);color:var(--uiink)}
 .dtab.drag{opacity:.4}
 .tabadd{border:1px solid var(--uiline);background:var(--btn);color:var(--uiink);border-radius:8px;width:30px;height:28px;margin-bottom:3px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
@@ -638,6 +645,7 @@ body.simple #helpDlg .simpleNote{display:block}
 .kmini .br{width:6px;border:0;background:transparent;color:var(--muted)}
 .kinadd{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
 .kinadd input{width:9em;padding:3px 6px;border:1px solid var(--uiline);border-radius:5px;background:var(--btn);color:var(--uiink);margin-left:4px}
+.dchk{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin:-2px 0 6px 10px}
 #meter,#meterMini{display:none}
 #stats.meterOn.side #meter{display:block}
 #stats.meterOn.side .plainOnly{display:none!important}
@@ -723,7 +731,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.53</small></h1>
+  <h1>文字かぞえエディタ<small>v0.55</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -751,6 +759,12 @@ body.simple #helpDlg .simpleNote{display:block}
   <h3>ファイル</h3>
   <button class="btn dbtn fo" id="bImg"><i class="ic" data-i="photo-plus"></i>画像の目印を入れる</button>
   <input type="file" id="ifile" accept="image/*" multiple hidden>
+  <button class="btn dbtn fo" id="bDocSave"><i class="ic" data-i="device-floppy"></i>この原稿をファイルに保存（⌘S）</button>
+  <button class="btn dbtn fo" id="bDocOpen"><i class="ic" data-i="folder-open"></i>原稿ファイルを開く（⌘O）</button>
+  <input type="file" id="docFile" accept=".json,application/json" hidden>
+  <button class="btn dbtn fo" id="bHand"><i class="ic" data-i="copy"></i>ほかの端末に渡す（コピー）</button>
+  <label class="dchk fo"><input type="checkbox" id="handLook"> 見た目の設定も一緒に渡す</label>
+  <button class="btn dbtn fo" id="bRecv"><i class="ic" data-i="clipboard"></i>ほかの端末から受け取る（貼り付け）</button>
   <button class="btn dbtn fo" id="bOpen"><i class="ic" data-i="folder-open"></i>読み込む（.txt / .md）</button>
   <button class="btn dbtn" id="bTxt"><i class="ic" data-i="file-download"></i>.txt で書き出す</button>
   <button class="btn dbtn fo" id="bMd"><i class="ic" data-i="markdown"></i>.md で書き出す（画像があれば .zip）</button>
@@ -797,7 +811,7 @@ body.simple #helpDlg .simpleNote{display:block}
   </div>
 </nav>
 <div id="backdrop"></div>
-<div id="tmenu" hidden><button type="button" data-a="side"><i class="ic" data-i="columns-2"></i>となりに出す</button><button type="button" data-a="ren"><i class="ic" data-i="pencil"></i>名前を変える</button><button type="button" data-a="close"><i class="ic" data-i="x"></i>閉じる</button></div>
+<div id="tmenu" hidden><button type="button" data-a="side"><i class="ic" data-i="columns-2"></i>となりに出す</button><button type="button" data-a="save"><i class="ic" data-i="device-floppy"></i>このたぶを保存</button><button type="button" data-a="ren"><i class="ic" data-i="pencil"></i>名前を変える</button><button type="button" data-a="close"><i class="ic" data-i="x"></i>閉じる</button></div>
 <div id="imged" hidden>
   <div class="ieh"><b id="ieNo">00</b><span id="ieFn"></span><button type="button" id="ieX" aria-label="閉じる"><i class="ic" data-i="x"></i></button></div>
   <label class="iel">キャプション<small>（文字数に入る）</small><input id="ieCap" placeholder="図の説明" autocomplete="off"></label>
@@ -1040,6 +1054,9 @@ body.simple #helpDlg .simpleNote{display:block}
       <li>書いたものは自動で保存。ただし<b>このブラウザの中</b>だけネ</li>
       <li>メニューの <i class="ic" data-i="database-export"></i>「まるごと保存」で、たぶ全部・ごみ箱・設定・画像をひとつのファイルにできる。ときどきやっとくと安心ダカラ</li>
       <li>「まるごと読み込み」で、入れかえるか足すかを選んで戻せるヨ</li>
+      <li><kbd>⌘S</kbd>（<kbd>Ctrl+S</kbd>）かたぶの <i class="ic" data-i="device-floppy"></i> で、その原稿1つをファイルに保存。Chrome・Edgeなら1回目に場所を聞いて、2回目からは同じファイルに上書きするヨ（<kbd>⌘⇧S</kbd>で別の名前で保存）。保存したあとに書きかえると、アイコンに点がつくダカラ</li>
+      <li><kbd>⌘O</kbd> で保存したファイルを開く。新しいたぶで開くヨ</li>
+      <li>「ほかの端末に渡す」でコピーして、近くのMac／iPhoneで「ほかの端末から受け取る」を押すと、名前・字数×行数・目標・ルビごと渡せる（ユニバーサルクリップボード）。画像は入らないヨ</li>
     </ul>
 
     <h4 id="h-phone">スマホ</h4>
@@ -1116,6 +1133,8 @@ body.simple #helpDlg .simpleNote{display:block}
     <select id="sGkSize"><option value="14x10">140字</option><option value="20x10">200字</option><option value="20x20">400字</option><option value="custom">自分で決める</option></select></div>
   <div class="row gkonly gkcus" data-tab="paper"><label for="sGkCols">原稿用紙の1行の字数</label><span class="numw"><button type="button" data-step="-1" data-for="sGkCols"><i class="ic" data-i="minus"></i></button><input id="sGkCols" type="number" min="5" max="40"><button type="button" data-step="1" data-for="sGkCols"><i class="ic" data-i="plus"></i></button></span></div>
   <div class="row gkonly gkcus" data-tab="paper"><label for="sGkRows">原稿用紙の行数<br><small>（偶数だけ。まんなかに魚尾が入るヨ）</small></label><span class="numw"><button type="button" data-step="-2" data-for="sGkRows"><i class="ic" data-i="minus"></i></button><input id="sGkRows" type="number" min="4" max="40" step="2"><button type="button" data-step="2" data-for="sGkRows"><i class="ic" data-i="plus"></i></button></span></div>
+  <div class="row" data-tab="paper"><label for="sLineDens">罫線のこさ<br><small>（マス・ノートの線・原稿用紙の枠と魚尾、画像に書き出すときも）</small></label>
+    <select id="sLineDens"><option value="light">うすい</option><option value="normal">ふつう</option><option value="dark">こい</option></select></div>
   <div class="row gkonly" data-tab="paper"><label for="sGyobi">魚尾のかたち</label>
     <select id="sGyobi"><option value="std">今の</option><option value="two">下だけ2本線</option><option value="fuchi">縁どり</option></select></div>
   <div class="row gkonly" data-tab="paper"><label for="sGkColor">原稿用紙の罫の色</label>
@@ -1234,7 +1253,7 @@ body.simple #helpDlg .simpleNote{display:block}
 const KEY = 'mojikazoe-editor';
 const KIN_G = {kuto:'、。，．,.', close:'）)］]｝}」』】〕〉》〙〗’”', chou:'ー', small:'ぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶ', rep:'ゝゞヽヾ々', naka:'・：；:;', bang:'!?！？‼⁇⁈⁉', open:'（(［[｛{「『【〔〈《〘〖‘“'};
 let NO_START = '', NO_END = '';
-const DEF = {sideHidden:false, cols:19, rows:50, kinsoku:'hang', head:'#', genko:false, font:'mincho', size:'auto', vert:false, goal:0, theme:'kinari', grid:true, pair:true, tcy3:'squeeze', lines:'grid', margin:false, wrap:'word', sv:9, gkColor:'shu', order:'asc', halfFont:'fit', rubyLv:'none', rubyFmt:'aozora', rubyGap:false, rubyShow:true, twOn:false, twPos:'upper', memoWL:true, stickyRuler:true, exportMemo:true, imeGap:'some', charScale:'0.74', lineGap:'none', hardWrap:false, statsPos:'right', paperAlign:'center', statsStyle:'meter', lcdColor:'A', pomoFace:'digital', speedWin:'3', pomoWork:25, pomoShort:5, pomoLong:15, pomoEvery:4, split:false, cmp:false, splitOther:'', splitSide:'left', yureSets:[], yureActive:'builtin', scrollLink:true, uiMode:'simple', fullBak:null, gkSize:'20x20', gkCols:20, gkRows:20, gyobi:'std', speedMax:'300', kinG:{kuto:true, close:true, chou:true, small:true, rep:true, naka:true, bang:true, open:true}, kinAddS:'', kinAddE:''};
+const DEF = {sideHidden:false, cols:19, rows:50, kinsoku:'hang', head:'#', genko:false, font:'mincho', size:'auto', vert:false, goal:0, theme:'kinari', grid:true, pair:true, tcy3:'squeeze', lines:'grid', margin:false, wrap:'word', sv:9, gkColor:'shu', order:'asc', halfFont:'fit', rubyLv:'none', rubyFmt:'aozora', rubyGap:false, rubyShow:true, twOn:false, twPos:'upper', memoWL:true, stickyRuler:true, exportMemo:true, imeGap:'some', charScale:'0.74', lineGap:'none', hardWrap:false, statsPos:'right', paperAlign:'center', statsStyle:'meter', lcdColor:'A', pomoFace:'digital', speedWin:'3', pomoWork:25, pomoShort:5, pomoLong:15, pomoEvery:4, split:false, cmp:false, splitOther:'', splitSide:'left', yureSets:[], yureActive:'builtin', scrollLink:true, uiMode:'simple', fullBak:null, gkSize:'20x20', gkCols:20, gkRows:20, gyobi:'std', speedMax:'300', lineDens:'normal', kinG:{kuto:true, close:true, chou:true, small:true, rep:true, naka:true, bang:true, open:true}, kinAddS:'', kinAddE:''};
 const SYS_MIN = '"BIZ UDPMincho","BIZ UDMincho","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif';
 const SYS_GOT = '"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP",sans-serif';
 /* g: Google Fonts の名前（使うときだけ読み込む） */
@@ -1530,6 +1549,20 @@ function updateSide(text){
   $('#bSide').title = !has ? '見出し（行頭の' + (S.head === 'none' ? '記号' : S.head) + '）がないから隠れてるヨ' : '見出しごとの字数を出す・隠す';
   return has;
 }
+const DENS = {light:[45, 'transparent'], dark:[65, 'var(--ink)']};
+function densCss(c, lv){ const d = DENS[lv]; return d ? 'color-mix(in srgb, ' + c + ' ' + d[0] + '%, ' + d[1] + ')' : c; }
+function applyDens(gk){
+  const lv = S.uiMode === 'simple' ? 'normal' : (S.lineDens || 'normal');
+  if(lv === 'normal') paper.style.removeProperty('--grid');
+  else { const base = getComputedStyle(document.documentElement).getPropertyValue('--grid').trim() || '#dccfbb'; paper.style.setProperty('--grid', densCss(base, lv)); }
+  paper.style.setProperty('--gk', gk ? densCss(gk, lv) : 'var(--grid)');
+}
+function densHex(c, bg, ink, lv){
+  const d = DENS[lv]; if(!d) return c;
+  const h = v => { v = String(v || '').trim(); if(/^#[0-9a-f]{3}$/i.test(v)) v = '#' + v[1]+v[1]+v[2]+v[2]+v[3]+v[3]; const m = /^#([0-9a-f]{6})$/i.exec(v); if(!m) return null; const n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  const a = h(c), b = h(lv === 'light' ? bg : ink); if(!a || !b) return c;
+  const t = d[0] / 100; return 'rgb(' + a.map((x, i) => Math.round(x*t + b[i]*(1 - t))).join(',') + ')';
+}
 function render(textOverride, opts){
   const ST = typeof textOverride === 'string';
   opts = opts || {};
@@ -1555,7 +1588,7 @@ function render(textOverride, opts){
     else { G.W = g.sw + 2*g.m; G.H = G.nSheets*g.sh + (G.nSheets - 1)*g.sg + 2*g.m; }
     paper.style.width = G.W + 'px'; paper.style.height = G.H + 'px';
     paper.style.setProperty('--cs', cs + 'px');
-    paper.style.setProperty('--gk', S.gkColor === 'theme' ? 'var(--grid)' : (GKC[S.gkColor] || GKC.shu));
+    applyDens(S.gkColor === 'theme' ? null : (GKC[S.gkColor] || GKC.shu));
     const fpx0 = Math.round(cs * (parseFloat(S.charScale) || .74));
     paper.style.fontSize = fpx0 + 'px';
     paper.style.fontFamily = useFont(S.font);
@@ -1607,7 +1640,7 @@ function render(textOverride, opts){
   else  { G.RT = G.HD + Math.round(cs*.9); G.RR = Math.round(cs*1.6); G.RL = 0; G.W = 10 + total*LP + G.RR; G.H = G.RT + (EC()+1)*cs + 6; }
   paper.style.width = G.W + 'px'; paper.style.height = G.H + 'px';
   paper.style.setProperty('--cs', cs + 'px');
-  paper.style.setProperty('--gk', 'var(--grid)');
+  applyDens(null);
   const fpx = Math.round(cs * (parseFloat(S.charScale) || .74));
   paper.style.fontSize = fpx + 'px';
   paper.style.fontFamily = useFont(S.font);
@@ -2578,7 +2611,7 @@ scroller.addEventListener('pointerdown', e => {
 }
 
 /* ---------- モード（シンプル／全部） ---------- */
-const SIMPLE_FORCE = {vert:false, twOn:false, statsStyle:'plain', rubyLv:'none', split:false, cmp:false, genko:false, rubyShow:false, rubyFmt:'none'};
+const SIMPLE_FORCE = {vert:false, twOn:false, statsStyle:'plain', rubyLv:'none', split:false, cmp:false, genko:false, rubyShow:false, rubyFmt:'none', lineDens:'normal'};
 function enterSimple(){
   if(S.fullBak){ for(const k in SIMPLE_FORCE) if(!(k in S.fullBak)) S.fullBak[k] = {was:S[k], forced:SIMPLE_FORCE[k]}; }
   if(!S.fullBak){
@@ -2691,7 +2724,8 @@ function ixDraw(){
   const cv = $('#ixCv'); cv.width = Math.round(g.W*sc); cv.height = Math.round(g.H*sc);
   const x = cv.getContext('2d'); x.setTransform(sc, 0, 0, sc, 0, 0);
   x.fillStyle = IX.bg; x.fillRect(0, 0, g.W, g.H);
-  x.strokeStyle = IX.line; x.lineWidth = 1;
+  const LINE = densHex(IX.line, IX.bg, IX.ink, S.uiMode === 'simple' ? 'normal' : S.lineDens);
+  x.strokeStyle = LINE; x.lineWidth = 1;
   const rect = (a, b, w, h) => x.strokeRect(Math.round(a) + .5, Math.round(b) + .5, Math.round(w), Math.round(h));
   if(d.gk){
     for(let k = 0; k < g.n; k++){
@@ -2700,12 +2734,12 @@ function ixDraw(){
       for(let li = 0; li < d.rows; li++){ const [a, b] = g.pos(k*d.rows + li, 0); for(let c = 0; c < d.cols; c++) IX.vert ? rect(a, b + c*cs, cs, cs) : rect(a + c*cs, b, cs, cs); }
       if(IX.vert){
         const bx = tx + g.H2*g.P; x.beginPath(); x.moveTo(bx + .5, ty); x.lineTo(bx + .5, ty + g.th); x.moveTo(bx + g.B - .5, ty); x.lineTo(bx + g.B - .5, ty + g.th); x.stroke();
-        gyoCanvas(x, 'top', true, bx, ty + Math.round(cs*1.4), g.B, IX.gyobi, IX.line);
-        const hb = gyoSpec('bot', IX.gyobi).h * g.B / 80; gyoCanvas(x, 'bot', true, bx, ty + g.th - Math.round(cs*1.4) - hb, g.B, IX.gyobi, IX.line);
+        gyoCanvas(x, 'top', true, bx, ty + Math.round(cs*1.4), g.B, IX.gyobi, LINE);
+        const hb = gyoSpec('bot', IX.gyobi).h * g.B / 80; gyoCanvas(x, 'bot', true, bx, ty + g.th - Math.round(cs*1.4) - hb, g.B, IX.gyobi, LINE);
       } else {
         const by = ty + g.H2*g.P; x.beginPath(); x.moveTo(tx, by + .5); x.lineTo(tx + g.tw, by + .5); x.moveTo(tx, by + g.B - .5); x.lineTo(tx + g.tw, by + g.B - .5); x.stroke();
-        gyoCanvas(x, 'top', false, tx + Math.round(cs*1.4), by, g.B, IX.gyobi, IX.line);
-        const hb = gyoSpec('bot', IX.gyobi).h * g.B / 80; gyoCanvas(x, 'bot', false, tx + g.tw - Math.round(cs*1.4) - hb, by, g.B, IX.gyobi, IX.line);
+        gyoCanvas(x, 'top', false, tx + Math.round(cs*1.4), by, g.B, IX.gyobi, LINE);
+        const hb = gyoSpec('bot', IX.gyobi).h * g.B / 80; gyoCanvas(x, 'bot', false, tx + g.tw - Math.round(cs*1.4) - hb, by, g.B, IX.gyobi, LINE);
       }
     }
   } else if(!d.note){
@@ -2727,10 +2761,10 @@ function ixDraw(){
     if(c.img){
       const a = g.pos(c.line, 0), b = g.pos(c.line + c.rows - 1, d.cols - 1);
       const x0 = Math.min(a[0], b[0]) + 2, y0 = Math.min(a[1], b[1]) + 2, x1 = Math.max(a[0], b[0]) + cs - 2, y1 = Math.max(a[1], b[1]) + cs - 2;
-      x.save(); x.setLineDash([6, 4]); x.strokeStyle = IX.line; x.lineWidth = 1.5; x.strokeRect(x0, y0, x1 - x0, y1 - y0); x.restore();
+      x.save(); x.setLineDash([6, 4]); x.strokeStyle = LINE; x.lineWidth = 1.5; x.strokeRect(x0, y0, x1 - x0, y1 - y0); x.restore();
       const im = ixImgs[c.img.id];
       if(im && im.complete && im.naturalWidth){ const bw = (x1 - x0) * (IX.vert ? .9 : .45), bh = (y1 - y0) * (IX.vert ? .55 : .9), r = Math.min(bw / im.naturalWidth, bh / im.naturalHeight); const w = im.naturalWidth*r, h = im.naturalHeight*r; x.drawImage(im, IX.vert ? x0 + (x1 - x0 - w)/2 : x0 + 8, IX.vert ? y0 + 8 : y0 + (y1 - y0 - h)/2, w, h); }
-      x.save(); x.fillStyle = IX.line; x.font = Math.round(cs*.36) + 'px system-ui,sans-serif'; x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+      x.save(); x.fillStyle = LINE; x.font = Math.round(cs*.36) + 'px system-ui,sans-serif'; x.textAlign = 'left'; x.textBaseline = 'alphabetic';
       x.fillText(imgMarker(c.img.no, c.img), IX.vert ? x0 + 6 : x0 + (x1 - x0)*.5, y1 - 8, (x1 - x0) * (IX.vert ? .95 : .48)); x.restore();
       continue;
     }
@@ -2949,6 +2983,97 @@ $('#kinTiles').addEventListener('click', e => { const b = e.target.closest('.kti
 document.querySelectorAll('.kinsets button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); const g = S.kinG = {}; KIN_UI.forEach(t => g[t.k] = true); if(b.dataset.set === 'soft'){ g.chou = false; g.small = false; } kinApply(); toast(b.dataset.set === 'soft' ? 'ゆるい禁則にしたヨ' : 'きびしい禁則にしたヨ'); }));
 ['kinAddS', 'kinAddE'].forEach(id => $('#' + id).addEventListener('input', e => { e.stopPropagation(); const v = [...new Set([...e.target.value.replace(/\s/g, '')])].join(''); S[id] = v; updKin(); render(); save(); }));
 ['kinAddS', 'kinAddE'].forEach(id => $('#' + id).addEventListener('change', e => e.stopPropagation()));
+
+/* ---------- 原稿ファイル（1たぶ）・ほかの端末に渡す ---------- */
+const FHANDLE = {}, FDIRTY = {}, FSAVED = {};
+const stamp = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes()); };
+function docNameOf(d){ return d.name || autoName(d.id === DOCS.active ? ta.value : d.text) || '原稿'; }
+const fsSafe = t => String(t || '原稿').replace(/[\\/:*?"<>|\n\r\t]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40) || '原稿';
+async function docPayload(d, withImgs, withLook){
+  const out = {app:'mojikazoe-editor', type:'doc', version:1, saved:new Date().toISOString(), doc:{name:d.name || '', text:d.text || '', meta:d.meta || {}, rubyM:d.rubyM || [], paper:d.paper || {}, caret:d.caret | 0}};
+  if(withImgs){ const im = {}; TOK_RE.lastIndex = 0; let m; const ids = new Set(); while((m = TOK_RE.exec(d.text || ''))) ids.add(parseTok(m[1]).id); TOK_RE.lastIndex = 0;
+    for(const id of ids){ const v = await idbGet(id); if(v) im[id] = {type:v.type, w:v.w, h:v.h, fn:v.fn, thumb:v.thumb, data:await blobToDataURL(v.blob)}; }
+    if(Object.keys(im).length) out.imgs = im; }
+  if(withLook){ const st = Object.assign({}, S); PER.forEach(k => delete st[k]); delete st.fullBak; delete st.uiMode; out.settings = st; }
+  return out;
+}
+async function saveDocFile(id, asNew){
+  snapshot();
+  const d = DOCS.docs.find(x => x.id === id); if(!d) return;
+  const data = JSON.stringify(await docPayload(d, true, false));
+  const name = fsSafe(docNameOf(d)) + '_文字かぞえエディタ_' + stamp() + '.json';
+  if(window.showSaveFilePicker){
+    try{
+      let h = FHANDLE[id];
+      if(!h || asNew){ h = await window.showSaveFilePicker({suggestedName:name, types:[{description:'文字かぞえエディタの原稿', accept:{'application/json':['.json']}}]}); }
+      const w = await h.createWritable(); await w.write(data); await w.close();
+      FHANDLE[id] = h; FDIRTY[id] = false; FSAVED[id] = true; renderTabs();
+      toast('保存したヨ：' + h.name); return;
+    }catch(err){ if(err && err.name === 'AbortError') return; toast('保存できなかったから、ダウンロードにするヨ'); }
+  }
+  saveBlob(new Blob([data], {type:'application/json'}), name);
+  FDIRTY[id] = false; FSAVED[id] = true; renderTabs();
+  toast('ダウンロードに保存したヨ');
+}
+async function openDocData(obj, handle){
+  if(!obj || obj.app !== 'mojikazoe-editor'){ toast('このアプリのファイルじゃないみたい'); return; }
+  if(obj.docs){ toast('まるごと保存のファイルは、メニューの「まるごと読み込み」から開いてネ'); return; }
+  const src = obj.doc; if(!src){ toast('原稿が入ってなかった'); return; }
+  if(obj.imgs) await restoreImgs(obj.imgs);
+  if(obj.settings){ const keep = pickPer(); Object.assign(S, obj.settings); PER.forEach(k => S[k] = keep[k]); updKin(); applyLook(); }
+  const d = newDoc(src.text || '', src.rubyM || [], src.name || ''); if(!d) return;
+  d.meta = src.meta || {}; if(src.paper) d.paper = Object.assign({}, d.paper, src.paper); d.caret = src.caret | 0;
+  applyDoc(d); save(); renderTabs();
+  if(handle){ FHANDLE[d.id] = handle; FSAVED[d.id] = true; }
+  FDIRTY[d.id] = false; renderTabs();
+  return d;
+}
+async function openDocFile(){
+  if(window.showOpenFilePicker){
+    try{
+      const [h] = await window.showOpenFilePicker({types:[{description:'文字かぞえエディタの原稿', accept:{'application/json':['.json']}}]});
+      const f = await h.getFile(); const d = await openDocData(JSON.parse(await f.text()), h);
+      if(d) toast('開いたヨ：' + f.name); return;
+    }catch(err){ if(err && err.name === 'AbortError') return; if(err instanceof SyntaxError){ toast('ファイルが読めなかった'); return; } }
+  }
+  $('#docFile').click();
+}
+$('#docFile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if(!f) return; try{ const d = await openDocData(JSON.parse(await f.text()), null); if(d) toast('開いたヨ：' + f.name); }catch(err){ toast('ファイルが読めなかった'); } };
+$('#bDocSave').onclick = () => { closeDrawer(); saveDocFile(DOCS.active, false); };
+$('#bDocOpen').onclick = () => { closeDrawer(); openDocFile(); };
+window.addEventListener('keydown', e => {
+  if(!(e.metaKey || e.ctrlKey) || e.altKey) return;
+  const k = (e.key || '').toLowerCase();
+  if(k === 's'){ e.preventDefault(); if(S.uiMode === 'simple'){ download('txt'); return; } saveDocFile(DOCS.active, e.shiftKey); }
+  else if(k === 'o' && S.uiMode !== 'simple'){ e.preventDefault(); openDocFile(); }
+}, true);
+ta.addEventListener('input', () => { const id = DOCS.active; if(FSAVED[id] && !FDIRTY[id]){ FDIRTY[id] = true; renderTabs(); } });
+/* ほかの端末に渡す */
+const HAND_MARK = '#mojikazoe-data:';
+const b64e = str => { const u = new TextEncoder().encode(str); let b = ''; for(let i = 0; i < u.length; i += 0x8000) b += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(b); };
+const b64d = b => new TextDecoder().decode(Uint8Array.from(atob(b), c => c.charCodeAt(0)));
+$('#bHand').onclick = async () => {
+  closeDrawer(); snapshot();
+  const d = curDoc(), look = $('#handLook').checked;
+  const pl = await docPayload(d, false, look);
+  const nm = docNameOf(d);
+  const body = exportText('aozora', 0, ta.value.length, false);
+  const txt = '【文字かぞえエディタの原稿】「' + nm + '」\nほかの端末の文字かぞえエディタで、メニュー →「ほかの端末から受け取る」を押すと開けるヨ\n----------\n' + body + '\n----------\n' + HAND_MARK + b64e(JSON.stringify(pl));
+  let ok = false;
+  try{ if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(txt); ok = true; } }catch(err){}
+  if(!ok){ const t = document.createElement('textarea'); t.value = txt; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try{ ok = document.execCommand('copy'); }catch(err){} t.remove(); focusTA(); }
+  toast(ok ? 'コピーしたヨ。近くのMac／iPhoneで「受け取る」を押してネ' + (TOK_RE.test(d.text || '') ? '（画像は入らないヨ）' : '') : 'コピーできなかった');
+  TOK_RE.lastIndex = 0;
+};
+$('#bRecv').onclick = async () => {
+  closeDrawer();
+  let t = '';
+  try{ t = await navigator.clipboard.readText(); }catch(err){ toast('クリップボードが読めなかった（貼り付けを許可してネ）'); return; }
+  const i = (t || '').lastIndexOf(HAND_MARK);
+  if(i < 0){ toast('渡された原稿が見つからなかった。送る側で「ほかの端末に渡す」を押してネ'); return; }
+  try{ const obj = JSON.parse(b64d(t.slice(i + HAND_MARK.length).trim())); const d = await openDocData(obj, null); if(d) toast('受け取ったヨ：' + docNameOf(d) + (obj.settings ? '（見た目の設定も）' : '')); }
+  catch(err){ toast('受け取れなかった（コピーが途中で切れたかも）'); }
+};
 function updateStats(text){
   if(typeof poTrack === 'function') poTrack(L.count);
   const fmS = S.statsStyle === 'lcd' ? numS : fmt;
@@ -3028,6 +3153,7 @@ const twThumb = y => svgB('<rect x="10" y="3" width="40" height="32" rx="2" fill
 const THEMES = {kinari:['#fffdf7','#222'], jisho:['#f7f3e6','#c8102e'], genkou:['#fffef9','#c2410c'], aoi:['#fbfdff','#0f4c9c'], yoru:['#22252c','#e3e1da'], kokuban:['#1f3a2e','#f2f0e6'], cyber:['#060b14','#3ef2ff'], cyberblue:['#040a1c','#5aa9ff'], cybergreen:['#010801','#39ff6a'], cyberwhite:['#0b0c10','#f4f6ff']};
 const VIS = {
   sLines:[['grid','マス目', svgB(gridSvg(5,3,10,'#d6c7ad',5,4))],['note','ノート罫', svgB('<path d="M2 12.5H58M2 23.5H58M2 34.5H58" stroke="#b9c9dc"/>')],['dot','点線ノート', svgB('<path d="M2 12.5H58M2 23.5H58M2 34.5H58" stroke="#b9c9dc" stroke-dasharray="2 3"/>')],['genkou','原稿用紙', svgB('<g fill="none" stroke="#d24a2c"><rect x="4" y="3" width="52" height="32"/><path d="M11 3V35M18 3V35M25 3V35M35 3V35M42 3V35M49 3V35"/></g><rect x="27" y="6" width="6" height="2" fill="#d24a2c"/><path d="M27 10H33V15L30 13L27 15Z" fill="#d24a2c"/>')],['none','なし', '<span style="font-size:12px;color:#999">あいう</span>']],
+  sLineDens:[['light','うすい','#ece4d6'],['normal','ふつう','#d6c7ad'],['dark','こい','#9c8a6c']].map(([v,l,c]) => [v, l, svgB(gridSvg(5,3,10,c,5,4))]),
   sGkColor:[['shu','朱色','#d24a2c'],['theme','色のパターン','var(--grid)'],['black','黒','#555'],['blue','青','#2f64b5'],['green','緑','#3d8a4f']].map(([v,l,c]) => [v, l, svgB(gridSvg(4,2,11,c,8,7))]),
   sOrder:[['asc','1枚目が上', svgB('<rect x="18" y="2" width="24" height="15" fill="#fff" stroke="#999"/>'+T(30,13,'1')+'<rect x="18" y="20" width="24" height="15" fill="#fff" stroke="#999"/>'+T(30,31,'2'))],['desc','新しい紙が上', svgB('<rect x="18" y="2" width="24" height="15" fill="#fff" stroke="#999"/>'+T(30,13,'2')+'<rect x="18" y="20" width="24" height="15" fill="#fff" stroke="#999"/>'+T(30,31,'1'))]],
   sSize:[['auto','画面に合わせる', svgB('<rect x="14" y="6" width="32" height="26" fill="none" stroke="#999"/><path d="M18 19H42M18 19l4-3M18 19l4 3M42 19l-4-3M42 19l-4 3" stroke="#d24a2c" fill="none"/>')],['xs','極小', svgB('<rect x="26" y="15" width="8" height="8" fill="none" stroke="#999"/>'+T(30,21.5,'字',6))],['s','小', svgB('<rect x="24" y="13" width="12" height="12" fill="none" stroke="#999"/>'+T(30,22,'字',9))],['m','中', svgB('<rect x="21" y="10" width="18" height="18" fill="none" stroke="#999"/>'+T(30,24,'字',13))],['l','大', svgB('<rect x="17" y="6" width="26" height="26" fill="none" stroke="#999"/>'+T(30,25,'字',19))],['xl','特大', svgB('<rect x="13" y="2" width="34" height="34" fill="none" stroke="#999"/>'+T(30,28,'字',26))]],
@@ -4192,7 +4318,7 @@ function renderTabs(){
   const box = $('#tablist');
   box.innerHTML = DOCS.docs.map(d => {
     const nm = d.name || autoName(d.id === DOCS.active ? ta.value : d.text);
-    return '<div class="dtab' + (d.id === DOCS.active ? ' on' : '') + '" draggable="true" data-id="' + d.id + '" title="' + esc(nm) + '（ダブルくりっくで名前を変える）"><span class="tn">' + esc(nm) + '</span><button class="tx" aria-label="閉じる">' + icon('x') + '</button></div>';
+    return '<div class="dtab' + (d.id === DOCS.active ? ' on' : '') + '" draggable="true" data-id="' + d.id + '" title="' + esc(nm) + '（ダブルくりっくで名前を変える）"><span class="tn">' + esc(nm) + '</span><button class="ts' + (FDIRTY[d.id] ? ' dirty' : '') + '" title="このたぶを保存（⌘S）" aria-label="保存">' + icon('device-floppy') + '</button><button class="tx" aria-label="閉じる">' + icon('x') + '</button></div>';
   }).join('');
   const on = box.querySelector('.dtab.on'); if(on) on.scrollIntoView({block:'nearest', inline:'nearest'});
 }
@@ -4215,6 +4341,7 @@ const tl = $('#tablist');
 tl.addEventListener('click', e => {
   const tab = e.target.closest('.dtab'); if(!tab || renaming) return;
   if(e.target.closest('.tx')){ e.stopPropagation(); closeDoc(tab.dataset.id); return; }
+  if(e.target.closest('.ts')){ e.stopPropagation(); saveDocFile(tab.dataset.id, false); return; }
   switchDoc(tab.dataset.id);
 });
 tl.addEventListener('dblclick', e => { const tab = e.target.closest('.dtab'); if(tab && !e.target.closest('.tx')) startRename(tab); });
@@ -4240,6 +4367,7 @@ $('#tmenu').addEventListener('click', e => {
   if(a === 'side'){ S.splitOther = id; S.split = true; render(); save(); toast('となりに出したヨ'); }
   else if(a === 'ren'){ const tab = tl.querySelector('.dtab[data-id="' + id + '"]'); if(tab) startRename(tab); }
   else if(a === 'close') closeDoc(id);
+  else if(a === 'save') saveDocFile(id, false);
 });
 ['touchend', 'touchmove', 'touchcancel'].forEach(ev => tl.addEventListener(ev, () => clearTimeout(tabLP), {passive:true}));
 let dragId = null;
@@ -4664,7 +4792,7 @@ const dlg = $('#dlg');
 const SETMAP = [
   ['sCols','cols','num'], ['sRows','rows','num'], ['sKin','kinsoku'], ['sHead','head'], ['sGenko','genko','chk'],
   ['sFont','font'], ['sSize','size'], ['sTheme','theme'], ['sLines','lines'], ['sMargin','margin','chk'],
-  ['sWrap','wrap'], ['sGkColor','gkColor'], ['sOrder','order'], ['sPair','pair','bool'], ['sTcy3','tcy3'],
+  ['sWrap','wrap'], ['sGkColor','gkColor'], ['sLineDens','lineDens'], ['sOrder','order'], ['sPair','pair','bool'], ['sTcy3','tcy3'],
   ['sHalfFont','halfFont'], ['sRubyLv','rubyLv'], ['sRubyFmt','rubyFmt'], ['sRubyGap','lineGap'], ['sCharScale','charScale'], ['sRubyShow','rubyShow','chk'], ['sTwPos','twPos'], ['sMemoWL','memoWL','chk'], ['sSticky','stickyRuler','chk'], ['sExportMemo','exportMemo','chk'], ['sImeGap','imeGap'], ['sPaperAlign','paperAlign'], ['sStatsPos','statsPos'], ['sStatsStyle','statsStyle'], ['sLcdColor','lcdColor'], ['sSpeedWin','speedWin'], ['sSpeedMax','speedMax'], ['sPomoFace','pomoFace'], ['sPomoWork','pomoWork','num'], ['sPomoShort','pomoShort','num'], ['sPomoLong','pomoLong','num'], ['sPomoEvery','pomoEvery','num'], ['sHardWrap','hardWrap','chk'], ['sGkSize','gkSize'], ['sGkCols','gkCols','num'], ['sGyobi','gyobi'], ['sGkRows','gkRows','num']
 ];
 function fillSettings(){
