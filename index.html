@@ -641,6 +641,13 @@ body.simple #helpDlg .simpleNote{display:block}
 .qrbar{display:flex;align-items:center;gap:8px;margin:8px 0 4px;flex-wrap:wrap}
 #qrNo{font:bold 15px system-ui;font-variant-numeric:tabular-nums}
 .qrsp{display:inline-flex;border:1px solid #ccc;border-radius:999px;overflow:hidden}
+.qropt{display:flex;flex-direction:column;gap:6px;margin:0 0 8px;font-size:12px}
+.qropt>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qropt .ql{width:4.5em;color:#666}
+.qrhint{color:#888;font-size:11px}
+#qrSet{font-size:12px;color:#666}
+#qrrGrid .gl{width:100%;font-size:11px;color:var(--muted);margin-top:4px}
+#qrrGrid .gl.ok{color:var(--accent)}
 .qrsp button{border:0;background:#fff;color:#111;font:inherit;font-size:12px;padding:5px 10px;cursor:pointer}
 .qrsp button.on{background:var(--accent);color:var(--acc-ink)}
 .qrnote{font-size:12px;color:#666;margin:4px 0;line-height:1.5}
@@ -651,7 +658,7 @@ body.simple #helpDlg .simpleNote{display:block}
 .qrvw video{width:100%;height:100%;object-fit:cover;display:block}
 .qrframe{position:absolute;inset:12%;border:3px solid rgba(255,255,255,.75);border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.25);pointer-events:none}
 .qrvw.hit .qrframe{border-color:#4ade80}
-#qrrGrid{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0}
+#qrrGrid{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0;max-height:22vh;overflow:auto}
 #qrrGrid i{width:12px;height:12px;border-radius:3px;background:var(--btnh);display:block}
 #qrrGrid i.ok{background:var(--accent)}
 #logDlg{width:min(980px,96vw);max-width:96vw;max-height:92vh;padding:0;overflow:hidden}
@@ -775,7 +782,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.59</small></h1>
+  <h1>文字かぞえエディタ<small>v0.60</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -941,9 +948,13 @@ body.simple #helpDlg .simpleNote{display:block}
 <dialog id="qrDlg">
   <div class="qrh"><b><i class="ic" data-i="qrcode"></i> QRで渡す</b><span id="qrName"></span><button class="btn sm" id="qrX" aria-label="閉じる">✕</button></div>
   <div id="qrWarn" hidden><p id="qrWarnTx"></p><div class="qrbtns"><button class="btn" id="qrWarnNo">やめる</button><button class="btn on" id="qrWarnGo">それでも送る</button></div></div>
+  <div class="qropt">
+    <div id="qrImgRow" hidden><span class="ql">画像</span><span class="qrsp" id="qrImgSz"><button type="button" data-z="0" class="on">送らない</button><button type="button" data-z="160">ちび</button><button type="button" data-z="480">小さめ</button><button type="button" data-z="800">記事用</button></span></div>
+    <div><span class="ql">こまかさ</span><span class="qrsp" id="qrDens"><button type="button" data-c="600" class="on">ふつう</button><button type="button" data-c="1200">こまかい</button></span><span class="qrhint">読めないときは「ふつう」にしてネ</span></div>
+  </div>
   <div id="qrStage">
-    <canvas id="qrCv" width="600" height="600"></canvas>
-    <div class="qrbar"><span id="qrNo">1／1</span><span class="sp"></span><span class="qrsp"><button type="button" data-ms="500">ゆっくり</button><button type="button" data-ms="300" class="on">ふつう</button><button type="button" data-ms="180">はやい</button></span><button class="btn sm" id="qrPause">とめる</button></div>
+    <canvas id="qrCv" width="800" height="800"></canvas>
+    <div class="qrbar"><span id="qrNo">1／1</span><span id="qrSet"></span><span class="sp"></span><span class="qrsp" id="qrSpd"><button type="button" data-ms="500">ゆっくり</button><button type="button" data-ms="300" class="on">ふつう</button><button type="button" data-ms="180">はやい</button></span><button class="btn sm" id="qrPause">とめる</button></div>
     <p class="qrnote" id="qrInfo"></p>
     <p class="qrnote">受け取る側で、メニュー →「QRで受け取る」を押して、カメラをこの画面に向けてネ。くりかえし流れるから、読みのがしても大丈夫ダカラ。</p>
   </div>
@@ -1129,7 +1140,7 @@ body.simple #helpDlg .simpleNote{display:block}
       <li><kbd>⌘O</kbd> で保存したファイルを開く。新しいたぶで開くヨ</li>
       <li>たぶの ✕ は「しまう」。しまったたぶは、たぶの並びの右の箱のボタンか、メニューの「しまったたぶ」から開けるヨ。<kbd>⌘⇧T</kbd>（ブラウザが先に取っちゃうときは <kbd>⌥⇧T</kbd>）で、最後にしまったのを開ける。捨てたいときは、たぶの右クリックの「ごみ箱に捨てる」ダカラ</li>
       <li>原稿の上で右クリックすると「ここに画像の目印を入れる」が出る。字を選んでるときは、選んだ字の前に入るヨ。ブラウザのメニューは Shift＋右クリック</li>
-      <li>メニューの「QRで渡す」でパラパラ動くQRを出して、ほかの端末の「QRで受け取る」でカメラを向けると、ネットなしで原稿を渡せる。PCのカメラでも読めるヨ。画像は目印だけ届くから、目印をクリックして <i class="ic" data-i="replace"></i> でさしかえてネ</li>
+      <li>メニューの「QRで渡す」でパラパラ動くQRを出して、ほかの端末の「QRで受け取る」でカメラを向けると、ネットなしで原稿を渡せる。PCのカメラでも読めるヨ。画像は「送らない／ちび／小さめ／記事用」から選べて、本文が先に開いて画像はあとから入る。送らなかった画像は目印だけ届くから、目印をクリックして <i class="ic" data-i="replace"></i> でさしかえてネ</li>
       <li>「ほかの端末に渡す」でコピーして、近くのMac／iPhoneで「ほかの端末から受け取る」を押すと、名前・字数×行数・目標・ルビごと渡せる（ユニバーサルクリップボード）。画像は入らないヨ</li>
     </ul>
 
@@ -3175,16 +3186,17 @@ const B45 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
 function b45e(u){ let o = ''; for(let i = 0; i < u.length; i += 2){ if(i + 1 < u.length){ const n = u[i] * 256 + u[i+1]; o += B45[n % 45] + B45[(n / 45 | 0) % 45] + B45[n / 2025 | 0]; } else { const n = u[i]; o += B45[n % 45] + B45[n / 45 | 0]; } } return o; }
 function b45d(t){ const out = []; for(let i = 0; i < t.length; i += 3){ const c = B45.indexOf(t[i]), d = B45.indexOf(t[i+1]); if(c < 0 || d < 0) throw Error('b45'); if(i + 2 < t.length){ const e = B45.indexOf(t[i+2]); if(e < 0) throw Error('b45'); const n = c + d*45 + e*2025; out.push(n >> 8, n & 255); } else out.push(c + d*45); } return new Uint8Array(out); }
 async function zipBytes(u, dec){ const cs = dec ? new DecompressionStream('deflate-raw') : new CompressionStream('deflate-raw'); return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(cs)).arrayBuffer()); }
-const QR_CH = 600, QR_WARN = 60;
+const QR_WARN = 60, QR_WARN_ALL = 300;
 let QRS = null, QRLOCK = null;
 function qrMatrix(str){ const q = qrcode(0, 'L'); q.addData(str, 'Alphanumeric'); q.make(); const n = q.getModuleCount(), m = new Uint8Array(n*n); for(let r = 0; r < n; r++) for(let c = 0; c < n; c++) m[r*n + c] = q.isDark(r, c) ? 1 : 0; return {n, m}; }
 function qrDraw(){
-  if(!QRS) return;
-  const k = QRS.k, f = QRS.mats[k] || (QRS.mats[k] = qrMatrix(QRS.frames[k]));
+  if(!QRS || !QRS.frames.length) return;
+  const k = QRS.k, fr = QRS.frames[k], f = QRS.mats[k] || (QRS.mats[k] = qrMatrix(fr.s));
   const cv = $('#qrCv'), x = cv.getContext('2d'), Q = 4, tot = f.n + Q*2, px = Math.max(2, Math.floor(cv.width / tot)), off = Math.floor((cv.width - px*tot) / 2) + Q*px;
   x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.fillStyle = '#000';
   for(let r = 0; r < f.n; r++) for(let c = 0; c < f.n; c++) if(f.m[r*f.n + c]) x.fillRect(off + c*px, off + r*px, px, px);
   $('#qrNo').textContent = (k + 1) + '／' + QRS.frames.length;
+  $('#qrSet').textContent = fr.lab;
 }
 function qrTick(){ if(!QRS) return; qrDraw(); QRS.k = (QRS.k + 1) % QRS.frames.length; }
 function qrPlay(){
@@ -3192,34 +3204,73 @@ function qrPlay(){
   qrTick(); if(QRS.frames.length > 1) QRS.timer = setInterval(qrTick, QRS.ms);
   if(navigator.wakeLock && !QRLOCK) navigator.wakeLock.request('screen').then(l => QRLOCK = l).catch(() => {});
 }
-function qrInfo(){ const n = QRS.frames.length; $('#qrInfo').textContent = n + 'まい' + (n > 1 ? '・1周 約' + Math.max(1, Math.round(n * QRS.ms / 1000)) + '秒' : '') + (QRS.imgs ? '・画像' + QRS.imgs + 'こは目印だけ送るヨ（あとでさしかえてネ）' : ''); }
+const qrSec = n => Math.max(1, Math.round(n * (QRS ? QRS.ms : 300) / 1000));
+function qrSecTx(sec){ return sec >= 90 ? '約' + Math.floor(sec / 60) + '分' + (sec % 60 ? (sec % 60) + '秒' : '') : '約' + sec + '秒'; }
+function qrInfo(){
+  const n = QRS.frames.length, ni = n - QRS.nT;
+  $('#qrInfo').textContent = n + 'まい' + (n > 1 ? '・1周 ' + qrSecTx(qrSec(n)) : '') + (QRS.imgs.length ? (QRS.isz ? '（本文 ' + QRS.nT + 'まい＋画像 ' + ni + 'まい）。本文を先に流すから、受け取る側では本文が先に開くヨ' : '・画像' + QRS.imgs.length + 'こは目印だけ送るヨ（あとでさしかえてネ）') : '');
+}
+function qrChunk(set, z, data, lab){ const out = [], n = Math.max(1, Math.ceil(data.length / QRS.ch)); for(let i = 0; i < n; i++) out.push({s:'MK' + z + ':' + QRS.sid + ':' + set + ':' + (i + 1) + ':' + n + ':' + data.slice(i*QRS.ch, (i + 1)*QRS.ch), lab}); return out; }
+async function qrImgBytes(id, sz){
+  const key = id + '@' + sz; if(QRS.ic[key]) return QRS.ic[key];
+  const v = await idbGet(id); if(!v) return null;
+  const bm = await createImageBitmap(v.blob), sc = Math.min(1, sz / Math.max(bm.width, bm.height));
+  const w = Math.max(1, Math.round(bm.width*sc)), h = Math.max(1, Math.round(bm.height*sc));
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(bm, 0, 0, w, h);
+  const bl = await new Promise(r => cv.toBlob(r, 'image/jpeg', sz <= 160 ? .5 : .6));
+  return QRS.ic[key] = {u:new Uint8Array(await bl.arrayBuffer()), w, h, fn:v.fn || ''};
+}
+async function qrBuild(){
+  const d = QRS.doc, pl = await docPayload(d, false, false); delete pl.log;
+  const frames = [], info = {};
+  if(QRS.isz){
+    for(let k = 0; k < QRS.imgs.length; k++){
+      const id = QRS.imgs[k], r = await qrImgBytes(id, QRS.isz); if(!r) continue;
+      const set = 'I' + (k + 1);
+      info[id] = {set, w:r.w, h:r.h, fn:r.fn}; QRS.ib[set] = r.u;
+    }
+    pl.qrimgs = info;
+  }
+  let u = new TextEncoder().encode(JSON.stringify(pl)), z = 'R';
+  if(window.CompressionStream){ try{ u = await zipBytes(u, false); z = 'Z'; }catch(err){} }
+  frames.push(...qrChunk('T', z, b45e(u), '本文'));
+  QRS.nT = frames.length;
+  Object.values(info).forEach((m, k) => frames.push(...qrChunk(m.set, 'R', b45e(QRS.ib[m.set]), '画像' + (k + 1) + '／' + Object.keys(info).length)));
+  clearInterval(QRS.timer); QRS.frames = frames; QRS.mats = []; QRS.k = 0;
+  qrInfo();
+  const n = frames.length, warn = !QRS.ack && (QRS.nT > QR_WARN || QRS.nch > 20000 || n > QR_WARN_ALL);
+  $('#qrWarn').hidden = !warn; $('#qrStage').hidden = warn;
+  if(warn){
+    $('#qrWarnTx').textContent = (QRS.nch > 20000 ? 'この原稿は ' + fmt(QRS.nch) + '字あって、' : 'この原稿は、') + 'QRだと ' + n + 'まい（1周 ' + qrSecTx(qrSec(n)) + '）になるヨ。長いから、うまく送れないかもしれない。' + (QRS.isz ? '画像を小さくするか「こまかい」にすると短くなるダカラ。' : 'ファイルに保存（⌘S）か「ほかの端末に渡す」のほうが確実ダカラ。') + 'それでも送る？';
+    return;
+  }
+  qrPlay();
+}
 async function qrSendOpen(){
   closeDrawer(); snapshot();
   const d = curDoc();
-  const pl = await docPayload(d, false, false); delete pl.log;
-  let u = new TextEncoder().encode(JSON.stringify(pl)), z = 'R';
-  if(window.CompressionStream){ try{ u = await zipBytes(u, false); z = 'Z'; }catch(err){} }
-  const data = b45e(u), n = Math.max(1, Math.ceil(data.length / QR_CH));
-  const sid = (Math.random().toString(36).slice(2, 6) + '0000').slice(0, 4).toUpperCase();
-  const frames = []; for(let i = 0; i < n; i++) frames.push('MK' + z + ':' + sid + ':' + (i + 1) + ':' + n + ':' + data.slice(i*QR_CH, (i + 1)*QR_CH));
-  TOK_RE.lastIndex = 0; const imgs = ((d.text || '').match(TOK_RE) || []).length; TOK_RE.lastIndex = 0;
-  QRS = {frames, k:0, timer:0, ms:300, mats:[], imgs};
+  TOK_RE.lastIndex = 0; const ids = []; let m; while((m = TOK_RE.exec(d.text || ''))){ const id = parseTok(m[1]).id; if(!ids.includes(id)) ids.push(id); } TOK_RE.lastIndex = 0;
+  QRS = {doc:d, frames:[], k:0, timer:0, ms:300, mats:[], imgs:ids, isz:0, ch:600, ic:{}, ib:{}, nT:0, ack:false, nch:(d.text || '').length,
+    sid:(Math.random().toString(36).slice(2, 6) + '0000').slice(0, 4).toUpperCase()};
   $('#qrName').textContent = '「' + docNameOf(d) + '」';
-  document.querySelectorAll('.qrsp button').forEach(b => b.classList.toggle('on', +b.dataset.ms === 300));
-  qrInfo();
-  const nch = (d.text || '').length, warn = n > QR_WARN || nch > 20000;
-  $('#qrWarn').hidden = !warn; $('#qrStage').hidden = warn;
-  if(warn) $('#qrWarnTx').textContent = 'この原稿は ' + fmt(nch) + '字あって、QRだと ' + n + 'まい（1周 約' + Math.max(1, Math.round(n * 0.3)) + '秒）になるヨ。長いから、うまく送れないかもしれない。ファイルに保存（⌘S）か「ほかの端末に渡す」のほうが確実ダカラ。それでも送る？';
+  $('#qrImgRow').hidden = !ids.length;
+  const on = (sel, a, v) => document.querySelectorAll(sel + ' button').forEach(b => b.classList.toggle('on', b.dataset[a] === String(v)));
+  on('#qrSpd', 'ms', 300); on('#qrImgSz', 'z', 0); on('#qrDens', 'c', 600);
+  $('#qrInfo').textContent = 'QRを作ってるヨ…';
   const dlg = $('#qrDlg'); dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', '');
-  if(!warn) qrPlay();
+  await qrBuild();
 }
 function qrSendClose(){ if(QRS){ clearInterval(QRS.timer); QRS = null; } if(QRLOCK){ QRLOCK.release().catch(() => {}); QRLOCK = null; } const dlg = $('#qrDlg'); if(dlg.open) dlg.close ? dlg.close() : dlg.removeAttribute('open'); }
 $('#bQrSend').onclick = qrSendOpen;
 $('#qrX').onclick = qrSendClose; $('#qrWarnNo').onclick = qrSendClose;
 $('#qrDlg').addEventListener('close', () => { if(QRS) qrSendClose(); });
-$('#qrWarnGo').onclick = () => { $('#qrWarn').hidden = true; $('#qrStage').hidden = false; qrPlay(); };
+$('#qrWarnGo').onclick = () => { if(!QRS) return; QRS.ack = true; $('#qrWarn').hidden = true; $('#qrStage').hidden = false; qrPlay(); };
 $('#qrPause').onclick = () => { if(!QRS) return; if(QRS.paused) qrPlay(); else { clearInterval(QRS.timer); QRS.paused = true; $('#qrPause').textContent = 'うごかす'; } };
-document.querySelector('.qrsp').addEventListener('click', e => { const b = e.target.closest('button'); if(!b || !QRS) return; QRS.ms = +b.dataset.ms; document.querySelectorAll('.qrsp button').forEach(x => x.classList.toggle('on', x === b)); qrInfo(); if(!QRS.paused) qrPlay(); });
+function qrPick(box, e, fn){ const b = e.target.closest('button'); if(!b || !QRS) return; box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); fn(b); }
+$('#qrSpd').addEventListener('click', e => qrPick($('#qrSpd'), e, b => { QRS.ms = +b.dataset.ms; qrInfo(); if(!QRS.paused && !$('#qrStage').hidden) qrPlay(); }));
+$('#qrImgSz').addEventListener('click', e => qrPick($('#qrImgSz'), e, b => { QRS.isz = +b.dataset.z; QRS.ack = false; $('#qrInfo').textContent = 'QRを作りなおしてるヨ…'; qrBuild(); }));
+$('#qrDens').addEventListener('click', e => qrPick($('#qrDens'), e, b => { QRS.ch = +b.dataset.c; QRS.ack = false; qrBuild(); }));
 /* 受け取る */
 let QRR = null, QRW = null;
 function qrWorker(){
@@ -3259,7 +3310,7 @@ async function qrrLoop(){
     try{
       if(QRR.det){ const r = await QRR.det.detect(v); if(r && r[0]) txt = r[0].rawValue; }
       else {
-        const sc = Math.min(1, 800 / Math.max(v.videoWidth, v.videoHeight)), w = Math.round(v.videoWidth*sc), h = Math.round(v.videoHeight*sc);
+        const sc = Math.min(1, 1000 / Math.max(v.videoWidth, v.videoHeight)), w = Math.round(v.videoWidth*sc), h = Math.round(v.videoHeight*sc);
         const cv = QRR.cv || (QRR.cv = document.createElement('canvas')); cv.width = w; cv.height = h;
         const x = cv.getContext('2d', {willReadFrequently:true}); x.drawImage(v, 0, 0, w, h);
         const id = x.getImageData(0, 0, w, h);
@@ -3267,42 +3318,74 @@ async function qrrLoop(){
       }
     }catch(err){}
     if(!QRR || QRR.stop) return;
-    if(txt) qrrGot(txt);
+    if(txt) await qrrGot(txt);
     if(!QRR || QRR.stop) return;
   }
   QRR.t = setTimeout(qrrLoop, QRR.det ? 60 : 30);
 }
-function qrrGot(t){
-  const m = /^MK([ZR]):([0-9A-Z]{4}):(\d+):(\d+):/.exec(t);
-  const vw = document.querySelector('.qrvw'); vw.classList.add('hit'); clearTimeout(QRR.hitT); QRR.hitT = setTimeout(() => vw.classList.remove('hit'), 250);
-  if(!m){ $('#qrrMsg').textContent = 'このアプリのQRじゃないみたい'; return; }
-  const sid = m[2], i = +m[3], n = +m[4];
-  if(QRR.sid !== sid || QRR.n !== n){ QRR.sid = sid; QRR.n = n; QRR.z = m[1]; QRR.got = {}; $('#qrrGrid').innerHTML = '<i></i>'.repeat(Math.min(n, 400)); }
-  if(i < 1 || i > n || QRR.got[i]) return;
-  QRR.got[i] = t.slice(m[0].length);
-  const k = Object.keys(QRR.got).length, cell = $('#qrrGrid').children[i - 1]; if(cell) cell.classList.add('ok');
-  $('#qrrNo').textContent = k + '／' + n + ' まい読めたヨ';
-  $('#qrrMsg').textContent = k < n ? 'そのまま写しててネ。あと ' + (n - k) + 'まい' : 'そろった！ ひらいてるヨ…';
-  if(k === n) qrrFinish();
+function qrrLab(set){ if(set === 'T') return '本文'; const n = QRR.doc && QRR.doc.qrimgs ? Object.keys(QRR.doc.qrimgs).length : 0; return '画像' + set.slice(1) + (n ? '／' + n : ''); }
+function qrrGrid(){
+  const keys = Object.keys(QRR.sets).sort((a, b) => a === 'T' ? -1 : b === 'T' ? 1 : (+a.slice(1)) - (+b.slice(1)));
+  $('#qrrGrid').innerHTML = keys.map(k => { const S2 = QRR.sets[k], c = Object.keys(S2.got).length; let h = '<div class="gl' + (S2.done ? ' ok' : '') + '">' + qrrLab(k) + '　' + c + '／' + S2.n + (S2.done ? ' ✓' : '') + '</div>'; for(let i = 1; i <= Math.min(S2.n, 400); i++) h += '<i' + (S2.got[i] !== undefined ? ' class="ok"' : '') + '></i>'; return h; }).join('');
 }
-async function qrrFinish(){
-  const {n, z, got} = QRR; qrrStop();
-  try{
-    let s2 = ''; for(let i = 1; i <= n; i++) s2 += got[i];
-    let u = b45d(s2);
-    if(z === 'Z') u = await zipBytes(u, true);
-    const obj = JSON.parse(new TextDecoder().decode(u));
-    qrrClose();
-    const d = await openDocData(obj, null);
-    if(d){
-      TOK_RE.lastIndex = 0; const im = ((d.text || '').match(TOK_RE) || []).length; TOK_RE.lastIndex = 0;
-      toast('QRで受け取ったヨ：' + docNameOf(d) + (im ? '（画像' + im + 'こは目印だけ。さしかえてネ）' : ''));
-    }
-  }catch(err){ $('#qrrMsg').textContent = 'うまく読めなかった。もう一回やってみてネ'; QRR.got = {}; QRR.sid = null; qrrCam(); }
+function qrrStatus(){
+  const T = QRR.sets.T;
+  const imgsAll = QRR.doc && QRR.doc.qrimgs ? Object.values(QRR.doc.qrimgs).map(m => m.set) : [];
+  const imgsDone = imgsAll.filter(s => QRR.sets[s] && QRR.sets[s].applied).length;
+  if(!T || !T.done){ const c = T ? Object.keys(T.got).length : 0; $('#qrrNo').textContent = T ? '本文 ' + c + '／' + T.n + ' まい読めたヨ' : 'QRをさがしてるヨ…'; $('#qrrMsg').textContent = T ? 'そのまま写しててネ。本文がそろったら、すぐ開くヨ' : $('#qrrMsg').textContent; return; }
+  $('#qrrNo').textContent = '本文は開いたヨ' + (imgsAll.length ? '・画像 ' + imgsDone + '／' + imgsAll.length : '');
+  $('#qrrMsg').textContent = imgsDone < imgsAll.length ? 'そのまま写しててネ。画像は届いたものから入っていくヨ（✕で閉じても、本文はもう受け取ってるダカラ）' : '';
+}
+async function qrrGot(t){
+  const m = /^MK([ZR]):([0-9A-Z]{4}):(T|I\d{1,3}):(\d+):(\d+):/.exec(t);
+  const vw = document.querySelector('.qrvw'); vw.classList.add('hit'); clearTimeout(QRR.hitT); QRR.hitT = setTimeout(() => vw.classList.remove('hit'), 250);
+  if(!m){ $('#qrrMsg').textContent = 'このアプリのQRじゃないみたい（古い版のQRなら、送る側も新しくしてネ）'; return; }
+  const sid = m[2], set = m[3], i = +m[4], n = +m[5];
+  if(QRR.sid !== sid){ QRR.sid = sid; QRR.sets = {}; QRR.doc = null; QRR.dId = null; }
+  const S2 = QRR.sets[set] || (QRR.sets[set] = {n, z:m[1], got:{}, done:false});
+  if(S2.done || i < 1 || i > S2.n || S2.got[i] !== undefined) return;
+  S2.got[i] = t.slice(m[0].length);
+  if(Object.keys(S2.got).length === S2.n){
+    S2.done = true;
+    let str = ''; for(let k = 1; k <= S2.n; k++) str += S2.got[k];
+    try{
+      let u = b45d(str); if(S2.z === 'Z') u = await zipBytes(u, true);
+      S2.bytes = u;
+      if(set === 'T') await qrrOpenDoc(); else await qrrApplyImg(set);
+    }catch(err){ S2.done = false; S2.got = {}; $('#qrrMsg').textContent = qrrLab(set) + 'がうまく読めなかった。もう一周待ってネ'; }
+  }
+  if(!QRR) return;
+  qrrGrid(); qrrStatus(); qrrMaybeEnd();
+}
+async function qrrOpenDoc(){
+  const obj = JSON.parse(new TextDecoder().decode(QRR.sets.T.bytes));
+  QRR.doc = obj;
+  const d = await openDocData(obj, null); if(!d) return;
+  QRR.dId = d.id;
+  const imgs = obj.qrimgs ? Object.keys(obj.qrimgs).length : 0;
+  TOK_RE.lastIndex = 0; const im = ((d.text || '').match(TOK_RE) || []).length; TOK_RE.lastIndex = 0;
+  toast('QRで受け取ったヨ：' + docNameOf(d) + (imgs ? '（画像はいま受け取り中）' : im ? '（画像' + im + 'こは目印だけ。さしかえてネ）' : ''));
+  for(const s2 of Object.keys(QRR.sets)) if(s2 !== 'T' && QRR.sets[s2].done) await qrrApplyImg(s2);
+}
+async function qrrApplyImg(set){
+  const S2 = QRR.sets[set]; if(!QRR.doc || !QRR.doc.qrimgs || S2.applied) return;
+  const ent = Object.entries(QRR.doc.qrimgs).find(([id, m]) => m.set === set); if(!ent) return;
+  const [id, meta] = ent;
+  const r = await shrinkImage(new Blob([S2.bytes], {type:'image/jpeg'}));
+  await idbPut(id, {blob:r.blob, type:r.type, w:r.w, h:r.h, thumb:r.thumb, fn:meta.fn || 'image'});
+  THUMB[id] = r.thumb; S2.applied = true; render();
+}
+function qrrMaybeEnd(){
+  if(!QRR || !QRR.doc) return;
+  const sets = QRR.doc.qrimgs ? Object.values(QRR.doc.qrimgs).map(m => m.set) : [];
+  if(sets.every(s2 => QRR.sets[s2] && QRR.sets[s2].applied)){
+    const n = sets.length; qrrClose();
+    if(n) toast('画像も' + n + 'こ、ぜんぶ届いたヨ！');
+  }
 }
 $('#bQrRecv').onclick = async () => {
   closeDrawer();
-  QRR = {facing:'environment', got:{}, sid:null, n:0};
+  QRR = {facing:'environment', sets:{}, sid:null, doc:null};
   QRR.det = await qrDetector();
   $('#qrrNo').textContent = 'QRをさがしてるヨ…'; $('#qrrGrid').innerHTML = '';
   $('#qrrMsg').textContent = '送る側で「QRで渡す」を押して、パラパラ動くQRをカメラに写してネ。';
