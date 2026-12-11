@@ -813,7 +813,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.62</small></h1>
+  <h1>文字かぞえエディタ<small>v0.63</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -1039,7 +1039,7 @@ body.simple #helpDlg .simpleNote{display:block}
     <p class="simpleNote">いまは「シンプル」モードだから、シンプルで使える分だけ出してるヨ。全部見たいときは左上の「全部」を押してネ。</p>
     <p>ハイハイー、ようこそダカラ！ここは「文字数をたしかめながら原稿を書く」ためのエディタネ。機能がお祭りみたいに増えたから、知りたいとこだけ読んでヨ。</p>
     <div class="toc">
-      <a href="#h-mode">シンプルと全部</a><a href="#h-count">数えかた</a><a href="#h-write">書く・マス目</a><a href="#h-memo">メモと区切り線</a><a href="#h-dir">縦書き・行固定</a><a href="#h-head">見出し</a><a href="#h-ruby">ルビ</a><a href="#h-img">画像の目印</a><a href="#h-sel">選ぶ・動かす</a><a href="#h-tab">たぶ・ごみ箱</a><a href="#h-two">並べる・くらべる</a><a href="#h-find">検索・表記ゆれ</a><a href="#h-pomo">たいまー</a><a href="#h-meter">文字数の見せかた</a><a href="#h-side">柱</a><a href="#h-out">書き出し・コピー</a><a href="#h-save">保存</a><a href="#h-phone">スマホ</a><a href="#h-trouble">こまったとき</a>
+      <a href="#h-mode">シンプルと全部</a><a href="#h-count">数えかた</a><a href="#h-write">書く・マス目</a><a href="#h-memo">メモと区切り線</a><a href="#h-dir">縦書き・行固定</a><a href="#h-head">見出し</a><a href="#h-ruby">ルビ</a><a href="#h-img">画像の目印</a><a href="#h-sel">選ぶ・動かす</a><a href="#h-tab">たぶ・しまう・ごみ箱</a><a href="#h-two">並べる・くらべる</a><a href="#h-find">検索・表記ゆれ</a><a href="#h-pomo">たいまー</a><a href="#h-meter">文字数の見せかた</a><a href="#h-side">柱</a><a href="#h-out">書き出し・コピー</a><a href="#h-save">保存</a><a href="#h-hand">ほかの端末に渡す</a><a href="#h-phone">スマホ</a><a href="#h-trouble">こまったとき</a>
     </div>
 
     <h4 id="h-mode">シンプルと全部</h4>
@@ -1065,6 +1065,7 @@ body.simple #helpDlg .simpleNote{display:block}
       <li>行数をはみ出した行は色が変わる。止めはしないから安心して書いてネ</li>
       <li>禁則（「。」が行の頭に来ないようにするやつ）は ⚙️ の「組みかた」で選べる。ふだんは前の行にぶら下げ。どの字を禁則にするかも、句読点・音引き・小さいかな…とグループごとにオンオフできるし、「きびしい／ゆるい」で一発切りかえもできるヨ</li>
       <li>「原稿用紙」の線にすると、本物っぽい原稿用紙になるヨ。大きさは140字・200字・400字・自分で決める、から選べる。魚尾のかたちも3つ</li>
+      <li>罫線（マスやノートの線、原稿用紙の枠）のこさは、⚙️ の「紙」の「罫線のこさ」で うすい／ふつう／こい。画像で書き出すときも同じこさになるヨ</li>
     </ul>
 
     <h4 id="h-memo">メモと区切り線</h4>
@@ -1072,6 +1073,8 @@ body.simple #helpDlg .simpleNote{display:block}
       <li>いちばん上に何か書いて、その下の行に <kbd>---</kbd> と書くと、そこから上はメモ。数えないダカラ</li>
       <li>メモに <kbd>W17 L300</kbd> と書くと、その原稿だけ 17字×300行 になる。依頼の字数をメモしとくと便利ネ</li>
       <li>行の番号は区切り線の下から1行目ダカラ</li>
+      <li>たぶの並びの右の <i class="ic" data-i="layout-rows"></i> 分割ボタン（<kbd>⌘＼</kbd>）で、このたぶを2つに分けられる。横書きは上下、縦書きは左右。上（縦書きは右）はメモ、下（縦書きは左）はいま書いてるところを出すから、メモを見ながら書けるヨ。もう片方をクリックすると、そっちで書ける。仕切りはドラッグで動かせるダカラ</li>
+      <li>本文で字を選んで右クリック →「メモに移す」で、本文から消えてメモのいちばん下に入る（メモがなければ作る）。メモで選んで「本文に入れる」で、本文のカーソルがあったところに入るヨ</li>
     </ul>
 
     <h4 id="h-dir">縦書き・行固定</h4>
@@ -1095,13 +1098,15 @@ body.simple #helpDlg .simpleNote{display:block}
       <li>自動でふることもできる（⚙️ の「ルビ」）。辞書を読むから最初はちょっと待ってネ</li>
       <li><kbd>｜漢字《かんじ》</kbd> みたいな青空文庫式やなろう式を貼り付けると、ルビとして読みこむヨ</li>
       <li>書き出すときのルビの形も ⚙️ で選べる</li>
+      <li>「ルビを表示する」がオフのときにルビをふると、自動でオンになるヨ</li>
     </ul>
 
     <h4 id="h-img">画像の目印</h4>
     <ul>
-      <li>「ここに図が入ります」の目印を原稿の途中に入れられるヨ。入れかたは3つ：上の <i class="ic" data-i="photo-plus"></i>「画像」ボタン（メニューにもある）、画像を紙にドラッグ＆ドロップ、画像をコピーして <kbd>Ctrl+V</kbd></li>
+      <li>「ここに図が入ります」の目印を原稿の途中に入れられるヨ。入れかたは4つ：上の <i class="ic" data-i="photo-plus"></i>「画像」ボタン（メニューにもある）、原稿の上で右クリック →「ここに画像の目印を入れる」（右クリックしたところに入る。字を選んでたら、その字の前）、画像を紙にドラッグ＆ドロップ、画像をコピーして <kbd>Ctrl+V</kbd></li>
       <li>番号は原稿ごとに 01 から通し。間に入れたり消したりすると、自動で振りなおすダカラ</li>
       <li>目印をクリックすると、キャプションを書いたり、大きさを変えたり、消したりできる。右下の角をドラッグしても大きさが変わるヨ</li>
+      <li>目印をクリックして <i class="ic" data-i="replace"></i> で、画像だけさしかえられる。番号とキャプションはそのままダカラ</li>
       <li>キャプションは文字数に入る。目印そのものは0字</li>
       <li>大きい画像は自動で縮めてしまう（長い辺1600pxくらい）。ブラウザが重くならないようにネ</li>
       <li>消すときは目印のすぐ後ろで <kbd>Backspace</kbd> でもOK。まちがえたら <kbd>Ctrl+Z</kbd></li>
@@ -1110,14 +1115,16 @@ body.simple #helpDlg .simpleNote{display:block}
     <h4 id="h-sel">選ぶ・コピー・動かす</h4>
     <ul>
       <li>選んだ字を長押しすると、つまんで好きな場所に動かせる。<kbd>Alt</kbd> か <kbd>Ctrl</kbd> を押しながらだとコピー</li>
-      <li>右クリックでコピー・切り取り・貼り付け・ルビのメニュー</li>
+      <li>右クリックで、画像の目印・メモに移す・コピー・切り取り・貼り付け・ルビのメニュー。ブラウザのいつものメニューは <kbd>Shift</kbd>＋右クリック</li>
       <li>スマホは字を長押しすると、そこから指でなぞって選べるヨ</li>
     </ul>
 
-    <h4 id="h-tab">たぶ・ごみ箱</h4>
+    <h4 id="h-tab">たぶ・しまう・ごみ箱</h4>
     <ul>
       <li>上の <i class="ic" data-i="plus"></i> で新しい原稿。たぶの名前はダブルクリックで変えられる。ドラッグで並べかえ</li>
-      <li>たぶを閉じるとごみ箱へ（30こまで）。メニューの <i class="ic" data-i="trash"></i> ごみ箱から戻せるダカラ</li>
+      <li>たぶの ✕ は「しまう」。しまったたぶは消えないで、たぶの並びの右の <i class="ic" data-i="archive"></i> か、メニューの「しまったたぶ」から開けるヨ。<kbd>⌘⇧T</kbd>（ブラウザが先に取っちゃうときは <kbd>⌥⇧T</kbd>）で、最後にしまったのを開ける</li>
+      <li>たぶを右クリック（スマホは長押し）すると、このたぶを保存・となりに出す・名前を変える・ごみ箱に捨てる・閉じる、のメニュー</li>
+      <li>ごみ箱は30こまで。それより古いのは消えちゃうから気をつけてネ。メニューの <i class="ic" data-i="trash"></i> ごみ箱から戻せるダカラ</li>
       <li>たぶは50こまで。字数×行数・縦横・目標は原稿ごとに覚えてるヨ</li>
     </ul>
 
@@ -1164,7 +1171,7 @@ body.simple #helpDlg .simpleNote{display:block}
       <li>「画像で書き出す」（PNG・JPG）：選んだところ（選んでなければ本文ぜんぶ）を、原稿用紙やマス目の画像にできる。用紙・向き・魚尾・色・書体を変えながらプレビューで見られるヨ。入りきらないときは長い1枚になるダカラ</li>
       <li>画像の目印は、txt だと「［画像01／ファイル名／キャプション］」の1行になる。md は画像といっしょに zip。Word は本物の画像が入って、その下に Word の図表番号（画像01／ファイル名／キャプション）がつくヨ</li>
       <li>「全部コピー（本文だけ／メモも入れる）」もメニューにある</li>
-      <li>⚙️ の「数える」で「マスの右はしで折り返したところにも改行を入れる」をオンにすると、ふつうのエディタに字数ぴったりで貼れるダカラ</li>
+      <li>メニューの「書き出す設定」の2つのボタンで、オン・オフを切りかえられる。「メモも書き出す」（.txt・.md・Word にメモも入れる）と「折り返しで改行」（マスの右はしで折り返したところにも改行を入れる。ふつうのエディタに字数ぴったりで貼れるダカラ。Word には入らないヨ）。⚙️ の同じ設定とつながってるヨ</li>
     </ul>
 
     <h4 id="h-save">保存</h4>
@@ -1174,17 +1181,21 @@ body.simple #helpDlg .simpleNote{display:block}
       <li>「まるごと読み込み」で、入れかえるか足すかを選んで戻せるヨ</li>
       <li><kbd>⌘S</kbd>（<kbd>Ctrl+S</kbd>）かたぶの <i class="ic" data-i="device-floppy"></i> で、その原稿1つをファイルに保存。Chrome・Edgeなら1回目に場所を聞いて、2回目からは同じファイルに上書きするヨ（<kbd>⌘⇧S</kbd>で別の名前で保存）。保存したあとに書きかえると、アイコンに点がつくダカラ</li>
       <li><kbd>⌘O</kbd> で保存したファイルを開く。新しいたぶで開くヨ</li>
-      <li>たぶの ✕ は「しまう」。しまったたぶは、たぶの並びの右の箱のボタンか、メニューの「しまったたぶ」から開けるヨ。<kbd>⌘⇧T</kbd>（ブラウザが先に取っちゃうときは <kbd>⌥⇧T</kbd>）で、最後にしまったのを開ける。捨てたいときは、たぶの右クリックの「ごみ箱に捨てる」ダカラ</li>
-      <li>たぶの並びの右の分割ボタン（<kbd>⌘＼</kbd>）で、このたぶを2つに分けられる。横書きは上下、縦書きは左右。上（縦書きは右）はメモ、下（縦書きは左）はいま書いてるところを出す。もう片方をクリックすると、そっちで書けるヨ。仕切りはドラッグで動かせる</li>
-      <li>本文で字を選んで右クリック →「メモに移す」で、メモのいちばん下に移る。メモで選んで「本文に入れる」で、本文のカーソルのところに入るヨ</li>
-      <li>原稿の上で右クリックすると「ここに画像の目印を入れる」が出る。字を選んでるときは、選んだ字の前に入るヨ。ブラウザのメニューは Shift＋右クリック</li>
-      <li>メニューの「QRで渡す」でパラパラ動くQRを出して、ほかの端末の「QRで受け取る」でカメラを向けると、ネットなしで原稿を渡せる。PCのカメラでも読めるヨ。画像は「送らない／ちび／小さめ／記事用」から選べて、本文が先に開いて画像はあとから入る。送らなかった画像は目印だけ届くから、目印をクリックして <i class="ic" data-i="replace"></i> でさしかえてネ</li>
+      <li>⌘S で保存したファイルには、その原稿の「書いた記録」も入るヨ</li>
+    </ul>
+
+    <h4 id="h-hand">ほかの端末に渡す</h4>
+    <ul>
+      <li>メニューの <i class="ic" data-i="qrcode"></i>「QRで渡す」でパラパラ動くQRを出して、ほかの端末の <i class="ic" data-i="camera"></i>「QRで受け取る」でカメラを向けると、ネットなしで原稿を渡せる。PCのカメラでも読めるヨ。読めたら新しいたぶで開く</li>
+      <li>QRの画像は「送らない／ちび／小さめ／記事用」から選べる。本文が先に開いて、画像はあとから入るダカラ。「こまかさ」を「こまかい」にすると時間が半分になるけど、読みにくいときは「ふつう」にしてネ。送る側と受け取る側は、同じ版どうしで使ってネ</li>
+      <li>送らなかった画像は目印だけ届くから、目印をクリックして <i class="ic" data-i="replace"></i> でさしかえてネ</li>
       <li>「ほかの端末に渡す」でコピーして、近くのMac／iPhoneで「ほかの端末から受け取る」を押すと、名前・字数×行数・目標・ルビごと渡せる（ユニバーサルクリップボード）。画像は入らないヨ</li>
     </ul>
 
     <h4 id="h-phone">スマホ</h4>
     <ul>
       <li>文字数は下の帯に出る。書き出しやたぶのことは左上の <i class="ic" data-i="menu-2"></i> メニューにあるヨ</li>
+      <li>下の帯の右上の <i class="ic" data-i="layout-sidebar-right-collapse"></i> で帯をしまえる。しまうと字数だけの細い帯になって、押すとまた出てくるヨ</li>
       <li>画像はメニューの「画像の目印を入れる」から。カメラや写真から選べるダカラ</li>
     </ul>
 
@@ -2677,7 +2688,7 @@ async function restoreImgs(im){
 }
 /* ---------- 使い方 ---------- */
 const helpDlg = $('#helpDlg');
-$('#bHelp').onclick = () => { closeDrawer(); { const keep = ['h-mode','h-count','h-write','h-sel','h-out','h-save','h-phone','h-trouble'], sim = S.uiMode === 'simple'; helpDlg.querySelectorAll('.hb h4').forEach(h => { const off = sim && !keep.includes(h.id); h.hidden = off; let n = h.nextElementSibling; while(n && n.tagName !== 'H4'){ if(n.tagName === 'UL') n.hidden = off; n = n.nextElementSibling; } }); helpDlg.querySelectorAll('.toc a').forEach(a => a.hidden = sim && !keep.includes(a.getAttribute('href').slice(1))); } const hh = $('#helpHint'); if(hh) hh.remove(); try{ localStorage.setItem('mojikazoe-help', '1'); }catch(err){} helpDlg.showModal ? helpDlg.showModal() : helpDlg.setAttribute('open', ''); };
+$('#bHelp').onclick = () => { closeDrawer(); { const keep = ['h-mode','h-count','h-write','h-sel','h-side','h-out','h-save','h-phone','h-trouble'], sim = S.uiMode === 'simple'; helpDlg.querySelectorAll('.hb h4').forEach(h => { const off = sim && !keep.includes(h.id); h.hidden = off; let n = h.nextElementSibling; while(n && n.tagName !== 'H4'){ if(n.tagName === 'UL') n.hidden = off; n = n.nextElementSibling; } }); helpDlg.querySelectorAll('.toc a').forEach(a => a.hidden = sim && !keep.includes(a.getAttribute('href').slice(1))); } const hh = $('#helpHint'); if(hh) hh.remove(); try{ localStorage.setItem('mojikazoe-help', '1'); }catch(err){} helpDlg.showModal ? helpDlg.showModal() : helpDlg.setAttribute('open', ''); };
 $('#helpX').onclick = () => helpDlg.close ? helpDlg.close() : helpDlg.removeAttribute('open');
 helpDlg.addEventListener('click', e => { if(e.target === helpDlg) $('#helpX').click(); const a = e.target.closest('.toc a'); if(a){ e.preventDefault(); const t = helpDlg.querySelector(a.getAttribute('href')); if(t) t.scrollIntoView({behavior:'smooth', block:'start'}); } });
 setTimeout(() => {
