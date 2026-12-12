@@ -341,7 +341,14 @@ main.sideL #bPilHide{margin-left:0;margin-right:auto;transform:scaleX(-1)}
 main.sideL #pTab{order:-1;border-left:0;border-right:1px solid var(--uiline)}
 main.sideL #pTab .ic{transform:scaleX(-1)}
 body.pOff #pTab{display:flex}
-body.pOff aside,body.pOff #stats.side,body.pOff #stats.bottom{display:none!important}
+body.pOff aside,body.pOff #stats.side,body.pOff #stats.bottom,body.pOff #stats.top{display:none!important}
+#stats.top{position:relative;padding-right:44px}
+#stats.top .swaprow{display:flex;position:absolute;right:8px;top:6px;margin:0}
+#stats.top .swaprow>:not(#bPilHide){display:none}
+#stats.top #bPilHide .ic{transform:rotate(-90deg)}
+#pTab.top{order:0;width:auto;height:28px;flex-direction:row;justify-content:center;border:0;border-bottom:1px solid var(--uiline);padding:0 12px}
+#pTab.top b{writing-mode:horizontal-tb}
+#pTab.top .ic{transform:rotate(90deg)}
 @media (max-width:760px){
   #pTab{width:auto;height:30px;flex-direction:row;justify-content:center;border-left:0;border-top:1px solid var(--uiline);padding:0 12px}
   #pTab b{writing-mode:horizontal-tb}
@@ -813,7 +820,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.63</small></h1>
+  <h1>文字かぞえエディタ<small>v0.64</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -1161,7 +1168,7 @@ body.simple #helpDlg .simpleNote{display:block}
       <li>柱のいちばん上の <i class="ic" data-i="arrows-left-right"></i> で、柱を左右入れかえ</li>
       <li>となりの <i class="ic" data-i="palette"></i> で、⚙️ の「見た目」にすぐ飛べる</li>
       <li>柱のいちばん上の右はしの <i class="ic" data-i="layout-sidebar-right-collapse"></i> で、柱をまるごとしまえる。しまうと、画面のはしにいまの字数だけ出る。そこを押すと、また出てくるヨ（<kbd>⌘⇧＼</kbd>でもOK）</li>
-      <li>上の帯に出すこともできる（⚙️ の「紙」→ 文字数などの置き場所）</li>
+      <li>上の帯に出すこともできる（⚙️ の「紙」→ 文字数などの置き場所）。上の帯のときも、右上の <i class="ic" data-i="layout-sidebar-right-collapse"></i> でしまえるヨ</li>
     </ul>
 
     <h4 id="h-out">書き出し・コピー</h4>
@@ -1668,12 +1675,16 @@ function measureCtx(){ if(!mctx) mctx = document.createElement('canvas').getCont
 function placeStats(){
   const st = $('#stats'), side = $('#side');
   const mobile = window.matchMedia && matchMedia('(max-width:760px)').matches;
-  st.classList.remove('side', 'bottom');
+  st.classList.remove('side', 'bottom', 'top');
   $('main').classList.toggle('sideL', S.statsPos === 'left');
   document.body.classList.toggle('pOff', !!S.pilOff);
   if(S.statsPos !== 'top' && !mobile){ if(st.parentNode !== side) side.prepend(st); st.classList.add('side'); }
   else if(S.statsPos !== 'top' && mobile){ if(st.nextSibling !== null || st.parentNode !== document.body) document.body.appendChild(st); st.classList.add('bottom'); }
-  else { if(st.nextElementSibling !== $('main')) document.body.insertBefore(st, $('main')); }
+  else { if(st.nextElementSibling !== $('main')) document.body.insertBefore(st, $('main')); st.classList.add('top'); }
+  const pt = $('#pTab'), top = st.classList.contains('top');
+  pt.classList.toggle('top', top);
+  if(top){ if(pt.nextElementSibling !== $('main')) document.body.insertBefore(pt, $('main')); }
+  else if(pt.parentNode !== $('main')) $('main').insertBefore(pt, $('#side'));
 }
 $('#bSwapSide').onclick = e => {
   e.stopPropagation();
