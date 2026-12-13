@@ -820,7 +820,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.64</small></h1>
+  <h1>文字かぞえエディタ<small>v0.65</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -1721,6 +1721,7 @@ function render(textOverride, opts){
   const ST = typeof textOverride === 'string';
   opts = opts || {};
   const text = ST ? textOverride : ta.value;
+  let vb = null;
   M = memoInfo(text);
   L = layout(text, layoutOpts());
   if(!ST) updateSide(text);
@@ -1741,6 +1742,8 @@ function render(textOverride, opts){
     if(v){ G.W = G.nSheets*g.sw + (G.nSheets - 1)*g.sg + 2*g.m; G.H = g.sh + 2*g.m; }
     else { G.W = g.sw + 2*g.m; G.H = G.nSheets*g.sh + (G.nSheets - 1)*g.sg + 2*g.m; }
     paper.style.width = G.W + 'px'; paper.style.height = G.H + 'px';
+    paper.classList.toggle('vert', v); scroller.classList.toggle('vert', v);
+    if(!ST) vb = viewBox(1);
     paper.style.setProperty('--cs', cs + 'px');
     applyDens(S.gkColor === 'theme' ? null : (GKC[S.gkColor] || GKC.shu));
     const fpx0 = Math.round(cs * (parseFloat(S.charScale) || .74));
@@ -1771,11 +1774,11 @@ function render(textOverride, opts){
       }
       h += '<div class="gno" style="left:'+tx+'px;top:'+(ty + g.th + 6)+'px;width:'+(6*cs)+'px;height:'+cs+'px;justify-content:flex-start;font-size:max(9px,calc(var(--cs)*.32))">'+g.C+'×'+g.R+'</div>';
     }
-    bgL.innerHTML = h;
-    $('#rl').innerHTML = '';
+    setHTML(bgL, h);
+    setHTML($('#rl'), '');
     $('#nhead').classList.remove('show');
-    drawChars(text, v, fpx0);
-    renderRuby();
+    G.fpx = fpx0; drawChars(text, v, fpx0, vb); if(!ST){ VR = vb; if(!vrRaf) vrRaf = requestAnimationFrame(visCheck); }
+    renderRuby(vb);
     if(ST) return;
     placeSpacer();
     if(FB.open) setTimeout(computeFind, 0);
@@ -1793,6 +1796,8 @@ function render(textOverride, opts){
   if(!v){ G.RL = Math.round(cs*1.6); G.RT = G.HD + Math.round(cs*.9); G.RR = 0; G.W = G.RL + (EC()+1)*cs + 6; G.H = G.RT + total*LP + 10; }
   else  { G.RT = G.HD + Math.round(cs*.9); G.RR = Math.round(cs*1.6); G.RL = 0; G.W = 10 + total*LP + G.RR; G.H = G.RT + (EC()+1)*cs + 6; }
   paper.style.width = G.W + 'px'; paper.style.height = G.H + 'px';
+  paper.classList.toggle('vert', v); scroller.classList.toggle('vert', v);
+  if(!ST) vb = viewBox(1);
   paper.style.setProperty('--cs', cs + 'px');
   applyDens(null);
   const fpx = Math.round(cs * (parseFloat(S.charScale) || .74));
@@ -1834,14 +1839,14 @@ function render(textOverride, opts){
     const n = c + 1; if(n !== 1 && n % every) continue;
     rh += (!v ? lab(G.RL + c*cs, G.HD, cs, G.RT - G.HD, n, 'rc') : lab(G.W - G.RR + 2, G.RT + c*cs, G.RR - 2, cs, n, 'rcv')).replace('<span ', '<span data-c="'+c+'" ');
   }
-  $('#rl').innerHTML = rh;
+  setHTML($('#rl'), rh);
   for(let l = BL; l < total; l++){
     const n = l - BL + 1; if(n !== 1 && n % every) continue;
     const ov = l >= BL + ER() ? ' ov' : '';
     h += !v ? lab(0, G.RT + l*LP + G.gap, G.RL - 4, cs, n, 'rl' + ov) : lab(G.W - G.RR - (l+1)*LP, G.HD, cs, G.RT - G.HD, n, 'rlv' + ov);
   }
-  bgL.innerHTML = h;
-  if(BL > 0) bgL.insertAdjacentHTML('beforeend', !v ? lab(0, G.RT + G.gap, G.RL - 4, cs, 'メモ', 'rl memol') : lab(G.W - G.RR - LP, G.HD, cs, G.RT - G.HD, 'メ', 'rlv memol'));
+  if(BL > 0) h += !v ? lab(0, G.RT + G.gap, G.RL - 4, cs, 'メモ', 'rl memol') : lab(G.W - G.RR - LP, G.HD, cs, G.RT - G.HD, 'メ', 'rlv memol');
+  setHTML(bgL, h);
 
   const nh = $('#nhead');
   nh.classList.toggle('show', noteHead);
@@ -1852,8 +1857,8 @@ function render(textOverride, opts){
     else { nh.style.left = '8px'; nh.style.width = (G.W - G.RR - 8) + 'px'; }
   }
 
-  drawChars(text, v, fpx);
-  renderRuby();
+  G.fpx = fpx; drawChars(text, v, fpx, vb); if(!ST){ VR = vb; if(!vrRaf) vrRaf = requestAnimationFrame(visCheck); }
+  renderRuby(vb);
   if(ST) return;
   updateStats(text);
   renderSections(text);
@@ -1869,7 +1874,23 @@ function placeSpacer(){
   if(S.vert){ sp.style.left = (-Math.round(scroller.clientWidth*.8)) + 'px'; sp.style.top = '0px'; }
   else { sp.style.left = '0px'; sp.style.top = (G.H + Math.round(scroller.clientHeight*.8)) + 'px'; }
 }
-function drawChars(text, v, fpx){
+/* 見えてるところだけ描く */
+function setHTML(el, h){ if(el._h !== h || el.childElementCount === 0 && h){ el.innerHTML = h; el._h = h; } }
+let VR = null, vrRaf = 0;
+function viewBox(mul){
+  const sr = scroller.getBoundingClientRect(); if(!sr.width || !sr.height) return null;
+  const pr = paper.getBoundingClientRect(), w = sr.width, h = sr.height;
+  return {x0:sr.left - pr.left - w*mul, x1:sr.right - pr.left + w*mul, y0:sr.top - pr.top - h*mul, y1:sr.bottom - pr.top + h*mul};
+}
+const outBox = (b, x, y, w, h) => b && (x > b.x1 || x + w < b.x0 || y > b.y1 || y + h < b.y0);
+function visCheck(){
+  vrRaf = 0; if(!VR || !L) return;
+  const b = viewBox(.35); if(!b) return;
+  if(b.x0 < VR.x0 || b.x1 > VR.x1 || b.y0 < VR.y0 || b.y1 > VR.y1){ const nb = viewBox(1); drawChars(ta.value, S.vert, G.fpx, nb); VR = nb; renderRuby(nb); }
+}
+scroller.addEventListener('scroll', () => { if(!vrRaf) vrRaf = requestAnimationFrame(visCheck); }, {passive:true});
+window.addEventListener('resize', () => { if(!vrRaf) vrRaf = requestAnimationFrame(visCheck); });
+function drawChars(text, v, fpx, box){
   const ctx = measureCtx(); ctx.font = fpx + 'px ' + paper.style.fontFamily;
   const out = [];
   let atStart = true, head = false, grp = null;
@@ -1886,6 +1907,7 @@ function drawChars(text, v, fpx){
     if(!grp) return;
     const g = grp; grp = null;
     const p = pos(g.line, g.col), span = (g.end - g.col) * cs;
+    if(outBox(box, p[0], p[1], span + cs, span + cs)) return;
     const n = g.n || 1;
     let tf = '';
     if(S.halfFont === 'mono'){
@@ -1920,6 +1942,7 @@ function drawChars(text, v, fpx){
     if(c.kind && !c.lead) continue;
     const txt = c.kind ? c.txt : c.s;
     const p = pos(c.line, c.col);
+    if(box && (p[0] > box.x1 || p[0] + cs*2 < box.x0 || p[1] > box.y1 || p[1] + cs*2 < box.y0)) continue;
     let k = cls(c.line, txt, c.i, c.i + txt.length);
     if(c.kind === 'tcy') k += ' tcy' + (txt.length >= 3 ? ' t3' : '');
     if(c.kind === 'up') k += ' up';
@@ -1950,7 +1973,8 @@ function updateCaret(scroll){
   const cp = caretAt(f), p = pos(cp.line, cp.col);
   if(!S.vert){ caret.style.left = (p[0]-1)+'px'; caret.style.top = (p[1]+cs*.08)+'px'; caret.style.width = '2px'; caret.style.height = (cs*.84)+'px'; }
   else { caret.style.left = (p[0]+cs*.08)+'px'; caret.style.top = (p[1]-1)+'px'; caret.style.width = (cs*.84)+'px'; caret.style.height = '2px'; }
-  caret.classList.remove('blink'); void caret.offsetWidth; caret.classList.add('blink');
+  if(caret.getAnimations && caret.classList.contains('blink')){ caret.getAnimations().forEach(an => { an.currentTime = 0; }); }
+  else { caret.classList.remove('blink'); void caret.offsetWidth; caret.classList.add('blink'); }
   {
     const pitch = G.gk ? G.gk.P : (G.LP || cs);
     const gp = S.imeGap || 'some';
@@ -2298,21 +2322,23 @@ function waveStep(sty, dt){
     for(let gx = 0; gx < W; gx += 24){ x.moveTo(gx + .5, 0); x.lineTo(gx + .5, H); }
     for(let gy = 0; gy < H; gy += 24){ x.moveTo(0, gy + .5); x.lineTo(W, gy + .5); }
     x.stroke();
-    x.strokeStyle = '#4dff95'; x.lineWidth = 3; x.shadowColor = '#4dff95'; x.shadowBlur = 8;
-    x.beginPath();
-    for(let i = 0; i < W; i++){ const k = (WB.pos + i) % W, y = H*.6 - WB.buf[k]*H*.45; i ? x.lineTo(i, y) : x.moveTo(i, y); }
-    x.stroke(); x.shadowBlur = 0;
+    const pa = new Path2D(), sx = -WB.acc;
+    for(let i = 0; i < W; i++){ const k = (WB.pos + i) % W, y = H*.6 - WB.buf[k]*H*.45; i ? pa.lineTo(i + sx, y) : pa.moveTo(i + sx, y); }
+    x.lineJoin = 'round'; x.lineCap = 'round';
+    x.strokeStyle = 'rgba(77,255,149,.16)'; x.lineWidth = 11; x.stroke(pa);
+    x.strokeStyle = 'rgba(77,255,149,.32)'; x.lineWidth = 6; x.stroke(pa);
+    x.strokeStyle = '#4dff95'; x.lineWidth = 3; x.stroke(pa);
     const hh = $('#eHeart'); if(hh) hh.classList.toggle('on', WAVE.beats.length > 0);
   } else {
     x.fillStyle = '#f6f1e3'; x.fillRect(0, 0, W, H);
     x.strokeStyle = '#ddd2b8'; x.lineWidth = 1; x.beginPath();
     for(let gy = 22; gy < H; gy += 22){ x.moveTo(0, gy + .5); x.lineTo(W, gy + .5); }
-    const off = (WB.pos) % 40;
+    const off = (WB.pos + WB.acc) % 40;
     for(let gx = W - off; gx > 0; gx -= 40){ x.moveTo(gx + .5, 0); x.lineTo(gx + .5, H); }
     x.stroke();
     const px = W - 34;
     x.strokeStyle = '#1b1b1b'; x.lineWidth = 2; x.beginPath();
-    for(let i = 0; i < px; i++){ const k = (WB.pos - px + i + W*2) % W, y = H/2 - WB.buf[k]*H*.42; i ? x.lineTo(i, y) : x.moveTo(i, y); }
+    for(let i = 0; i < px; i++){ const k = (WB.pos - px + i + W*2) % W, y = H/2 - WB.buf[k]*H*.42, xx = Math.max(0, i - WB.acc); i ? x.lineTo(xx, y) : x.moveTo(xx, y); }
     x.stroke();
     const yy = H/2 - WB.buf[(WB.pos - 1 + W) % W]*H*.42;
     x.strokeStyle = '#7a6a4f'; x.lineWidth = 3; x.beginPath(); x.moveTo(px, yy); x.lineTo(W, H/2); x.stroke();
@@ -4551,7 +4577,8 @@ function effRubies(){
   for(const a of rubyA){ if(!rubyM.some(m => overlap(m, a))) out.push(a); }
   return out.sort((x, y) => x.s - y.s);
 }
-function renderRuby(){
+function renderRuby(box){
+  if(box === undefined) box = VR;
   const layer = $('#rb');
   if(!L || !S.rubyShow){ layer.innerHTML = ''; return; }
   const gap = G.gk ? G.gk.gap : G.gap, v = S.vert;
@@ -4573,7 +4600,9 @@ function renderRuby(){
       const take = j === segs.length - 1 ? rr.length - used : Math.round(rr.length * sg.n / total);
       const part = rr.slice(used, used + take).join(''); used += take;
       if(!part) return;
-      const p = pos(sg.line, sg.col), span = (sg.end - sg.col) * cs, need = [...part].length * rf;
+      const p = pos(sg.line, sg.col), span = (sg.end - sg.col) * cs;
+      if(outBox(box, p[0] - cs, p[1] - cs, span + cs*3, span + cs*3)) return;
+      const need = [...part].length * rf;
       let st = 'font-size:' + rf.toFixed(1) + 'px;';
       if(need > span + cs*.6) st += (v ? 'transform:scaleY(' : 'transform:scaleX(') + ((span + cs*.6) / need).toFixed(3) + ');';
       else if(need < span){ const ls = Math.min(rf*.6, (span - need) / [...part].length); st += 'letter-spacing:' + ls.toFixed(1) + 'px;' + (v ? 'padding-top:' : 'padding-left:') + (ls/2).toFixed(1) + 'px;'; }
