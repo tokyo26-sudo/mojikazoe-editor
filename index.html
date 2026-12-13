@@ -824,7 +824,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.67</small></h1>
+  <h1>文字かぞえエディタ<small>v0.68</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -1198,7 +1198,7 @@ body.simple #helpDlg .simpleNote{display:block}
 
     <h4 id="h-hand">ほかの端末に渡す</h4>
     <ul>
-      <li>メニューの <i class="ic" data-i="qrcode"></i>「QRで渡す」でパラパラ動くQRを出して、ほかの端末の <i class="ic" data-i="camera"></i>「QRで受け取る」でカメラを向けると、ネットなしで原稿を渡せる。PCのカメラでも読めるヨ。読めたら新しいたぶで開く</li>
+      <li>メニューの <i class="ic" data-i="qrcode"></i>「QRで渡す」でパラパラ動くQRを出して、ほかの端末の <i class="ic" data-i="camera"></i>「QRで受け取る」でカメラを向けると、ネットなしで原稿を渡せる。書いた記録（グラフ）もいっしょに届くヨ。PCのカメラでも読めるヨ。読めたら新しいたぶで開く</li>
       <li>QRの画像は「送らない／ちび／小さめ／記事用」から選べる。本文が先に開いて、画像はあとから入るダカラ。「こまかさ」を「こまかい」にすると時間が半分になるけど、読みにくいときは「ふつう」にしてネ。送る側と受け取る側は、同じ版どうしで使ってネ</li>
       <li>送らなかった画像は目印だけ届くから、目印をクリックして <i class="ic" data-i="replace"></i> でさしかえてネ</li>
       <li>「ほかの端末に渡す」でコピーして、近くのMac／iPhoneで「ほかの端末から受け取る」を押すと、名前・字数×行数・目標・ルビごと渡せる（ユニバーサルクリップボード）。画像は入らないヨ</li>
@@ -3332,7 +3332,8 @@ async function qrImgBytes(id, sz){
   return QRS.ic[key] = {u:new Uint8Array(await bl.arrayBuffer()), w, h, fn:v.fn || ''};
 }
 async function qrBuild(){
-  const d = QRS.doc, pl = await docPayload(d, false, false); delete pl.log;
+  const d = QRS.doc, pl = await docPayload(d, false, false);
+  if(Array.isArray(pl.log) && pl.log.length){ let pm = 0; pl.logD = []; for(const e of pl.log){ pl.logD.push(e[0] - pm, e[1] | 0, e[2] | 0); pm = e[0]; } delete pl.log; }
   const frames = [], info = {};
   if(QRS.isz){
     for(let k = 0; k < QRS.imgs.length; k++){
@@ -3469,6 +3470,7 @@ async function qrrGot(t){
 }
 async function qrrOpenDoc(){
   const obj = JSON.parse(new TextDecoder().decode(QRR.sets.T.bytes));
+  if(Array.isArray(obj.logD)){ obj.log = []; let pm = 0; for(let i = 0; i + 2 < obj.logD.length; i += 3){ pm += obj.logD[i]; obj.log.push([pm, obj.logD[i+1], obj.logD[i+2]]); } delete obj.logD; }
   QRR.doc = obj;
   const d = await openDocData(obj, null); if(!d) return;
   QRR.dId = d.id;
@@ -5085,19 +5087,23 @@ $('#jfile').onchange = e => {
   };
   rd.readAsText(f, 'utf-8');
 };
-const cleanDoc = d => ({id:newId(), name:String(d.name || ''), text:String(d.text || '').replace(/\r\n?/g, '\n'), meta:d.meta || {}, rubyM:Array.isArray(d.rubyM) ? d.rubyM : [], caret:d.caret | 0, paper:d.paper || pickPer(), closed:d.closed});
+let IMPLOG = null;
+const cleanDoc = d => { const nd = cleanDoc0(d); if(IMPLOG && IMPLOG.src && d && IMPLOG.src[d.id]) IMPLOG.out[nd.id] = IMPLOG.src[d.id]; return nd; };
+const cleanDoc0 = d => ({id:newId(), name:String(d.name || ''), text:String(d.text || '').replace(/\r\n?/g, '\n'), meta:d.meta || {}, rubyM:Array.isArray(d.rubyM) ? d.rubyM : [], caret:d.caret | 0, paper:d.paper || pickPer(), closed:d.closed});
 const closeImp = () => { impDlg.close ? impDlg.close() : impDlg.removeAttribute('open'); impData = null; };
 $('#impCancel').onclick = closeImp;
 $('#impReplace').onclick = () => {
   const d = impData; if(!d) return;
   if(!confirm('いまのたぶを全部、読み込んだもので入れかえる？（いまの原稿は消えるヨ。心配なら先にまるごと保存してネ）')) return;
+  IMPLOG = {src:(d.logs && typeof d.logs === 'object') ? d.logs : null, out:{}};
   const docs = d.docs.slice(0, MAXDOC).map(cleanDoc);
   const activeIdx = Math.max(0, d.docs.findIndex(x => x.id === d.active));
   DOCS = {docs: docs.length ? docs : [cleanDoc({})], active:null, trash:(d.trash || []).slice(0, MAXTRASH).map(cleanDoc), shut:(d.shut || []).map(x => Object.assign(cleanDoc(x), {shutAt:x.shutAt}))};
   DOCS.active = DOCS.docs[Math.min(activeIdx, DOCS.docs.length - 1)].id;
   if(d.settings){ const keep = pickPer(); Object.assign(S, d.settings); PER.forEach(k => S[k] = keep[k]); updKin(); applyLook(); }
   restoreImgs(d.imgs);
-  if(d.logs && typeof d.logs === 'object'){ WLOG = d.logs; LOGP.dirty = true; logSave(); }
+  if(IMPLOG.src){ WLOG = IMPLOG.out; LOGP.dirty = true; logSave(); }
+  IMPLOG = null;
   closeImp(); applyDoc(curDoc()); save();
   toast('まるごと入れかえたヨ（たぶ ' + DOCS.docs.length + 'こ）');
 };
@@ -5105,9 +5111,12 @@ $('#impAdd').onclick = () => {
   const d = impData; if(!d) return;
   snapshot();
   const room = MAXDOC - DOCS.docs.length;
+  IMPLOG = {src:(d.logs && typeof d.logs === 'object') ? d.logs : null, out:{}};
   const add = d.docs.slice(0, Math.max(0, room)).map(cleanDoc);
   DOCS.docs.push(...add);
   if(Array.isArray(d.shut)) DOCS.shut = (d.shut.map(x => Object.assign(cleanDoc(x), {shutAt:x.shutAt}))).concat(DOCS.shut || []);
+  if(IMPLOG.src){ Object.assign(WLOG, IMPLOG.out); LOGP.dirty = true; logSave(); }
+  IMPLOG = null;
   restoreImgs(d.imgs);
   closeImp(); renderTabs(); save();
   toast(add.length < d.docs.length ? 'たぶ ' + add.length + 'こ 足したヨ（上限で ' + (d.docs.length - add.length) + 'こ 入らなかった）' : 'たぶ ' + add.length + 'こ 足したヨ');
