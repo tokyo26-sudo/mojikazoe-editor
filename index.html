@@ -110,6 +110,9 @@ main{flex:1;display:flex;min-height:0}
 .limit{background:rgba(200,60,40,.55)}
 .lab{position:absolute;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;color:var(--lab);font-size:max(9px,calc(var(--cs)*.38));font-variant-numeric:tabular-nums}
 .lab.rl{justify-content:flex-end;padding-right:2px}
+.lab.gkln{pointer-events:auto;cursor:pointer}
+.lab.gkln:hover{color:var(--accent)}
+.lab.rlv.gkln{align-items:flex-end;padding-bottom:2px}
 .lab.rcv{justify-content:flex-start;padding-left:3px}
 .lab.ov{color:var(--overink)}
 .c{position:absolute;width:var(--cs);height:var(--cs);display:flex;align-items:center;justify-content:center;white-space:pre}
@@ -432,11 +435,12 @@ main.sideL #stats.side .swaprow{justify-content:flex-start}
 .dtab.on{background:var(--paper);color:var(--uiink);font-weight:bold;box-shadow:0 -2px 0 var(--accent) inset}
 .dtab .tn{overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
 .dtab .tx{border:0;background:transparent;color:inherit;width:18px;height:18px;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;opacity:.55}
-.dtab .tx:hover{background:var(--btnh);opacity:1}
+.dtab .tx>svg,.dtab .ts>svg{width:13px;height:13px;display:block;flex:none;pointer-events:none}
+@media (hover:hover){.dtab .tx:hover{background:var(--btnh);opacity:1}}
 .dtab .tx .ic{width:12px;height:12px}
 .dtab .ts{border:0;background:transparent;color:inherit;width:18px;height:18px;border-radius:4px;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;opacity:.55;position:relative}
 .dtab.on .ts,.dtab:hover .ts,.dtab .ts.dirty{display:inline-flex}
-.dtab .ts:hover{background:var(--btnh);opacity:1}
+@media (hover:hover){.dtab .ts:hover{background:var(--btnh);opacity:1}}
 .dtab .ts .ic{width:13px;height:13px}
 .dtab .ts.dirty{opacity:.9}
 .dtab .ts.dirty::after{content:"";position:absolute;right:0;top:1px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
@@ -820,7 +824,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.65</small></h1>
+  <h1>文字かぞえエディタ<small>v0.67</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -1072,6 +1076,7 @@ body.simple #helpDlg .simpleNote{display:block}
       <li>行数をはみ出した行は色が変わる。止めはしないから安心して書いてネ</li>
       <li>禁則（「。」が行の頭に来ないようにするやつ）は ⚙️ の「組みかた」で選べる。ふだんは前の行にぶら下げ。どの字を禁則にするかも、句読点・音引き・小さいかな…とグループごとにオンオフできるし、「きびしい／ゆるい」で一発切りかえもできるヨ</li>
       <li>「原稿用紙」の線にすると、本物っぽい原稿用紙になるヨ。大きさは140字・200字・400字・自分で決める、から選べる。魚尾のかたちも3つ</li>
+      <li>何マス目・何行目の数字（目盛り）は、⚙️ の「紙」の「目盛りを出す」で出す・出さないを選べる。原稿用紙のときは紙の外がわに出て、行の数字をクリックすると「通し」と「紙ごと」が切りかわるヨ</li>
       <li>罫線（マスやノートの線、原稿用紙の枠）のこさは、⚙️ の「紙」の「罫線のこさ」で うすい／ふつう／こい。画像で書き出すときも同じこさになるヨ</li>
     </ul>
 
@@ -1291,7 +1296,8 @@ body.simple #helpDlg .simpleNote{display:block}
   <div class="row" data-tab="paper"><label for="sTwPos">「行固定」で書いてる行を置く場所</label>
     <select id="sTwPos"><option value="top">いちばん上</option><option value="upper">ちょと上（前の数行が見える）</option><option value="center">まんなか</option></select></div>
   <div class="row nogk" data-tab="paper"><label for="sMemoWL">メモの「W◯ L◯」で字数と行数をあわせる</label><input id="sMemoWL" type="checkbox"></div>
-  <div class="row nogk" data-tab="paper"><label for="sSticky">上の文字数の目盛りを固定する<br><small>（縦書きは右の目盛り）</small></label><input id="sSticky" type="checkbox"></div>
+  <div class="row sok" data-tab="paper"><label for="sRuler">目盛りを出す<br><small>（何マス目・何行目の数字）</small></label><input id="sRuler" type="checkbox"></div>
+  <div class="row sok" data-tab="paper"><label for="sSticky">何マス目の目盛りを、スクロールしても残す<br><small>（横書きは上、縦書きは右）</small></label><input id="sSticky" type="checkbox"></div>
   <div class="row sok" data-tab="paper"><label for="sPaperAlign">紙の置き場所</label>
     <select id="sPaperAlign"><option value="left">左に寄せる</option><option value="center">まんなか</option><option value="right">右に寄せる</option></select></div>
   <div class="row" data-tab="look"><label for="sStatsStyle">文字数の見せかた</label>
@@ -1402,7 +1408,7 @@ body.simple #helpDlg .simpleNote{display:block}
 const KEY = 'mojikazoe-editor';
 const KIN_G = {kuto:'、。，．,.', close:'）)］]｝}」』】〕〉》〙〗’”', chou:'ー', small:'ぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶ', rep:'ゝゞヽヾ々', naka:'・：；:;', bang:'!?！？‼⁇⁈⁉', open:'（(［[｛{「『【〔〈《〘〖‘“'};
 let NO_START = '', NO_END = '';
-const DEF = {sideHidden:false, cols:19, rows:50, kinsoku:'hang', head:'#', genko:false, font:'mincho', size:'auto', vert:false, goal:0, theme:'kinari', grid:true, pair:true, tcy3:'squeeze', lines:'grid', margin:false, wrap:'word', sv:9, gkColor:'shu', order:'asc', halfFont:'fit', rubyLv:'none', rubyFmt:'aozora', rubyGap:false, rubyShow:true, twOn:false, twPos:'upper', memoWL:true, stickyRuler:true, exportMemo:true, imeGap:'some', charScale:'0.74', lineGap:'none', hardWrap:false, statsPos:'right', paperAlign:'center', statsStyle:'meter', lcdColor:'A', pomoFace:'digital', speedWin:'3', pomoWork:25, pomoShort:5, pomoLong:15, pomoEvery:4, split:false, cmp:false, splitOther:'', splitSide:'left', yureSets:[], yureActive:'builtin', scrollLink:true, uiMode:'simple', fullBak:null, gkSize:'20x20', gkCols:20, gkRows:20, gyobi:'std', speedMax:'300', lineDens:'normal', pilOff:false, self:false, ssR:.4, kinG:{kuto:true, close:true, chou:true, small:true, rep:true, naka:true, bang:true, open:true}, kinAddS:'', kinAddE:''};
+const DEF = {sideHidden:false, cols:19, rows:50, kinsoku:'hang', head:'#', genko:false, font:'mincho', size:'auto', vert:false, goal:0, theme:'kinari', grid:true, pair:true, tcy3:'squeeze', lines:'grid', margin:false, wrap:'word', sv:9, gkColor:'shu', order:'asc', halfFont:'fit', rubyLv:'none', rubyFmt:'aozora', rubyGap:false, rubyShow:true, twOn:false, twPos:'upper', memoWL:true, stickyRuler:true, exportMemo:true, imeGap:'some', charScale:'0.74', lineGap:'none', hardWrap:false, statsPos:'right', paperAlign:'center', statsStyle:'meter', lcdColor:'A', pomoFace:'digital', speedWin:'3', pomoWork:25, pomoShort:5, pomoLong:15, pomoEvery:4, split:false, cmp:false, splitOther:'', splitSide:'left', yureSets:[], yureActive:'builtin', scrollLink:true, uiMode:'simple', fullBak:null, gkSize:'20x20', gkCols:20, gkRows:20, gyobi:'std', speedMax:'300', lineDens:'normal', ruler:true, gkLnSheet:false, pilOff:false, self:false, ssR:.4, kinG:{kuto:true, close:true, chou:true, small:true, rep:true, naka:true, bang:true, open:true}, kinAddS:'', kinAddE:''};
 const SYS_MIN = '"BIZ UDPMincho","BIZ UDMincho","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif';
 const SYS_GOT = '"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP",sans-serif';
 /* g: Google Fonts の名前（使うときだけ読み込む） */
@@ -1629,11 +1635,13 @@ function gkGeo(){
   else { g.tw = g.C*cs; g.th = g.R*P + g.B; }
   g.sw = g.tw + 2*g.padX; g.sh = g.th + g.padT + g.padB;
   g.m = 8; g.sg = Math.round(cs*1.2);
+  const ru = S.ruler !== false;
+  g.ox = !S.vert && ru ? Math.round(cs*1.5) : 0; g.oy = ru ? Math.round(cs*1.05) : 0; g.ex = S.vert && ru ? Math.round(cs*1.5) : 0;
   return g;
 }
 const sheetK = sheet => S.order === 'desc' ? G.nSheets - 1 - sheet : sheet;
-function sheetTop(sheet){ const g = G.gk; return S.vert ? g.m : g.m + sheetK(sheet)*(g.sh + g.sg); }
-function sheetLeft(sheet){ const g = G.gk; return S.vert ? g.m + (G.nSheets - 1 - sheetK(sheet))*(g.sw + g.sg) : g.m; }
+function sheetTop(sheet){ const g = G.gk; return (S.vert ? g.m : g.m + sheetK(sheet)*(g.sh + g.sg)) + g.oy; }
+function sheetLeft(sheet){ const g = G.gk; return (S.vert ? g.m + (G.nSheets - 1 - sheetK(sheet))*(g.sw + g.sg) : g.m) + g.ox; }
 function pos(line, col){
   if(G.gk){
     const g = G.gk, sh = Math.floor(line/g.R), li = line % g.R, top = sheetTop(sh);
@@ -1641,7 +1649,7 @@ function pos(line, col){
       const rx = sheetLeft(sh) + g.padX + g.tw;
       return [rx - (li+1)*g.P - (li >= g.H2 ? g.B : 0), top + g.padT + col*cs];
     }
-    return [g.m + g.padX + col*cs, top + g.padT + li*g.P + (li >= g.H2 ? g.B : 0) + g.gap];
+    return [g.m + g.ox + g.padX + col*cs, top + g.padT + li*g.P + (li >= g.H2 ? g.B : 0) + g.gap];
   }
   if(!S.vert) return [G.RL + col*cs, G.RT + line*G.LP + G.gap];
   return [G.W - G.RR - (line+1)*G.LP, G.RT + col*cs];
@@ -1739,8 +1747,8 @@ function render(textOverride, opts){
     G.gk = gkGeo();
     const g = G.gk;
     G.nSheets = Math.max(1, Math.ceil(Math.max(L.used, L.endLine + 1) / g.R));
-    if(v){ G.W = G.nSheets*g.sw + (G.nSheets - 1)*g.sg + 2*g.m; G.H = g.sh + 2*g.m; }
-    else { G.W = g.sw + 2*g.m; G.H = G.nSheets*g.sh + (G.nSheets - 1)*g.sg + 2*g.m; }
+    if(v){ G.W = G.nSheets*g.sw + (G.nSheets - 1)*g.sg + 2*g.m + g.ox + g.ex; G.H = g.sh + 2*g.m + g.oy; }
+    else { G.W = g.sw + 2*g.m + g.ox + g.ex; G.H = G.nSheets*g.sh + (G.nSheets - 1)*g.sg + 2*g.m + g.oy; }
     paper.style.width = G.W + 'px'; paper.style.height = G.H + 'px';
     paper.classList.toggle('vert', v); scroller.classList.toggle('vert', v);
     if(!ST) vb = viewBox(1);
@@ -1774,8 +1782,21 @@ function render(textOverride, opts){
       }
       h += '<div class="gno" style="left:'+tx+'px;top:'+(ty + g.th + 6)+'px;width:'+(6*cs)+'px;height:'+cs+'px;justify-content:flex-start;font-size:max(9px,calc(var(--cs)*.32))">'+g.C+'×'+g.R+'</div>';
     }
-    setHTML(bgL, h);
-    setHTML($('#rl'), '');
+    if(S.ruler !== false){
+      const every = cs >= 22 ? 1 : 5, BLg = L.bodyLine, per = !!S.gkLnSheet, tip = ' title="クリックで 通し／紙ごと を切りかえ"';
+      for(let ln = 0; ln < G.nSheets*g.R; ln++){
+        const n = per ? ln % g.R + 1 : ln - BLg + 1; if(n < 1 || (n !== 1 && n % every)) continue;
+        const p = pos(ln, 0), sh = Math.floor(ln / g.R);
+        h += (!v ? lab(sheetLeft(sh) - g.ox, p[1], g.ox - 4, cs, n, 'rl gkln') : lab(p[0], sheetTop(sh) - g.oy, cs, g.oy - 2, n, 'rlv gkln')).replace('<span ', '<span' + tip + ' ');
+      }
+      let rh = !v ? box(0, g.m - 2, G.W, g.oy + 2, 'rstrip') : box(G.W - g.ex - g.m, 0, g.ex + g.m, G.H, 'rstrip');
+      for(let c = 0; c < g.C; c++){
+        const n = c + 1; if(n !== 1 && n % every) continue;
+        rh += (!v ? lab(sheetLeft(0) + g.padX + c*cs, g.m - 2, cs, g.oy, n, 'rc') : lab(G.W - g.ex - g.m + 2, sheetTop(0) + g.padT + c*cs, g.ex - 2, cs, n, 'rcv')).replace('<span ', '<span data-c="'+c+'" ');
+      }
+      G.rlTop = g.m - 2;
+      setHTML(bgL, h); setHTML($('#rl'), rh);
+    } else { setHTML(bgL, h); setHTML($('#rl'), ''); }
     $('#nhead').classList.remove('show');
     G.fpx = fpx0; drawChars(text, v, fpx0, vb); if(!ST){ VR = vb; if(!vrRaf) vrRaf = requestAnimationFrame(visCheck); }
     renderRuby(vb);
@@ -1839,8 +1860,8 @@ function render(textOverride, opts){
     const n = c + 1; if(n !== 1 && n % every) continue;
     rh += (!v ? lab(G.RL + c*cs, G.HD, cs, G.RT - G.HD, n, 'rc') : lab(G.W - G.RR + 2, G.RT + c*cs, G.RR - 2, cs, n, 'rcv')).replace('<span ', '<span data-c="'+c+'" ');
   }
-  setHTML($('#rl'), rh);
-  for(let l = BL; l < total; l++){
+  setHTML($('#rl'), S.ruler === false ? '' : rh);
+  for(let l = BL; l < (S.ruler === false ? 0 : total); l++){
     const n = l - BL + 1; if(n !== 1 && n % every) continue;
     const ov = l >= BL + ER() ? ' ov' : '';
     h += !v ? lab(0, G.RT + l*LP + G.gap, G.RL - 4, cs, n, 'rl' + ov) : lab(G.W - G.RR - (l+1)*LP, G.HD, cs, G.RT - G.HD, n, 'rlv' + ov);
@@ -5163,6 +5184,14 @@ ta.addEventListener('keydown', e => {
   updateCaret(true);
 });
 
+
+/* 原稿用紙の行番号：クリックで 通し／紙ごと */
+paper.addEventListener('pointerdown', e => {
+  const t = e.target.closest && e.target.closest('.gkln'); if(!t) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  S.gkLnSheet = !S.gkLnSheet; save(); render();
+  toast(S.gkLnSheet ? '行の番号を、紙ごと（1〜' + GR() + '）にしたヨ' : '行の番号を、通しにしたヨ');
+}, true);
 /* ---------- クリック・タップ ---------- */
 function hit(e){
   const r = paper.getBoundingClientRect();
@@ -5170,7 +5199,7 @@ function hit(e){
   let line, colf;
   if(G.gk){
     const g = G.gk;
-    let sv = S.vert ? G.nSheets - 1 - Math.floor((x - g.m + g.sg/2) / (g.sw + g.sg)) : Math.floor((y - g.m + g.sg/2) / (g.sh + g.sg));
+    let sv = S.vert ? G.nSheets - 1 - Math.floor((x - g.m - g.ox + g.sg/2) / (g.sw + g.sg)) : Math.floor((y - g.m - g.oy + g.sg/2) / (g.sh + g.sg));
     sv = Math.max(0, Math.min(G.nSheets - 1, sv));
     const sh = S.order === 'desc' ? G.nSheets - 1 - sv : sv, top = sheetTop(sh);
     let li;
@@ -5183,7 +5212,7 @@ function hit(e){
       let dy = y - top - g.padT;
       if(dy >= g.H2*g.P) dy = Math.max(g.H2*g.P, dy - g.B);
       li = Math.floor(dy / g.P);
-      colf = (x - g.m - g.padX) / cs;
+      colf = (x - g.m - g.ox - g.padX) / cs;
     }
     li = Math.max(0, Math.min(g.R - 1, li));
     return indexAt(sh*g.R + li, Math.max(0, colf));
@@ -5423,7 +5452,7 @@ const SETMAP = [
   ['sCols','cols','num'], ['sRows','rows','num'], ['sKin','kinsoku'], ['sHead','head'], ['sGenko','genko','chk'],
   ['sFont','font'], ['sSize','size'], ['sTheme','theme'], ['sLines','lines'], ['sMargin','margin','chk'],
   ['sWrap','wrap'], ['sGkColor','gkColor'], ['sLineDens','lineDens'], ['sOrder','order'], ['sPair','pair','bool'], ['sTcy3','tcy3'],
-  ['sHalfFont','halfFont'], ['sRubyLv','rubyLv'], ['sRubyFmt','rubyFmt'], ['sRubyGap','lineGap'], ['sCharScale','charScale'], ['sRubyShow','rubyShow','chk'], ['sTwPos','twPos'], ['sMemoWL','memoWL','chk'], ['sSticky','stickyRuler','chk'], ['sExportMemo','exportMemo','chk'], ['sImeGap','imeGap'], ['sPaperAlign','paperAlign'], ['sStatsPos','statsPos'], ['sStatsStyle','statsStyle'], ['sLcdColor','lcdColor'], ['sSpeedWin','speedWin'], ['sSpeedMax','speedMax'], ['sPomoFace','pomoFace'], ['sPomoWork','pomoWork','num'], ['sPomoShort','pomoShort','num'], ['sPomoLong','pomoLong','num'], ['sPomoEvery','pomoEvery','num'], ['sHardWrap','hardWrap','chk'], ['sGkSize','gkSize'], ['sGkCols','gkCols','num'], ['sGyobi','gyobi'], ['sGkRows','gkRows','num']
+  ['sHalfFont','halfFont'], ['sRubyLv','rubyLv'], ['sRubyFmt','rubyFmt'], ['sRubyGap','lineGap'], ['sCharScale','charScale'], ['sRubyShow','rubyShow','chk'], ['sRuler','ruler','chk'], ['sTwPos','twPos'], ['sMemoWL','memoWL','chk'], ['sSticky','stickyRuler','chk'], ['sExportMemo','exportMemo','chk'], ['sImeGap','imeGap'], ['sPaperAlign','paperAlign'], ['sStatsPos','statsPos'], ['sStatsStyle','statsStyle'], ['sLcdColor','lcdColor'], ['sSpeedWin','speedWin'], ['sSpeedMax','speedMax'], ['sPomoFace','pomoFace'], ['sPomoWork','pomoWork','num'], ['sPomoShort','pomoShort','num'], ['sPomoLong','pomoLong','num'], ['sPomoEvery','pomoEvery','num'], ['sHardWrap','hardWrap','chk'], ['sGkSize','gkSize'], ['sGkCols','gkCols','num'], ['sGyobi','gyobi'], ['sGkRows','gkRows','num']
 ];
 function fillSettings(){
   kinUI();
@@ -5612,10 +5641,10 @@ let rlRAF = 0;
 scroller.addEventListener('scroll', () => { if(!rlRAF) rlRAF = requestAnimationFrame(() => { rlRAF = 0; updateRuler(); }); }, {passive:true});
 function updateRuler(){
   const rl = $('#rl');
-  if(!rl || G.gk || S.stickyRuler === false){ if(rl) rl.style.transform = ''; return; }
+  if(!rl || S.stickyRuler === false || S.ruler === false){ if(rl) rl.style.transform = ''; return; }
   const pr = paper.getBoundingClientRect(), sr = scroller.getBoundingClientRect();
   if(!S.vert){
-    const top = pr.top + G.HD;
+    const top = pr.top + (G.gk ? G.rlTop : G.HD);
     rl.style.transform = top < sr.top ? 'translateY(' + (sr.top - top) + 'px)' : '';
   } else {
     const right = pr.left + G.W;
