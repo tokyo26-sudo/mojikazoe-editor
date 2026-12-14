@@ -79,6 +79,7 @@ header{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;padding:6px 10px
 header h1{font-size:15px;margin:0 6px 0 0;white-space:nowrap}
 header h1 small{color:var(--muted);font-weight:normal;margin-left:4px}
 header>.tbtn,header>.modeSw{flex:none}
+#bLines span{display:inline-block;min-width:2em;text-align:center}
 header h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
 header.hs1 h1 small{display:none}
 header.hs2 .modeSw button{font-size:0;gap:0;padding-left:8px;padding-right:8px}
@@ -181,7 +182,7 @@ dialog h2{font-size:16px;margin:0 0 10px}
 #cmenu .cmsep{border:0;border-top:1px solid var(--uiline);margin:3px 6px}
 #cmenu .cmnote{font-size:11px;color:var(--muted);padding:5px 12px 3px;border-top:1px solid var(--uiline);margin-top:3px}
 #cmenu button[hidden]{display:none}
-body.simple #cmenu [data-cmd=img],body.simple #cmenu [data-cmd=tomemo],body.simple #cmenu [data-cmd=tobody],body.simple #cmenu .cmsep{display:none}
+body.simple #cmenu [data-cmd=img]{display:none}
 @media (hover:none){#cmenu .cmnote{display:none}}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(20,20,20,.85);color:#fff;padding:8px 14px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
 #toast.show{opacity:1}
@@ -591,7 +592,7 @@ body:not(.simple) .so{display:none!important}
 body.simple #bDir,body.simple #bTw,body.simple #bImg2,body.simple #bFind,body.simple #bPomo,body.simple #tabs,body.simple #pomoSide,body.simple #pomoMini,body.simple #pomo,body.simple #secbox,body.simple #findbar,body.simple #yure,body.simple #cmenu [data-cmd=ruby],body.simple #cmenu [data-cmd=rcopy],body.simple .fo{display:none!important}
 body.simple #dlg .tab:not([data-t=paper]):not([data-t=look]){display:none}
 body.simple #dlg [data-tab]:not(.sok){display:none!important}
-body.simple .tiles[data-for=sLines] .tile[data-v=genkou],body.simple .tiles[data-for=sStatsPos] .tile[data-v=top]{display:none}
+body.simple .tiles[data-for=sStatsPos] .tile[data-v=top]{display:none}
 #helpDlg .simpleNote{display:none;background:var(--btn);border:1px solid var(--uiline);border-radius:8px;padding:6px 10px;font-size:13px;margin-top:8px}
 body.simple #helpDlg .simpleNote{display:block}
 @media (max-width:480px){ header .modeSw{display:none} }
@@ -798,9 +799,9 @@ body.simple #helpDlg .simpleNote{display:block}
 .rstrip{position:absolute;background:var(--paper)}
 #paper.gk .rstrip,.p2paper.gk .rstrip{background:var(--bg)}
 .lab.cur{color:var(--accent);font-weight:bold}
-.lab.memol{font-size:max(9px,calc(var(--cs)*.3));color:var(--muted)}
+.lab.memol{font-size:max(9px,calc(var(--cs)*.3));color:var(--muted);pointer-events:auto;cursor:help}
 .c.memo{opacity:.5}
-.sepl{position:absolute;border-top:2px dashed var(--accent);opacity:.6}
+.sepl{position:absolute;opacity:.6;pointer-events:auto;cursor:context-menu;background:linear-gradient(to right,var(--accent) 60%,transparent 0) 0 4px/8px 2px repeat-x}
 .sepv{position:absolute;border-left:2px dashed var(--accent);opacity:.6}
 #posst{color:var(--uiink);font-variant-numeric:tabular-nums}
 #bTw.on{background:var(--accent);color:var(--acc-ink,#fff);border-color:var(--accent)}
@@ -830,14 +831,14 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.71</small></h1>
+  <h1>文字かぞえエディタ<small>v0.76</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
   <button class="tbtn so" id="bRedo" title="やり直す（Ctrl+Shift+Z）"><i class="ic" data-i="arrow-forward-up"></i><span>やり直す</span></button>
   <button class="tbtn" id="bDir" title="縦書き・横書きを切り替え"><span class="dirIc"></span><span class="dirTx">横書き</span></button>
   <button class="tbtn" id="bTw" title="書いてる行をいつも同じ場所に"><i class="ic" data-i="focus-centered"></i><span>行固定</span></button>
-  <button class="tbtn" id="bLines" title="罫線を切りかえる（押すたびに 原稿用紙→マス目→ノート罫→点線ノート→なし）"><i class="ic" data-i="ln-grid"></i><span>マス目</span></button>
+  <button class="tbtn" id="bLines" title="罫線を切りかえる（押すたびに 原稿→マス→横罫→点線→なし）"><i class="ic" data-i="ln-grid"></i><span>マス</span></button>
   <button class="tbtn" id="bImg2" title="画像の目印を入れる（ドロップや Ctrl+V でも入るヨ）"><i class="ic" data-i="photo-plus"></i><span>画像</span></button>
   <button class="tbtn" id="bFind" title="検索・置換（Ctrl+F）"><i class="ic" data-i="search"></i><span>検索</span></button>
   <button class="tbtn" id="bPomo" title="ポモドーロたいまー"><i class="ic" data-i="alarm"></i><span id="pomoLbl">たいまー</span></button>
@@ -988,6 +989,9 @@ body.simple #helpDlg .simpleNote{display:block}
   <button data-cmd="img">ここに画像の目印を入れる</button>
   <button data-cmd="tomemo">メモに移す</button>
   <button data-cmd="tobody">本文に入れる</button>
+  <button data-cmd="memoHere">ここから上をメモにする</button>
+  <button data-cmd="memoMove">区切り線をここに動かす</button>
+  <button data-cmd="memoOff">メモの区切りをはずす</button>
   <hr class="cmsep">
   <button data-cmd="copy">コピー <kbd>Ctrl+C</kbd></button>
   <button data-cmd="cut">切り取り <kbd>Ctrl+X</kbd></button>
@@ -1089,10 +1093,11 @@ body.simple #helpDlg .simpleNote{display:block}
 
     <h4 id="h-memo">メモと区切り線</h4>
     <ul>
-      <li>いちばん上に何か書いて、その下の行に <kbd>---</kbd> と書くと、そこから上はメモ。数えないダカラ</li>
+      <li>原稿の上で右クリック →「ここから上をメモにする」で、その行から上がメモになる（区切り線 <kbd>---</kbd> が入る）。メモは字数に入らないダカラ。自分で <kbd>---</kbd> と打ってもいいヨ</li>
+      <li>区切り線は、右クリックの「区切り線をここに動かす」で動かせる。「メモの区切りをはずす」で、メモだった文は本文にもどるヨ</li>
       <li>メモに <kbd>W17 L300</kbd> と書くと、その原稿だけ 17字×300行 になる。依頼の字数をメモしとくと便利ネ</li>
       <li>行の番号は区切り線の下から1行目ダカラ</li>
-      <li>たぶの並びの右の <i class="ic" data-i="separator-horizontal"></i> 分割ボタン（<kbd>⌘＼</kbd>）で、このたぶを2つに分けられる。横書きは上下、縦書きは左右。上（縦書きは右）はメモ、下（縦書きは左）はいま書いてるところを出すから、メモを見ながら書けるヨ。もう片方をクリックすると、そっちで書ける。仕切りはドラッグで動かせるダカラ</li>
+      <li class="fo">たぶの並びの右の <i class="ic" data-i="separator-horizontal"></i> 分割ボタン（<kbd>⌘＼</kbd>）で、このたぶを2つに分けられる。横書きは上下、縦書きは左右。上（縦書きは右）はメモ、下（縦書きは左）はいま書いてるところを出すから、メモを見ながら書けるヨ。もう片方をクリックすると、そっちで書ける。仕切りはドラッグで動かせるダカラ</li>
       <li>本文で字を選んで右クリック →「メモに移す」で、本文から消えてメモのいちばん下に入る（メモがなければ作る）。メモで選んで「本文に入れる」で、本文のカーソルがあったところに入るヨ</li>
     </ul>
 
@@ -1102,7 +1107,7 @@ body.simple #helpDlg .simpleNote{display:block}
       <li>縦書きのときはマウスのホイールで左右に動く。上に回すと左、下に回すと右ダカラ（<kbd>Shift</kbd>を押しながらだと上下）</li>
       <li>紙をつかんで動かすには：<kbd>スペース</kbd>を押しながらドラッグ、ホイールを押しこんでドラッグ、紙の外の灰色のとこをドラッグ。どれでもいいヨ</li>
       <li><i class="ic" data-i="focus-centered"></i> 行固定：書いてる行がいつも同じ高さに来る。タイプライターみたいに書けるヨ。上の帯のボタンのほか、メニューや ⚙️「紙」からもオン・オフできる</li>
-      <li><i class="ic" data-i="ln-grid"></i> 罫線ボタン：押すたびに 原稿用紙 → マス目 → ノート罫 → 点線ノート → なし と切りかわる（シンプルモードは原稿用紙なし）</li>
+      <li><i class="ic" data-i="ln-grid"></i> 罫線ボタン：押すたびに 原稿（原稿用紙）→ マス → 横罫（ノート罫）→ 点線 → なし と切りかわる</li>
     </ul>
 
     <h4 id="h-head">見出し</h4>
@@ -1323,7 +1328,7 @@ body.simple #helpDlg .simpleNote{display:block}
     <select id="sSize"><option value="auto">画面に合わせる</option><option value="xs">極小</option><option value="s">小</option><option value="m">中</option><option value="l">大</option><option value="xl">特大</option></select></div>
   <div class="row" data-tab="look"><label for="sPreset">見た目のプリセット</label>
     <select id="sPreset"><option value="">（えらぶ）</option><option value="genkou">原稿用紙風（字74%・行間なし・マス目）</option><option value="editor">ふつうのエディタ風（字95%・行間ひろめ・線なし）</option></select></div>
-  <div class="row sok" data-tab="look"><label for="sCharScale">字の大きさ（マスに対して）</label>
+  <div class="row sok" data-tab="look"><label for="sCharScale">字と字のすきま（字の大きさ）</label>
     <select id="sCharScale"><option value="0.74">ゆったり（74%）</option><option value="0.85">ふつう（85%）</option><option value="0.95">ぎゅっと（95%）</option><option value="1">ぴったり（100%）</option></select></div>
   <div class="row sok" data-tab="look"><label for="sTheme">色のパターン</label>
     <select id="sTheme">
@@ -1848,7 +1853,7 @@ function render(textOverride, opts){
     if(S.margin) h += box(G.RL - 3, G.HD, 2, G.H - G.HD, 'mg');
     if(total > BL + ER()) h += box(G.RL, G.RT + (BL+ER())*LP, EC()*cs, (total-BL-ER())*LP, 'overbg');
     h += box(G.RL - 3, G.RT + (BL+ER())*LP - 1, EC()*cs + 6, 2, 'limit');
-    if(BL > 0) h += box(G.RL - 3, G.RT + BL*LP - 1, EC()*cs + 6, 0, 'sepl');
+    if(BL > 0) h += box(G.RL - 3, G.RT + BL*LP - 6, EC()*cs + 6, 10, 'sepl').replace('<div ', '<div title="ここから上はメモ（字数に入らない）。右クリックで動かしたり、はずしたりできるヨ" ');
   } else {
     const gx = G.W - G.RR - total*LP;
     if(lines === 'grid'){
@@ -1875,7 +1880,7 @@ function render(textOverride, opts){
     const ov = l >= BL + ER() ? ' ov' : '';
     h += !v ? lab(0, G.RT + l*LP + G.gap, G.RL - 4, cs, n, 'rl' + ov) : lab(G.W - G.RR - (l+1)*LP, G.HD, cs, G.RT - G.HD, n, 'rlv' + ov);
   }
-  if(BL > 0) h += !v ? lab(0, G.RT + G.gap, G.RL - 4, cs, 'メモ', 'rl memol') : lab(G.W - G.RR - LP, G.HD, cs, G.RT - G.HD, 'メ', 'rlv memol');
+  if(BL > 0) h += (!v ? lab(0, G.RT + G.gap, G.RL - 4, cs, 'メモ', 'rl memol') : lab(G.W - G.RR - LP, G.HD, cs, G.RT - G.HD, 'メ', 'rlv memol')).replace('<span ', '<span title="ここから区切り線までがメモ（字数に入らない）" ');
   setHTML(bgL, h);
 
   const nh = $('#nhead');
@@ -2755,7 +2760,7 @@ async function restoreImgs(im){
 }
 /* ---------- 使い方 ---------- */
 const helpDlg = $('#helpDlg');
-$('#bHelp').onclick = () => { closeDrawer(); { const keep = ['h-mode','h-count','h-write','h-sel','h-side','h-out','h-save','h-phone','h-trouble'], sim = S.uiMode === 'simple'; helpDlg.querySelectorAll('.hb h4').forEach(h => { const off = sim && !keep.includes(h.id); h.hidden = off; let n = h.nextElementSibling; while(n && n.tagName !== 'H4'){ if(n.tagName === 'UL') n.hidden = off; n = n.nextElementSibling; } }); helpDlg.querySelectorAll('.toc a').forEach(a => a.hidden = sim && !keep.includes(a.getAttribute('href').slice(1))); } const hh = $('#helpHint'); if(hh) hh.remove(); try{ localStorage.setItem('mojikazoe-help', '1'); }catch(err){} helpDlg.showModal ? helpDlg.showModal() : helpDlg.setAttribute('open', ''); };
+$('#bHelp').onclick = () => { closeDrawer(); { const keep = ['h-mode','h-count','h-write','h-memo','h-sel','h-side','h-out','h-save','h-phone','h-trouble'], sim = S.uiMode === 'simple'; helpDlg.querySelectorAll('.hb h4').forEach(h => { const off = sim && !keep.includes(h.id); h.hidden = off; let n = h.nextElementSibling; while(n && n.tagName !== 'H4'){ if(n.tagName === 'UL') n.hidden = off; n = n.nextElementSibling; } }); helpDlg.querySelectorAll('.toc a').forEach(a => a.hidden = sim && !keep.includes(a.getAttribute('href').slice(1))); } const hh = $('#helpHint'); if(hh) hh.remove(); try{ localStorage.setItem('mojikazoe-help', '1'); }catch(err){} helpDlg.showModal ? helpDlg.showModal() : helpDlg.setAttribute('open', ''); };
 $('#helpX').onclick = () => helpDlg.close ? helpDlg.close() : helpDlg.removeAttribute('open');
 helpDlg.addEventListener('click', e => { if(e.target === helpDlg) $('#helpX').click(); const a = e.target.closest('.toc a'); if(a){ e.preventDefault(); const t = helpDlg.querySelector(a.getAttribute('href')); if(t) t.scrollIntoView({behavior:'smooth', block:'start'}); } });
 setTimeout(() => {
@@ -2833,7 +2838,6 @@ function enterSimple(){
   if(!S.fullBak){
     const b = {};
     for(const k in SIMPLE_FORCE) b[k] = {was:S[k], forced:SIMPLE_FORCE[k]};
-    if(S.lines === 'genkou') b.lines = {was:'genkou', forced:'grid'};
     if(S.statsPos === 'top') b.statsPos = {was:'top', forced:'right'};
     b.docId = DOCS && DOCS.active;
     S.fullBak = b;
@@ -3645,7 +3649,7 @@ const VIS = {
   sRubyGap2:[['none','なし', lineGapThumb(1)],['small','すこし', lineGapThumb(3)],['ruby','ルビぶん', lineGapThumb(5)],['wide','ひろめ', lineGapThumb(8)]],
   sTwPos:[['top','いちばん上', twThumb(6)],['upper','ちょと上', twThumb(11)],['center','まんなか', twThumb(17)]],
   sPreset:[['genkou','原稿用紙風', svgB(gridSvg(4,2,11,'#d6c7ad',8,7) + T(13.5,15.5,'あ',8) + T(24.5,15.5,'い',8) + T(35.5,15.5,'う',8))],['editor','ふつうのエディタ風', svgB(T(30,16,'あいうえお',11) + T(30,32,'かきくけこ',11))]],
-  sCharScale:[['0.74','ゆったり', svgB('<rect x="17" y="6" width="26" height="26" fill="none" stroke="#d6c7ad"/>'+T(30,26,'字',18))],['0.85','ふつう', svgB('<rect x="17" y="6" width="26" height="26" fill="none" stroke="#d6c7ad"/>'+T(30,27,'字',21))],['0.95','ぎゅっと', svgB('<rect x="17" y="6" width="26" height="26" fill="none" stroke="#d6c7ad"/>'+T(30,28,'字',24))]],
+  sCharScale:[['0.74','ゆったり', svgB('<rect x="17" y="6" width="26" height="26" fill="none" stroke="#d6c7ad"/>'+T(30,26,'字',18))],['0.85','ふつう', svgB('<rect x="17" y="6" width="26" height="26" fill="none" stroke="#d6c7ad"/>'+T(30,27,'字',21))],['0.95','ぎゅっと', svgB('<rect x="17" y="6" width="26" height="26" fill="none" stroke="#d6c7ad"/>'+T(30,28,'字',24))],['1','ぴったり', svgB('<rect x="17" y="6" width="26" height="26" fill="none" stroke="#d6c7ad"/>'+T(30,29,'字',26))]],
   sTheme: Object.keys(THEMES).map(k => [k, {kinari:'生成り',jisho:'辞書',genkou:'原稿用紙',aoi:'青罫',yoru:'夜',kokuban:'黒板',cyber:'ネオン',cyberblue:'サイバー青',cybergreen:'サイバー緑',cyberwhite:'サイバー白'}[k], '<span style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;background:'+THEMES[k][0]+';color:'+THEMES[k][1]+';font-size:20px;font-family:serif'+(k.startsWith('cyber') ? ';text-shadow:0 0 5px '+THEMES[k][1] : '')+'">あ</span>']),
   sHalfFont:[['fit','ぴったり伸ばす','<span style="display:block;width:56px;font-family:serif;font-size:12px;letter-spacing:1.6px;text-align:left">Expe</span>'],['mono','等幅','<span style="font-family:Courier New,monospace;font-size:12px">Expe</span>'],['prop','自然な幅','<span style="font-family:serif;font-size:12px">Expe</span>']],
   sImeGap:[['near','すぐそば', svgB('<rect x="8" y="5" width="8" height="8" fill="#d24a2c"/><rect x="10" y="14" width="26" height="18" fill="#fff" stroke="#999"/>')],['some','すこし離す', svgB('<rect x="8" y="3" width="8" height="8" fill="#d24a2c"/><rect x="18" y="18" width="26" height="17" fill="#fff" stroke="#999"/>')],['far','大きく離す', svgB('<rect x="4" y="3" width="8" height="8" fill="#d24a2c"/><rect x="30" y="18" width="26" height="17" fill="#fff" stroke="#999"/>')]],
@@ -4206,6 +4210,25 @@ function scheduleSplit(){ if(!S.split && !SSon()) return renderSplit(); clearTim
 
 
 
+
+/* 右クリックでメモの区切り線を入れる・動かす・はずす */
+let MEMOAT = 0;
+function memoSep(c){
+  focusTA();
+  let at = MEMOAT;
+  const mi = memoInfo(ta.value);
+  if(c !== 'memoHere' && mi.has){
+    const end = mi.bodyStart > mi.sepStart ? mi.bodyStart : ta.value.length;
+    ta.setSelectionRange(mi.sepStart, end); document.execCommand('delete');
+    if(at >= end) at -= end - mi.sepStart; else if(at > mi.sepStart) at = mi.sepStart;
+  }
+  if(c === 'memoOff'){ updateCaret(false); toast('メモの区切りをはずしたヨ。メモだった文は本文になった'); return; }
+  const v = ta.value; at = Math.max(0, Math.min(at, v.length));
+  const ins = (at > 0 && v[at - 1] !== '\n' ? '\n' : '') + '---\n';
+  ta.setSelectionRange(at, at); document.execCommand('insertText', false, ins);
+  const c2 = at + ins.length; ta.setSelectionRange(c2, c2); updateCaret(false);
+  toast(c === 'memoHere' ? 'ここから上をメモにしたヨ（字数に入らない）' : '区切り線を動かしたヨ');
+}
 /* ---------- このたぶを2つに分ける ---------- */
 const SS = {swap:false, editAt:null, bodyCaret:null};
 const SSon = () => !!S.self && S.uiMode !== 'simple';
@@ -5528,20 +5551,20 @@ $('#bTw').onclick = () => {
   save();
 };
 $('#secbox').addEventListener('toggle', e => { const sb = e.currentTarget; if(sb._sync){ sb._sync = false; return; } S.secClosed = !sb.open; save(); });
-const LN_ORDER = ['genkou', 'grid', 'note', 'dot', 'none'], LN_NAME = {genkou:'原稿用紙', grid:'マス目', note:'ノート罫', dot:'点線ノート', none:'なし'};
+const LN_ORDER = ['genkou', 'grid', 'note', 'dot', 'none'], LN_NAME = {genkou:'原稿', grid:'マス', note:'横罫', dot:'点線', none:'なし'}, LN_LONG = {genkou:'原稿用紙', grid:'マス目', note:'ノート罫（横罫）', dot:'点線ノート', none:'罫線なし'};
 function setLinesBtn(){
   const b = $('#bLines'); if(!b) return;
   const v = LN_NAME[S.lines] ? S.lines : 'grid', ic = b.querySelector('.ic'), n = 'ln-' + v;
   if(ic.dataset.i !== n){ ic.dataset.i = n; ic.innerHTML = icon(n); }
-  b.querySelector('span').textContent = v === 'none' ? '罫線なし' : LN_NAME[v];
+  b.querySelector('span').textContent = LN_NAME[v];
 }
 $('#bLines').onclick = () => {
-  const order = S.uiMode === 'simple' ? LN_ORDER.filter(x => x !== 'genkou') : LN_ORDER;
+  const order = LN_ORDER;
   const i = order.indexOf(S.lines);
   S.lines = order[(i + 1) % order.length];
   const sel = $('#sLines'); if(sel) sel.value = S.lines;
   render(); save();
-  toast(S.lines === 'none' ? '罫線なしにしたヨ' : LN_NAME[S.lines] + 'にしたヨ');
+  toast(LN_LONG[S.lines] + 'にしたヨ');
 };
 $('#bSet2').onclick = openSettings;
 $('#bTwMenu').onclick = () => { closeDrawer(); $('#bTw').onclick(); };
@@ -5702,13 +5725,19 @@ paper.addEventListener('contextmenu', e => {
   focusTA();
   const s = ta.selectionStart, en = ta.selectionEnd;
   const b = hit(e);
-  if(s === en || b < s || b > en){ ta.setSelectionRange(b, b); updateCaret(false); }
+  if(s === en || b < s || b > en || (e.target.closest && e.target.closest('.sepl,.memol'))){ ta.setSelectionRange(b, b); updateCaret(false); }
   const hasSel = ta.selectionStart !== ta.selectionEnd;
   cmenu.querySelector('[data-cmd=ruby]').hidden = !hasSel;
   cmenu.querySelector('[data-cmd=rcopy]').hidden = !hasSel;
   { const mi = memoInfo(ta.value), s1 = ta.selectionStart, e1 = ta.selectionEnd;
     cmenu.querySelector('[data-cmd=tomemo]').hidden = !hasSel || (mi.has && s1 < mi.bodyStart);
-    cmenu.querySelector('[data-cmd=tobody]').hidden = !hasSel || !mi.has || e1 > mi.sepStart; }
+    cmenu.querySelector('[data-cmd=tobody]').hidden = !hasSel || !mi.has || e1 > mi.sepStart;
+    const onSep = mi.has && b >= mi.sepStart && b < Math.max(mi.bodyStart, mi.sepStart + 1);
+    const ls = ta.value.lastIndexOf('\n', b - 1) + 1;
+    MEMOAT = ls;
+    cmenu.querySelector('[data-cmd=memoHere]').hidden = hasSel || mi.has;
+    cmenu.querySelector('[data-cmd=memoMove]').hidden = hasSel || !mi.has || onSep || ls === mi.bodyStart;
+    cmenu.querySelector('[data-cmd=memoOff]').hidden = hasSel || !mi.has; }
   showMenuAt(e.clientX, e.clientY);
 });
 
@@ -5769,6 +5798,7 @@ cmenu.addEventListener('click', e => {
   else if(c === 'ruby') rubyFromSelection(parseFloat(cmenu.style.left), parseFloat(cmenu.style.top));
   else if(c === 'rcopy') copyWithRuby();
   else if(c === 'tomemo') moveToMemo();
+  else if(c === 'memoHere' || c === 'memoMove' || c === 'memoOff') memoSep(c);
   else if(c === 'tobody') copyToBody();
   else if(c === 'img'){ IMGAT = [ta.selectionStart, ta.selectionEnd]; $('#ifile').click(); }
   else { focusTA(); ta.select(); updateCaret(false); }
