@@ -530,7 +530,8 @@ main.sideL #stats.side .swaprow{justify-content:flex-start}
 #pomoSide.pf-digital #psPh{color:var(--lon)}
 #pomoSide.pf-digital .psdots i{border-color:var(--lon)}#pomoSide.pf-digital .psdots i.f{background:var(--lon)}
 #pomoSide:not(.pf-digital){background:var(--ui);border-color:var(--uiline)}
-#psK{display:none;width:68px;height:68px}
+#psK{display:none;width:68px;height:68px;transform:none!important}
+#poK{transform:none!important}
 #pomoSide.pf-kitchen #psK{display:block}
 #pomo .pdig{display:none;border-radius:12px;padding:16px 10px;margin:4px auto}
 #pomo.pf-digital .pdig{display:block}
@@ -837,7 +838,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.79</small></h1>
+  <h1>文字かぞえエディタ<small>v0.81</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -2497,13 +2498,30 @@ function lcdTimer(){
   $('#lSessL').textContent = POI.rest ? 'さっきの回' : 'この回';
   $('#lSess').innerHTML = lqH(String(POI.sess), 4);
 }
-function kitchenSVG(left, color){
-  const C = 34, r = 22, ang = Math.min(359.9, left / 1000 / 3600 * 360);
+/* キッチンタイマーの秒針：動いてるあいだ、くるくる回る */
+let ksRaf = 0;
+function kSec(){
+  const gs = document.querySelectorAll('#psK .ksec, #poK .ksec'); if(!gs.length) return;
+  const run = PO.running && (S.pomoFace || 'digital') === 'kitchen';
+  const sec = Math.max(0, (pdur(PO.phase) - poLeft()) / 1000), tr = 'rotate(' + ((sec % 60) * 6).toFixed(2) + ' 34 34)';
+  gs.forEach(g => { g.setAttribute('transform', tr); g.style.opacity = run ? '1' : '.45'; });
+  if(run && !ksRaf) ksRaf = requestAnimationFrame(function loop(){ ksRaf = 0; kSec(); });
+}
+function kFace(el, left, col, big){
+  if(!el.querySelector('.kf')) el.innerHTML = '<g class="kf"></g><g class="ksec"><line x1="34" y1="39" x2="34" y2="6" stroke="#e0483e" stroke-width="1.3" stroke-linecap="round"/><circle cx="34" cy="34" r="2" fill="#e0483e"/></g>';
+  el.querySelector('.kf').innerHTML = kitchenSVG(left, col, big);
+  kSec();
+}
+function kitchenSVG(left, color, big){
+  const C = 34, r = 22, full = pdur(PO.phase), FA = Math.min(359.9, full / 1000 / 3600 * 360), EA = Math.max(0, Math.min(FA, (full - left) / 1000 / 3600 * 360));
+  const wedge = (a, op) => { if(a <= 0.2) return ''; const e = GP(C, C, r, a); return '<path d="M34 34 L34 '+(C - r)+' A'+r+' '+r+' 0 '+(a > 180 ? 1 : 0)+' 1 '+e[0].toFixed(1)+' '+e[1].toFixed(1)+' Z" fill="'+color+'" opacity="'+op+'"/>'; };
   let t = '<circle cx="34" cy="34" r="32" fill="var(--paper,#fff)" stroke="var(--uiline)" stroke-width="1.5"/>';
-  for(let i = 0; i < 12; i++){ const a = i * 30, p0 = GP(C, C, 30, a), p1 = GP(C, C, i % 3 ? 27 : 25, a); t += '<line x1="'+p0[0].toFixed(1)+'" y1="'+p0[1].toFixed(1)+'" x2="'+p1[0].toFixed(1)+'" y2="'+p1[1].toFixed(1)+'" stroke="var(--muted)" stroke-width="'+(i % 3 ? 1 : 1.8)+'"/>'; }
-  if(ang > 0.2){ const e = GP(C, C, r, ang); t += '<path d="M34 34 L34 '+(C - r)+' A'+r+' '+r+' 0 '+(ang > 180 ? 1 : 0)+' 1 '+e[0].toFixed(1)+' '+e[1].toFixed(1)+' Z" fill="'+color+'" opacity=".85"/>'; }
-  const n = GP(C, C, 24, ang);
-  t += '<line x1="34" y1="34" x2="'+n[0].toFixed(1)+'" y2="'+n[1].toFixed(1)+'" stroke="var(--uiink)" stroke-width="2.2" stroke-linecap="round"/><circle cx="34" cy="34" r="3.5" fill="var(--uiink)"/>';
+  for(let i = 0; i < 12; i++){ const a = i * 30, p0 = GP(C, C, 31, a), p1 = GP(C, C, i % 3 ? 28.5 : 27, a); t += '<line x1="'+p0[0].toFixed(1)+'" y1="'+p0[1].toFixed(1)+'" x2="'+p1[0].toFixed(1)+'" y2="'+p1[1].toFixed(1)+'" stroke="var(--muted)" stroke-width="'+(i % 3 ? 1 : 1.8)+'"/>'; }
+  t += wedge(FA, .3) + wedge(EA, .85);
+  const nums = big ? [0,5,10,15,20,25,30,35,40,45,50,55] : [0,15,30,45], fs = big ? 4.2 : 5.5;
+  for(const n of nums){ const q = GP(C, C, big ? 24.5 : 23.5, n * 6); t += '<text x="'+q[0].toFixed(1)+'" y="'+(q[1] + fs*.36).toFixed(1)+'" font-size="'+fs+'" text-anchor="middle" fill="var(--uiink)" opacity=".75" font-family="system-ui,sans-serif">'+n+'</text>'; }
+  const nd = GP(C, C, 24, EA);
+  t += '<line x1="34" y1="34" x2="'+nd[0].toFixed(1)+'" y2="'+nd[1].toFixed(1)+'" stroke="var(--uiink)" stroke-width="2.2" stroke-linecap="round"/><circle cx="34" cy="34" r="3.5" fill="var(--uiink)"/>';
   return t;
 }
 
@@ -3988,7 +4006,9 @@ function poTick(){
     const pf = S.pomoFace || 'digital', lk = lcdKey(), col = rest ? '#3d8a4f' : 'var(--accent)';
     ps.classList.remove('pf-ring','pf-kitchen','pf-digital'); ps.classList.add('pf-' + pf);
     ps.dataset.c = lk; $('#psDigT').textContent = mmss(left);
-    if(pf === 'kitchen') $('#psK').innerHTML = kitchenSVG(left, col);
+    if(pf === 'kitchen'){
+      kFace($('#psK'), left, col, false);
+    }
   }
   POI = active ? {active, rest, time:mmss(left), frac:left / full, ph:PNAME[PO.phase] + (PO.running ? '' : '（とめてる）'), dots:$('#psDots').innerHTML.replace(/<i class="f"><\/i>/g, '●').replace(/<i><\/i>/g, '○'), sess:(sess < 0 ? '-' : '') + numS(Math.abs(sess))} : null;
   lcdTimer();
@@ -4000,7 +4020,7 @@ function poTick(){
     const pf = S.pomoFace || 'digital';
     pane.classList.remove('pf-ring','pf-kitchen','pf-digital'); pane.classList.add('pf-' + pf);
     const pd = $('#poDig'); pd.dataset.c = lcdKey(); pd.classList.toggle('rest', rest); $('#poDigT').textContent = mmss(left);
-    if(pf === 'kitchen') $('#poK').innerHTML = kitchenSVG(left, rest ? '#3d8a4f' : 'var(--accent)');
+    if(pf === 'kitchen') kFace($('#poK'), left, rest ? '#3d8a4f' : 'var(--accent)', true);
     $('#poArc').setAttribute('stroke-dasharray', (left / full * 100).toFixed(2) + ' 100');
     const k = S.pomoEvery, f = PO.done % k === 0 && PO.done && PO.phase === 'long' ? k : PO.done % k;
     $('#poDots').innerHTML = Array.from({length:k}, (_, i) => '<i' + (i < f ? ' class="f"' : '') + '></i>').join('');
