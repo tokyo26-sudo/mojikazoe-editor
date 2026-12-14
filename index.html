@@ -148,10 +148,18 @@ main{flex:1;display:flex;min-height:0}
 .mg{position:absolute;background:var(--margin,#e46a6a);opacity:.8}
 #nhead{position:absolute;display:none;align-items:flex-end;justify-content:flex-end;gap:6px;font-family:system-ui,sans-serif;color:var(--lab);white-space:nowrap;user-select:auto;-webkit-user-select:auto;cursor:default}
 #nhead.show{display:flex}
-#nhead input{border:0;border-bottom:1px solid var(--grid);background:transparent;color:var(--ink);font:inherit;text-align:center;padding:0 2px;outline:none}
-#nhead input:focus{border-bottom-color:var(--accent)}
-#nhead .hno{width:4em}#nhead .hy{width:3.2em}#nhead .hmd{width:2.2em}
-#nhead button{border:1px solid var(--grid);background:transparent;color:var(--lab);border-radius:4px;font:inherit;font-size:.8em;padding:0 6px;cursor:pointer}
+#nhead,.phd{flex-wrap:wrap;align-content:flex-end;row-gap:0}
+.dg{display:inline-flex;align-items:flex-end;gap:2px;white-space:nowrap}
+#pgHeads{position:absolute;left:0;top:0;width:0;height:0;z-index:3}
+.phd{position:absolute;display:flex;align-items:flex-end;justify-content:flex-end;gap:6px;font-family:system-ui,sans-serif;color:var(--lab);white-space:nowrap}
+.phd input::placeholder{color:var(--lab);opacity:.75}
+#hNoSuf,#hNoMode,.phd .suf{color:var(--lab)}
+#hNoMode{font-size:.75em}
+#nhead input,.phd input{border:0;border-bottom:1px solid var(--grid);background:transparent;color:var(--ink);font:inherit;text-align:center;padding:0 2px;outline:none}
+#nhead input:focus,.phd input:focus{border-bottom-color:var(--accent)}
+#nhead .hno,.phd .hno{width:4em}#nhead .hy,.phd .hy{width:3.2em}#nhead .hmd,.phd .hmd{width:2.2em}
+.hbtn{border:0;background:transparent;color:inherit;font:inherit;padding:0 2px;cursor:pointer;border-bottom:1px dotted currentColor;border-radius:0}
+.hbtn:hover{color:var(--accent)}
 .c.hk{background:var(--hkbg,rgba(255,170,0,.32));box-shadow:inset 0 -2px 0 var(--hkline,#e08a00)}
 .c.ov{color:var(--overink)}
 .c.h{color:var(--head);font-weight:bold}
@@ -838,7 +846,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.81</small></h1>
+  <h1>文字かぞえエディタ<small>v0.82</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -967,7 +975,8 @@ body.simple #helpDlg .simpleNote{display:block}
       <div id="twsp" style="width:1px;height:1px;pointer-events:none"></div>
       <span id="caret" class="blink"></span>
       <span id="dropc"></span>
-      <div id="nhead">No.<input class="hno" id="hNo" aria-label="No."> &nbsp;Date<input class="hy" id="hY" inputmode="numeric" aria-label="年">.<input class="hmd" id="hM" inputmode="numeric" aria-label="月">.<input class="hmd" id="hD" inputmode="numeric" aria-label="日"><button type="button" id="hToday">今日</button></div>
+      <div id="pgHeads"></div>
+      <div id="nhead"><button type="button" id="hNoBtn" class="hbtn" title="ページで区切ってるとき、2ページ目からの番号を 同じ→連番→枝番→空欄 で切りかえ">No.</button><input class="hno" id="hNo" aria-label="No."><span id="hNoSuf"></span><span id="hNoMode"></span> &nbsp;<span class="dg"><button type="button" id="hToday" class="hbtn" title="押すと今日の日付（西暦）→和暦→空欄 と切りかわるヨ">Date</button><input class="hy" id="hY" inputmode="numeric" aria-label="年">.<input class="hmd" id="hM" inputmode="numeric" aria-label="月">.<input class="hmd" id="hD" inputmode="numeric" aria-label="日"></span></div>
       <textarea id="ta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="原稿"></textarea>
     </div>
   </div>
@@ -1095,7 +1104,7 @@ body.simple #helpDlg .simpleNote{display:block}
       <li>禁則（「。」が行の頭に来ないようにするやつ）は ⚙️ の「組みかた」で選べる。ふだんは前の行にぶら下げ。どの字を禁則にするかも、句読点・音引き・小さいかな…とグループごとにオンオフできるし、「きびしい／ゆるい」で一発切りかえもできるヨ</li>
       <li>「原稿用紙」の線にすると、本物っぽい原稿用紙になるヨ。大きさは140字・200字・400字・自分で決める、から選べる。魚尾のかたちも3つ</li>
       <li>何マス目・何行目の数字（目盛り）は、⚙️ の「紙」の「目盛りを出す」で出す・出さないを選べる。原稿用紙のときは紙の外がわに出て、行の数字をクリックすると「通し」と「紙ごと」が切りかわるヨ</li>
-      <li>⚙️「紙」の「ページで区切る」をオンにすると、マス目・ノート・点線・なしでも（縦書きは右から左にページがならぶ）、「1ページの行数」ごとに紙が分かれる。ページの下に番号、上に No.・Date が出るヨ。行の数字をクリックすると「通し」と「ページごと」が切りかわる。原稿ごとに覚えるダカラ</li>
+      <li>⚙️「紙」の「ページで区切る」をオンにすると、マス目・ノート・点線・なしでも（縦書きは右から左にページがならぶ）、「1ページの行数」ごとに紙が分かれる。ページの下に番号、上に No.・Date が出るヨ。2ページ目からの No.・Date も書きかえられる。Date は次のページから引きつぐ。「No.」を押すと 同じ番号→連番→枝番→空欄 が切りかわる。数字じゃない字を書いたページは数えないで、数字を書いたページはそこから数えなおすヨ。行の数字をクリックすると「通し」と「ページごと」が切りかわる。原稿ごとに覚えるダカラ</li>
       <li>罫線（マスやノートの線、原稿用紙の枠）のこさは、⚙️ の「紙」の「罫線のこさ」で うすい／ふつう／こい。画像で書き出すときも同じこさになるヨ</li>
     </ul>
 
@@ -1890,7 +1899,6 @@ function render(textOverride, opts){
         const top = P.Y0 + k*P.PP, a = BL + k*P.R, b = Math.min(total, a + P.R);
         h += box(0, top, G.W, P.PH, 'pgs');
         h += lab(0, top + P.PH - P.PB, G.W, P.PB, (k + 1), 'pgno');
-        if(top > 0 && hd) h += lab(G.RL, top, EC()*cs, G.HD - 2, hd, 'pghd');
         segs.push([a, a + P.R]);
       }
     } else segs.push([0, total]);
@@ -1918,7 +1926,6 @@ function render(textOverride, opts){
         const left = G.W - P.X0 - k*P.PP - P.PW, a = BL + k*P.R;
         h += box(left, 0, P.PW, G.H, 'pgs');
         h += lab(left, G.H - P.PB, P.PW, P.PB, (k + 1), 'pgno');
-        if(k > 0 && hd) h += lab(left + 8, 0, P.PW - G.RR - 8, G.HD - 2, hd, 'pghd');
         segs.push([a, a + P.R]);
       }
     } else segs.push([0, total]);
@@ -1959,10 +1966,11 @@ function render(textOverride, opts){
   if(noteHead){
     nh.style.fontSize = Math.max(12, Math.round(cs*.46)) + 'px';
     nh.style.top = '0px'; nh.style.height = (G.HD - 2) + 'px';
-    if(!v){ nh.style.left = G.RL + 'px'; nh.style.width = (EC()*cs) + 'px'; }
+    if(!v){ nh.style.left = G.RL + 'px'; nh.style.width = (EC()*cs) + 'px'; if(G.pgd) nh.style.top = G.pgd.Y0 + 'px'; }
     else if(G.pgd){ const P = G.pgd, left = G.W - P.X0 - P.PW; nh.style.left = (left + 8) + 'px'; nh.style.width = (P.PW - G.RR - 8) + 'px'; }
     else { nh.style.left = '8px'; nh.style.width = (G.W - G.RR - 8) + 'px'; }
   }
+  if(!ST) renderPgHeads(noteHead, cs);
 
   G.fpx = fpx; drawChars(text, v, fpx, vb); if(!ST){ VR = vb; if(!vrRaf) vrRaf = requestAnimationFrame(visCheck); }
   renderRuby(vb);
@@ -4279,7 +4287,7 @@ function renderOther(o){
   } finally {
     const cl = paper.cloneNode(true);
     cl.removeAttribute('id'); cl.classList.remove('focused'); cl.classList.add('p2paper');
-    cl.querySelectorAll('textarea, #caret, #dropc, #hl, #fh, #dh, #twsp, #nhead').forEach(e => e.remove());
+    cl.querySelectorAll('textarea, #caret, #dropc, #hl, #fh, #dh, #twsp, #nhead, #pgHeads').forEach(e => e.remove());
     const r = cl.querySelector('#rl'); if(r){ r.style.transform = ''; r.classList.add('rlc'); }
     cl.dataset.hd = G.HD || 0; cl.dataset.w = G.W; cl.dataset.gk = G.gk ? 1 : 0;
     cl.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
@@ -4935,10 +4943,88 @@ async function copyWithRuby(mode){
 
 /* ---------- ノートの欄 ---------- */
 const META = ['hNo','hY','hM','hD'];
-function getMeta(){ const m = {}; META.forEach(id => m[id] = $('#'+id).value); return m; }
-function setMeta(m){ META.forEach(id => $('#'+id).value = (m && m[id]) || ''); }
-META.forEach(id => $('#'+id).addEventListener('input', scheduleSave));
-$('#hToday').onclick = () => { const d = new Date(); $('#hY').value = d.getFullYear(); $('#hM').value = d.getMonth()+1; $('#hD').value = d.getDate(); scheduleSave(); };
+let PMETA = {noMode:'same', pages:{}};
+function getMeta(){ const m = {}; META.forEach(id => m[id] = $('#'+id).value); m.noMode = PMETA.noMode; m.pages = JSON.parse(JSON.stringify(PMETA.pages)); return m; }
+function setMeta(m){ META.forEach(id => $('#'+id).value = (m && m[id]) || ''); PMETA = {noMode:(m && m.noMode) || 'same', pages:(m && m.pages && typeof m.pages === 'object') ? JSON.parse(JSON.stringify(m.pages)) : {}}; }
+/* 日付：今日（西暦）→今日（和暦）→空欄 */
+function todayYMD(jp){ const d = new Date(), y = d.getFullYear(); return {y:String(jp ? '令和' + (y - 2018) : y), m:String(d.getMonth() + 1), d:String(d.getDate())}; }
+function nextDate(cur){
+  const ad = todayYMD(false), jp = todayYMD(true), eq = (a, b) => a && b && String(a.y) === b.y && String(a.m) === b.m && String(a.d) === b.d;
+  if(eq(cur, ad)) return jp; if(eq(cur, jp)) return {y:'', m:'', d:'', blank:true}; return ad;
+}
+const NO_MODES = ['same', 'seq', 'branch', 'blank'], NO_NAME = {same:'同じ番号', seq:'連番', branch:'枝番', blank:'空欄'};
+const isNum = t => /^\s*[0-9０-９]+\s*$/.test(t || ''), toNum = t => parseInt(String(t).replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)), 10);
+/* ページごとの No.・Date を計算する */
+function pgVals(n){
+  const base = $('#hNo').value, mode = PMETA.noMode || 'same', out = [];
+  let date = {y:$('#hY').value, m:$('#hM').value, d:$('#hD').value}, cnt = isNum(base) ? toNum(base) : 0, br = 1;
+  for(let k = 1; k < n; k++){
+    const o = PMETA.pages[k] || {}, own = o.no != null && o.no !== '';
+    let auto = '';
+    if(own){ if(isNum(o.no)){ cnt = toNum(o.no); br = toNum(o.no); } }
+    else if(mode === 'same') auto = base;
+    else if(mode === 'seq'){ cnt += 1; auto = String(cnt); }
+    else if(mode === 'branch'){ br += 1; auto = (base || '') + '-' + br; }
+    const hasD = o.blank || (o.y || o.m || o.d);
+    if(hasD) date = o.blank ? {y:'', m:'', d:''} : {y:o.y || '', m:o.m || '', d:o.d || ''};
+    out.push({k, auto, own:own ? o.no : '', date:{...date}, ownD:hasD ? {y:o.y || '', m:o.m || '', d:o.d || '', blank:!!o.blank} : null});
+  }
+  return out;
+}
+function pgHeadRect(k, cs){
+  const P = G.pgd;
+  if(!S.vert) return {l:G.RL, t:P.Y0 + k*P.PP, w:EC()*cs, h:G.HD - 2};
+  return {l:G.W - P.X0 - k*P.PP - P.PW + 8, t:0, w:P.PW - G.RR - 8, h:G.HD - 2};
+}
+function renderPgHeads(show, cs){
+  const lay = $('#pgHeads');
+  $('#hNoSuf').textContent = PMETA.noMode === 'branch' ? '-1' : '';
+  $('#hNoMode').textContent = G.pgd && show ? '（' + NO_NAME[PMETA.noMode || 'same'] + '）' : '';
+  if(!G.pgd || !show || G.pgd.n < 2){ if(lay.childElementCount) lay.innerHTML = ''; return; }
+  const vals = pgVals(G.pgd.n), fs = Math.max(12, Math.round(cs*.46));
+  const key = G.pgd.n + '|' + cs + '|' + S.vert + '|' + G.pgd.PP + '|' + G.pgd.Y0 + '|' + G.pgd.X0 + '|' + G.W;
+  if(lay.dataset.key !== key){
+    lay.dataset.key = key;
+    lay.innerHTML = vals.map(v => { const r = pgHeadRect(v.k, cs); return '<div class="phd" data-k="' + v.k + '" style="left:' + r.l + 'px;top:' + r.t + 'px;width:' + r.w + 'px;height:' + r.h + 'px;font-size:' + fs + 'px">'
+      + '<span>No.</span><input class="hno" data-f="no"> &nbsp;<span class="dg"><button type="button" class="hbtn" data-f="date" title="押すと今日の日付（西暦）→和暦→空欄 と切りかわるヨ">Date</button><input class="hy" data-f="y" inputmode="numeric">.<input class="hmd" data-f="m" inputmode="numeric">.<input class="hmd" data-f="d" inputmode="numeric"></span></div>'; }).join('');
+  }
+  updPgHeads(vals);
+}
+function updPgHeads(vals){
+  const lay = $('#pgHeads'); if(!G.pgd) return;
+  vals = vals || pgVals(G.pgd.n);
+  vals.forEach(v => {
+    const el = lay.querySelector('.phd[data-k="' + v.k + '"]'); if(!el) return;
+    const q = f => el.querySelector('[data-f="' + f + '"]'), set = (inp, val, ph) => { if(document.activeElement !== inp) inp.value = val; inp.placeholder = ph; };
+    set(q('no'), v.own, v.auto);
+    const own = v.ownD;
+    ['y', 'm', 'd'].forEach(f => set(q(f), own && !own.blank ? own[f] : '', own ? '' : v.date[f]));
+  });
+}
+$('#pgHeads').addEventListener('input', e => {
+  const el = e.target.closest('.phd'); if(!el) return;
+  const k = +el.dataset.k, f = e.target.dataset.f, o = PMETA.pages[k] || (PMETA.pages[k] = {});
+  if(f === 'no') o.no = e.target.value;
+  else { o[f] = e.target.value; delete o.blank; if(!o.y && !o.m && !o.d){ delete o.y; delete o.m; delete o.d; } }
+  if(!Object.keys(o).some(x => o[x] !== '' && o[x] != null)) delete PMETA.pages[k];
+  updPgHeads(); scheduleSave();
+});
+$('#pgHeads').addEventListener('click', e => {
+  const b = e.target.closest('[data-f="date"]'); if(!b) return;
+  const k = +b.closest('.phd').dataset.k, v = pgVals(G.pgd.n).find(x => x.k === k), o = PMETA.pages[k] || (PMETA.pages[k] = {});
+  const nd = nextDate(v.ownD && !v.ownD.blank ? v.ownD : (v.ownD && v.ownD.blank ? {y:'', m:'', d:''} : v.date));
+  delete o.blank; o.y = nd.y; o.m = nd.m; o.d = nd.d; if(nd.blank){ o.blank = true; o.y = o.m = o.d = ''; }
+  updPgHeads(); scheduleSave();
+  toast(nd.blank ? 'このページの日付を空にしたヨ（次のページも空になる）' : 'このページから ' + nd.y + '.' + nd.m + '.' + nd.d + ' にしたヨ');
+});
+$('#pgHeads').addEventListener('pointerdown', e => e.stopPropagation());
+$('#hNoBtn').onclick = () => {
+  PMETA.noMode = NO_MODES[(NO_MODES.indexOf(PMETA.noMode || 'same') + 1) % NO_MODES.length];
+  scheduleSave(); render();
+  toast('2ページ目からの番号：' + NO_NAME[PMETA.noMode] + (G.pgd ? '' : '（ページで区切ってるときに効くヨ）'));
+};
+META.forEach(id => $('#'+id).addEventListener('input', () => { scheduleSave(); if(G.pgd) updPgHeads(); }));
+$('#hToday').onclick = () => { const nd = nextDate({y:$('#hY').value, m:$('#hM').value, d:$('#hD').value}); $('#hY').value = nd.y; $('#hM').value = nd.m; $('#hD').value = nd.d; scheduleSave(); render(); toast(nd.blank ? '日付を空にしたヨ' : '日付：' + nd.y + '.' + nd.m + '.' + nd.d); };
 
 /* ---------- 保存 ---------- */
 let saveTimer = 0;
@@ -5375,7 +5461,7 @@ function hit(e){
   if(line < 0) line = 0;
   return indexAt(line, Math.max(0, colf));
 }
-const inHead = e => e.target && e.target.closest && e.target.closest('#nhead, .rb');
+const inHead = e => e.target && e.target.closest && e.target.closest('#nhead, .phd, .rb');
 paper.addEventListener('pointerdown', e => {
   twArm = false;
   if(inHead(e)) return;
