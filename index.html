@@ -834,7 +834,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.77</small></h1>
+  <h1>文字かぞえエディタ<small>v0.78</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -1091,7 +1091,7 @@ body.simple #helpDlg .simpleNote{display:block}
       <li>禁則（「。」が行の頭に来ないようにするやつ）は ⚙️ の「組みかた」で選べる。ふだんは前の行にぶら下げ。どの字を禁則にするかも、句読点・音引き・小さいかな…とグループごとにオンオフできるし、「きびしい／ゆるい」で一発切りかえもできるヨ</li>
       <li>「原稿用紙」の線にすると、本物っぽい原稿用紙になるヨ。大きさは140字・200字・400字・自分で決める、から選べる。魚尾のかたちも3つ</li>
       <li>何マス目・何行目の数字（目盛り）は、⚙️ の「紙」の「目盛りを出す」で出す・出さないを選べる。原稿用紙のときは紙の外がわに出て、行の数字をクリックすると「通し」と「紙ごと」が切りかわるヨ</li>
-      <li>⚙️「紙」の「ページで区切る」をオンにすると、横書きのマス目・ノート・点線・なしでも、「1ページの行数」ごとに紙が分かれる。ページの下に番号、上に No.・Date が出るヨ。行の数字をクリックすると「通し」と「ページごと」が切りかわる。原稿ごとに覚えるダカラ</li>
+      <li>⚙️「紙」の「ページで区切る」をオンにすると、マス目・ノート・点線・なしでも（縦書きは右から左にページがならぶ）、「1ページの行数」ごとに紙が分かれる。ページの下に番号、上に No.・Date が出るヨ。行の数字をクリックすると「通し」と「ページごと」が切りかわる。原稿ごとに覚えるダカラ</li>
       <li>罫線（マスやノートの線、原稿用紙の枠）のこさは、⚙️ の「紙」の「罫線のこさ」で うすい／ふつう／こい。画像で書き出すときも同じこさになるヨ</li>
     </ul>
 
@@ -1295,7 +1295,7 @@ body.simple #helpDlg .simpleNote{display:block}
   <div class="row sok" data-tab="paper"><label for="sLines">線のかたち</label>
     <select id="sLines"><option value="grid">マス目</option><option value="note">ノート罫</option><option value="dot">点線ノート</option><option value="genkou">原稿用紙（20×20）</option><option value="none">なし</option></select></div>
   <div class="row sok" data-tab="paper"><label for="sCols">1行の字数</label><span class="numw"><button type="button" data-step="-1" data-for="sCols"><i class="ic" data-i="minus"></i></button><input id="sCols" type="number" min="1" max="200"><button type="button" data-step="1" data-for="sCols"><i class="ic" data-i="plus"></i></button></span></div>
-  <div class="row" data-tab="paper"><label for="sPg">ページで区切る<br><small>（いまは横書きのマス目・ノート・点線・なしのとき。原稿ごとに覚えるヨ）</small></label><input id="sPg" type="checkbox"></div>
+  <div class="row" data-tab="paper"><label for="sPg">ページで区切る<br><small>（マス目・ノート・点線・なしのとき。縦書きは右から左にならぶ。原稿ごとに覚えるヨ）</small></label><input id="sPg" type="checkbox"></div>
   <div class="row" data-tab="paper"><label for="sPgRows">1ページの行数</label><span class="numw"><button type="button" data-step="-1" data-for="sPgRows"><i class="ic" data-i="minus"></i></button><input id="sPgRows" type="number" min="4" max="200"><button type="button" data-step="1" data-for="sPgRows"><i class="ic" data-i="plus"></i></button></span></div>
   <div class="row sok" data-tab="paper"><label for="sRows">行数</label><span class="numw"><button type="button" data-step="-1" data-for="sRows"><i class="ic" data-i="minus"></i></button><input id="sRows" type="number" min="1" max="5000"><button type="button" data-step="1" data-for="sRows"><i class="ic" data-i="plus"></i></button></span></div>
   <div class="row gkonly" data-tab="paper"><label for="sGkSize">原稿用紙の大きさ</label>
@@ -1664,12 +1664,17 @@ function gkGeo(){
 const sheetK = sheet => S.order === 'desc' ? G.nSheets - 1 - sheet : sheet;
 function sheetTop(sheet){ const g = G.gk; return (S.vert ? g.m : g.m + sheetK(sheet)*(g.sh + g.sg)) + g.oy; }
 function sheetLeft(sheet){ const g = G.gk; return (S.vert ? g.m + (G.nSheets - 1 - sheetK(sheet))*(g.sw + g.sg) : g.m) + g.ox; }
-const pgOn = () => !!S.pg && !S.vert && !isGK() && S.uiMode !== 'simple';
+const pgOn = () => !!S.pg && !isGK() && S.uiMode !== 'simple';
 const PGR = () => Math.max(4, Math.min(200, parseInt(S.pg && S.pgRows, 10) || 20));
 function lineY(l){
   const P = G.pgd; if(!P || l < P.BL) return G.RT + l*G.LP;
   const r = l - P.BL, k = Math.floor(r / P.R);
   return P.Y0 + k*P.PP + G.RT + (r % P.R)*G.LP;
+}
+function lineX(l){
+  const P = G.pgd; if(!P || l < P.BL) return G.W - G.RR - (l+1)*G.LP;
+  const r = l - P.BL, k = Math.floor(r / P.R);
+  return G.W - P.X0 - k*P.PP - G.RR - (r % P.R + 1)*G.LP;
 }
 function pos(line, col){
   if(G.gk){
@@ -1681,7 +1686,7 @@ function pos(line, col){
     return [g.m + g.ox + g.padX + col*cs, top + g.padT + li*g.P + (li >= g.H2 ? g.B : 0) + g.gap];
   }
   if(!S.vert) return [G.RL + col*cs, lineY(line) + G.gap];
-  return [G.W - G.RR - (line+1)*G.LP, G.RT + col*cs];
+  return [lineX(line), G.RT + col*cs];
 }
 function cellSize(){
   if(S.size !== 'auto') return SIZES[S.size] || 28;
@@ -1852,7 +1857,14 @@ function render(textOverride, opts){
       G.H = Y0 + n*(PH + GAP) - GAP;
     }
   }
-  else  { G.RT = G.HD + Math.round(cs*.9); G.RR = Math.round(cs*1.6); G.RL = 0; G.W = 10 + total*LP + G.RR; G.H = G.RT + (EC()+1)*cs + 6; }
+  else  { G.RT = G.HD + Math.round(cs*.9); G.RR = Math.round(cs*1.6); G.RL = 0; G.W = 10 + total*LP + G.RR; G.H = G.RT + (EC()+1)*cs + 6;
+    if(pgOn()){
+      const R = PGR(), PB = Math.round(cs*1.3), GAP = Math.round(cs*.9), PW = G.RR + R*LP + 10, n = Math.max(1, Math.ceil((total - BL) / R));
+      const MW = BL > 0 ? G.RR + BL*LP + 12 : 0, X0 = BL > 0 ? MW + GAP : 0;
+      G.pgd = {R, PB, GAP, PW, PP:PW + GAP, X0, MW, BL, n, v:true};
+      G.H += PB; G.W = X0 + n*(PW + GAP) - GAP;
+    }
+  }
   paper.style.width = G.W + 'px'; paper.style.height = G.H + 'px';
   paper.classList.toggle('vert', v); scroller.classList.toggle('vert', v); paper.classList.toggle('pgd', !!G.pgd);
   if(!ST) vb = viewBox(1);
@@ -1894,17 +1906,33 @@ function render(textOverride, opts){
     if(BL + ER() < total || !P) h += box(G.RL - 3, lineY(BL+ER()) - 1, EC()*cs + 6, 2, 'limit');
     if(BL > 0) h += box(G.RL - 3, G.RT + BL*LP - 6, EC()*cs + 6, 10, 'sepl').replace('<div ', '<div title="ここから上はメモ（字数に入らない）。右クリックで動かしたり、はずしたりできるヨ" ');
   } else {
-    const gx = G.W - G.RR - total*LP;
-    if(lines === 'grid'){
-      if(!G.gap) h += box(gx, G.RT, total*cs, EC()*cs, 'grid');
-      else for(let l = 0; l < total; l++) h += box(G.W - G.RR - (l+1)*LP, G.RT, cs, EC()*cs, 'gcol');
-    } else if(lines !== 'none'){
-      const k = 'nl v' + (lines === 'dot' ? ' dot' : ''), y0 = G.RT - Math.round(cs*.3), hl = EC()*cs + Math.round(cs*.9);
-      for(let l = 0; l <= total; l++) h += box(G.W - G.RR - l*LP, y0, 0, hl, k);
+    const P = G.pgd, segs = [];
+    if(P){
+      if(BL > 0){ segs.push([0, BL]); h += box(G.W - P.MW, 0, P.MW, G.H, 'pgs'); }
+      const hd = noteHead ? 'No. ' + esc($('#hNo').value || '') + '　　Date ' + esc([$('#hY').value, $('#hM').value, $('#hD').value].filter(Boolean).join('.')) : '';
+      for(let k = 0; k < P.n; k++){
+        const left = G.W - P.X0 - k*P.PP - P.PW, a = BL + k*P.R;
+        h += box(left, 0, P.PW, G.H, 'pgs');
+        h += lab(left, G.H - P.PB, P.PW, P.PB, (k + 1), 'pgno');
+        if(k > 0 && hd) h += lab(left + 8, 0, P.PW - G.RR - 8, G.HD - 2, hd, 'pghd');
+        segs.push([a, a + P.R]);
+      }
+    } else segs.push([0, total]);
+    const y0 = G.RT - Math.round(cs*.3), hl = EC()*cs + Math.round(cs*.9);
+    for(const [a, b] of segs){
+      const xr = lineX(a) + LP;
+      if(lines === 'grid'){
+        if(!G.gap) h += box(lineX(b - 1), G.RT, (b - a)*LP, EC()*cs, 'grid');
+        else for(let l = a; l < b; l++) h += box(lineX(l), G.RT, cs, EC()*cs, 'gcol');
+      } else if(lines !== 'none'){
+        const k = 'nl v' + (lines === 'dot' ? ' dot' : '');
+        for(let l = a; l <= b; l++) h += box(xr - (l - a)*LP, y0, 0, hl, k);
+      }
+      if(S.margin) h += box(lineX(b - 1), G.RT - 3, (b - a)*LP, 2, 'mg');
+      const oa = Math.max(a, BL + ER()), ob = Math.min(b, total);
+      if(ob > oa) h += box(lineX(ob - 1), G.RT, (ob - oa)*LP, EC()*cs, 'overbg');
     }
-    if(S.margin) h += box(0, G.RT - 3, G.W, 2, 'mg');
-    if(total > BL + ER()) h += box(gx, G.RT, (total-BL-ER())*LP, EC()*cs, 'overbg');
-    h += box(G.W - G.RR - (BL+ER())*LP - 1, G.RT - 3, 2, EC()*cs + 6, 'limit');
+    if(BL + ER() > 0 && (BL + ER() < total || !P)) h += box(lineX(BL + ER() - 1) - 1, G.RT - 3, 2, EC()*cs + 6, 'limit');
     if(BL > 0) h += box(G.W - G.RR - BL*LP, G.RT - 3, 0, EC()*cs + 6, 'sepv');
   }
   const every = cs >= 22 ? 1 : 5;
@@ -1917,7 +1945,7 @@ function render(textOverride, opts){
   for(let l = BL; l < (S.ruler === false ? 0 : total); l++){
     const n = G.pgd && S.gkLnSheet ? (l - BL) % G.pgd.R + 1 : l - BL + 1; if(n !== 1 && n % every) continue;
     const ov = l >= BL + ER() ? ' ov' : '';
-    h += !v ? lab(0, lineY(l) + G.gap, G.RL - 4, cs, n, 'rl' + ov + (G.pgd ? ' gkln' : '')).replace('<span ', G.pgd ? '<span title="クリックで 通し／ページごと を切りかえ" ' : '<span ') : lab(G.W - G.RR - (l+1)*LP, G.HD, cs, G.RT - G.HD, n, 'rlv' + ov);
+    h += (!v ? lab(0, lineY(l) + G.gap, G.RL - 4, cs, n, 'rl' + ov + (G.pgd ? ' gkln' : '')) : lab(lineX(l), G.HD, cs, G.RT - G.HD, n, 'rlv' + ov + (G.pgd ? ' gkln' : ''))).replace('<span ', G.pgd ? '<span title="クリックで 通し／ページごと を切りかえ" ' : '<span ');
   }
   if(BL > 0) h += (!v ? lab(0, G.RT + G.gap, G.RL - 4, cs, 'メモ', 'rl memol') : lab(G.W - G.RR - LP, G.HD, cs, G.RT - G.HD, 'メ', 'rlv memol')).replace('<span ', '<span title="ここから区切り線までがメモ（字数に入らない）" ');
   setHTML(bgL, h);
@@ -1928,6 +1956,7 @@ function render(textOverride, opts){
     nh.style.fontSize = Math.max(12, Math.round(cs*.46)) + 'px';
     nh.style.top = '0px'; nh.style.height = (G.HD - 2) + 'px';
     if(!v){ nh.style.left = G.RL + 'px'; nh.style.width = (EC()*cs) + 'px'; }
+    else if(G.pgd){ const P = G.pgd, left = G.W - P.X0 - P.PW; nh.style.left = (left + 8) + 'px'; nh.style.width = (P.PW - G.RR - 8) + 'px'; }
     else { nh.style.left = '8px'; nh.style.width = (G.W - G.RR - 8) + 'px'; }
   }
 
@@ -5315,6 +5344,10 @@ function hit(e){
     line = P.BL + k*P.R + li; colf = (x - G.RL) / cs;
   }
   else if(!S.vert){ line = Math.floor((y - G.RT) / G.LP); colf = (x - G.RL) / cs; }
+  else if(G.pgd && x <= G.W - G.pgd.X0){
+    const P = G.pgd, k = Math.max(0, Math.floor((G.W - P.X0 - x) / P.PP)), dx = G.W - P.X0 - k*P.PP - G.RR - x;
+    line = P.BL + k*P.R + Math.max(0, Math.min(P.R - 1, Math.floor(dx / G.LP))); colf = (y - G.RT) / cs;
+  }
   else { line = Math.floor((G.W - G.RR - x) / G.LP); colf = (y - G.RT) / cs; }
   if(line < 0) line = 0;
   return indexAt(line, Math.max(0, colf));
