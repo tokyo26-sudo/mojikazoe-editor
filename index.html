@@ -846,7 +846,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.82</small></h1>
+  <h1>文字かぞえエディタ<small>v0.83</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -976,7 +976,7 @@ body.simple #helpDlg .simpleNote{display:block}
       <span id="caret" class="blink"></span>
       <span id="dropc"></span>
       <div id="pgHeads"></div>
-      <div id="nhead"><button type="button" id="hNoBtn" class="hbtn" title="ページで区切ってるとき、2ページ目からの番号を 同じ→連番→枝番→空欄 で切りかえ">No.</button><input class="hno" id="hNo" aria-label="No."><span id="hNoSuf"></span><span id="hNoMode"></span> &nbsp;<span class="dg"><button type="button" id="hToday" class="hbtn" title="押すと今日の日付（西暦）→和暦→空欄 と切りかわるヨ">Date</button><input class="hy" id="hY" inputmode="numeric" aria-label="年">.<input class="hmd" id="hM" inputmode="numeric" aria-label="月">.<input class="hmd" id="hD" inputmode="numeric" aria-label="日"></span></div>
+      <div id="nhead">No.<input class="hno" id="hNo" aria-label="No."> &nbsp;<span class="dg"><button type="button" id="hToday" class="hbtn" title="押すと今日の日付（西暦）→和暦→空欄 と切りかわるヨ">Date</button><input class="hy" id="hY" inputmode="numeric" aria-label="年">.<input class="hmd" id="hM" inputmode="numeric" aria-label="月">.<input class="hmd" id="hD" inputmode="numeric" aria-label="日"></span></div>
       <textarea id="ta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="原稿"></textarea>
     </div>
   </div>
@@ -1104,7 +1104,7 @@ body.simple #helpDlg .simpleNote{display:block}
       <li>禁則（「。」が行の頭に来ないようにするやつ）は ⚙️ の「組みかた」で選べる。ふだんは前の行にぶら下げ。どの字を禁則にするかも、句読点・音引き・小さいかな…とグループごとにオンオフできるし、「きびしい／ゆるい」で一発切りかえもできるヨ</li>
       <li>「原稿用紙」の線にすると、本物っぽい原稿用紙になるヨ。大きさは140字・200字・400字・自分で決める、から選べる。魚尾のかたちも3つ</li>
       <li>何マス目・何行目の数字（目盛り）は、⚙️ の「紙」の「目盛りを出す」で出す・出さないを選べる。原稿用紙のときは紙の外がわに出て、行の数字をクリックすると「通し」と「紙ごと」が切りかわるヨ</li>
-      <li>⚙️「紙」の「ページで区切る」をオンにすると、マス目・ノート・点線・なしでも（縦書きは右から左にページがならぶ）、「1ページの行数」ごとに紙が分かれる。ページの下に番号、上に No.・Date が出るヨ。2ページ目からの No.・Date も書きかえられる。Date は次のページから引きつぐ。「No.」を押すと 同じ番号→連番→枝番→空欄 が切りかわる。数字じゃない字を書いたページは数えないで、数字を書いたページはそこから数えなおすヨ。行の数字をクリックすると「通し」と「ページごと」が切りかわる。原稿ごとに覚えるダカラ</li>
+      <li>⚙️「紙」の「ページで区切る」をオンにすると、マス目・ノート・点線・なしでも（縦書きは右から左にページがならぶ）、「1ページの行数」ごとに紙が分かれる。ページの下に番号、上に No.・Date が出るヨ。2ページ目からの No.・Date も書きかえられる。Date は次のページから引きつぐ。No. は次のページから続きの番号が自動で入る。数字を書きかえたらそこから数えなおし、数字じゃない字を書いたページは数えないヨ。行の数字をクリックすると「通し」と「ページごと」が切りかわる。原稿ごとに覚えるダカラ</li>
       <li>罫線（マスやノートの線、原稿用紙の枠）のこさは、⚙️ の「紙」の「罫線のこさ」で うすい／ふつう／こい。画像で書き出すときも同じこさになるヨ</li>
     </ul>
 
@@ -4956,15 +4956,13 @@ const NO_MODES = ['same', 'seq', 'branch', 'blank'], NO_NAME = {same:'同じ番�
 const isNum = t => /^\s*[0-9０-９]+\s*$/.test(t || ''), toNum = t => parseInt(String(t).replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)), 10);
 /* ページごとの No.・Date を計算する */
 function pgVals(n){
-  const base = $('#hNo').value, mode = PMETA.noMode || 'same', out = [];
-  let date = {y:$('#hY').value, m:$('#hM').value, d:$('#hD').value}, cnt = isNum(base) ? toNum(base) : 0, br = 1;
+  const base = $('#hNo').value, out = [];
+  let date = {y:$('#hY').value, m:$('#hM').value, d:$('#hD').value}, cnt = isNum(base) ? toNum(base) : (base ? 0 : null);
   for(let k = 1; k < n; k++){
     const o = PMETA.pages[k] || {}, own = o.no != null && o.no !== '';
     let auto = '';
-    if(own){ if(isNum(o.no)){ cnt = toNum(o.no); br = toNum(o.no); } }
-    else if(mode === 'same') auto = base;
-    else if(mode === 'seq'){ cnt += 1; auto = String(cnt); }
-    else if(mode === 'branch'){ br += 1; auto = (base || '') + '-' + br; }
+    if(own){ if(isNum(o.no)) cnt = toNum(o.no); }
+    else if(cnt != null){ cnt += 1; auto = String(cnt); }
     const hasD = o.blank || (o.y || o.m || o.d);
     if(hasD) date = o.blank ? {y:'', m:'', d:''} : {y:o.y || '', m:o.m || '', d:o.d || ''};
     out.push({k, auto, own:own ? o.no : '', date:{...date}, ownD:hasD ? {y:o.y || '', m:o.m || '', d:o.d || '', blank:!!o.blank} : null});
@@ -4978,8 +4976,6 @@ function pgHeadRect(k, cs){
 }
 function renderPgHeads(show, cs){
   const lay = $('#pgHeads');
-  $('#hNoSuf').textContent = PMETA.noMode === 'branch' ? '-1' : '';
-  $('#hNoMode').textContent = G.pgd && show ? '（' + NO_NAME[PMETA.noMode || 'same'] + '）' : '';
   if(!G.pgd || !show || G.pgd.n < 2){ if(lay.childElementCount) lay.innerHTML = ''; return; }
   const vals = pgVals(G.pgd.n), fs = Math.max(12, Math.round(cs*.46));
   const key = G.pgd.n + '|' + cs + '|' + S.vert + '|' + G.pgd.PP + '|' + G.pgd.Y0 + '|' + G.pgd.X0 + '|' + G.W;
@@ -5018,11 +5014,7 @@ $('#pgHeads').addEventListener('click', e => {
   toast(nd.blank ? 'このページの日付を空にしたヨ（次のページも空になる）' : 'このページから ' + nd.y + '.' + nd.m + '.' + nd.d + ' にしたヨ');
 });
 $('#pgHeads').addEventListener('pointerdown', e => e.stopPropagation());
-$('#hNoBtn').onclick = () => {
-  PMETA.noMode = NO_MODES[(NO_MODES.indexOf(PMETA.noMode || 'same') + 1) % NO_MODES.length];
-  scheduleSave(); render();
-  toast('2ページ目からの番号：' + NO_NAME[PMETA.noMode] + (G.pgd ? '' : '（ページで区切ってるときに効くヨ）'));
-};
+
 META.forEach(id => $('#'+id).addEventListener('input', () => { scheduleSave(); if(G.pgd) updPgHeads(); }));
 $('#hToday').onclick = () => { const nd = nextDate({y:$('#hY').value, m:$('#hM').value, d:$('#hD').value}); $('#hY').value = nd.y; $('#hM').value = nd.m; $('#hD').value = nd.d; scheduleSave(); render(); toast(nd.blank ? '日付を空にしたヨ' : '日付：' + nd.y + '.' + nd.m + '.' + nd.d); };
 
