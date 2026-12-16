@@ -123,6 +123,12 @@ main{flex:1;display:flex;min-height:0}
 .lab.rcv{justify-content:flex-start;padding-left:3px}
 .lab.ov{color:var(--overink)}
 .c{position:absolute;width:var(--cs);height:var(--cs);display:flex;align-items:center;justify-content:center;white-space:pre}
+.mk{position:absolute;display:flex;align-items:center;justify-content:center;color:var(--lab);opacity:.6;font-family:system-ui,sans-serif;font-size:.55em;pointer-events:none;line-height:1}
+.mkv{transform:rotate(90deg)}
+.c.url{opacity:.38}
+#urlBtn{position:fixed;z-index:70;display:none;align-items:center;gap:4px;border:1px solid var(--uiline);background:var(--btn);color:var(--uiink);border-radius:14px;padding:4px 10px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+#urlBtn.show{display:inline-flex}
+#urlBtn .ic{width:15px;height:15px}
 .vert .c{writing-mode:vertical-rl;text-orientation:mixed}
 .vert .c.up{text-orientation:upright}
 .vert .c.tcy{writing-mode:horizontal-tb;letter-spacing:-.02em}
@@ -148,7 +154,23 @@ main{flex:1;display:flex;min-height:0}
 .mg{position:absolute;background:var(--margin,#e46a6a);opacity:.8}
 #nhead{position:absolute;display:none;align-items:flex-end;justify-content:flex-end;gap:6px;font-family:system-ui,sans-serif;color:var(--lab);white-space:nowrap;user-select:auto;-webkit-user-select:auto;cursor:default}
 #nhead.show{display:flex}
-#nhead,.phd{flex-wrap:wrap;align-content:flex-end;row-gap:0}
+#nhead,.phd{flex-wrap:nowrap}
+.hin{display:inline-flex;align-items:flex-end;gap:6px;flex:none;white-space:nowrap}
+.lab2 .ln,.nar .lab2 .lw{display:none}.nar .lab2 .ln{display:inline}
+.hfold{display:none;border:1px solid var(--grid);background:var(--paper);color:var(--lab);font:inherit;border-radius:6px;padding:0 6px;cursor:pointer;line-height:1.5}
+.fold .hfold{display:inline-block}.fold .hin{display:none}
+.fold.open .hin{display:inline-flex;position:absolute;right:0;bottom:0;background:var(--paper);box-shadow:0 2px 10px rgba(0,0,0,.25);border-radius:6px;padding:4px 8px;z-index:6}
+.fold.open .hfold{visibility:hidden}
+.dg .sp::before{content:'.'}.dg.kj .sp::before{content:'・'}
+.vhd{position:absolute;writing-mode:vertical-rl;text-orientation:upright;font-family:system-ui,sans-serif;color:var(--lab);display:flex;align-items:center;gap:.35em;cursor:pointer;line-height:1;white-space:nowrap;overflow:visible}
+.vhd .vv{color:var(--ink)}.vhd .vv.ph{color:var(--lab);opacity:.75}
+.vhd .tcu{text-combine-upright:all;-webkit-text-combine:horizontal}
+.vhd:hover{color:var(--accent)}
+#hpop{position:absolute;z-index:7;background:var(--paper);box-shadow:0 2px 12px rgba(0,0,0,.3);border-radius:8px;padding:6px 8px;display:flex;align-items:flex-end;gap:6px;font-family:system-ui,sans-serif;color:var(--lab);white-space:nowrap;font-size:15px}
+#hpop input{border:0;border-bottom:1px solid var(--grid);background:transparent;color:var(--ink);font:inherit;text-align:center;padding:0 2px;outline:none}
+#hpop input:focus{border-bottom-color:var(--accent)}
+#hpop .hno{width:3em}#hpop .hy{width:4.2em}#hpop .hmd{width:2.4em}
+#hpop .hx{border:0;background:transparent;color:var(--lab);font:inherit;cursor:pointer;padding:0 2px}
 .dg{display:inline-flex;align-items:flex-end;gap:2px;white-space:nowrap}
 #pgHeads{position:absolute;left:0;top:0;width:0;height:0;z-index:3}
 .phd{position:absolute;display:flex;align-items:flex-end;justify-content:flex-end;gap:6px;font-family:system-ui,sans-serif;color:var(--lab);white-space:nowrap}
@@ -157,7 +179,7 @@ main{flex:1;display:flex;min-height:0}
 #hNoMode{font-size:.75em}
 #nhead input,.phd input{border:0;border-bottom:1px solid var(--grid);background:transparent;color:var(--ink);font:inherit;text-align:center;padding:0 2px;outline:none}
 #nhead input:focus,.phd input:focus{border-bottom-color:var(--accent)}
-#nhead .hno,.phd .hno{width:4em}#nhead .hy,.phd .hy{width:3.2em}#nhead .hmd,.phd .hmd{width:2.2em}
+#nhead .hno,.phd .hno{width:2.6em}#nhead .hy,.phd .hy{width:3.2em}#nhead .hmd,.phd .hmd{width:2.2em}
 .hbtn{border:0;background:transparent;color:inherit;font:inherit;padding:0 2px;cursor:pointer;border-bottom:1px dotted currentColor;border-radius:0}
 .hbtn:hover{color:var(--accent)}
 .c.hk{background:var(--hkbg,rgba(255,170,0,.32));box-shadow:inset 0 -2px 0 var(--hkline,#e08a00)}
@@ -452,6 +474,16 @@ main.sideL #stats.side .swaprow{justify-content:flex-start}
 [data-theme^="cyber"] .parc{filter:drop-shadow(0 0 4px var(--accent))}
 #tabs{display:flex;align-items:flex-end;gap:4px;padding:5px 8px 0;background:var(--ui2);border-bottom:1px solid var(--uiline);overflow:hidden}
 #tablist{display:flex;gap:3px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:thin}
+#vtabGrip,#vtabs{display:none}
+body.vtabMode #vtabGrip{display:flex;position:fixed;left:0;top:46%;width:15px;height:62px;z-index:58;align-items:center;justify-content:center;border:1px solid var(--uiline);border-left:0;border-radius:0 10px 10px 0;background:var(--ui2);color:var(--muted);font-size:11px;padding:0;box-shadow:1px 1px 5px rgba(0,0,0,.15);cursor:pointer}
+body.vtabMode #vtabs{display:block;position:fixed;left:0;z-index:59;background:var(--ui2);border:1px solid var(--uiline);border-left:0;border-radius:0 10px 10px 0;box-shadow:2px 2px 12px rgba(0,0,0,.25);padding:6px 4px 6px 0;transform:translateX(-110%);transition:transform .18s ease;overflow-y:auto}
+body.vtabMode #vtabs.open{transform:none}
+body.vtabMode #vtabs.open + #vtabGrip,body.vtabMode #vtabGrip.hide{visibility:hidden}
+#vtabs #tablist{flex-direction:column;overflow:visible;gap:5px;flex:none}
+#vtabs .dtab{writing-mode:vertical-rl;max-width:none;min-width:0;width:34px;max-height:11em;min-height:4.5em;padding:8px 4px;border:1px solid var(--uiline);border-left:0;border-radius:0 8px 8px 0;font-size:13px;align-items:center}
+#vtabs .dtab.on{box-shadow:inset 3px 0 0 var(--accent)}
+#vtabs .dtab .tn{min-height:0}
+#vtabs .dtab input{writing-mode:horizontal-tb;width:110px}
 .dtab{display:flex;align-items:center;gap:4px;max-width:190px;min-width:70px;padding:5px 6px 5px 10px;border:1px solid var(--uiline);border-bottom:0;border-radius:8px 8px 0 0;background:var(--btn);color:var(--muted);font-size:12px;cursor:pointer;white-space:nowrap;flex:none;user-select:none}
 .dtab.on{background:var(--paper);color:var(--uiink);font-weight:bold;box-shadow:0 -2px 0 var(--accent) inset}
 .dtab .tn{overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
@@ -604,7 +636,7 @@ main.sideL #stats.side .swaprow{justify-content:flex-start}
 .modeSw.wide{display:flex;margin:4px 0 8px}
 .modeSw.wide button{flex:1;padding:8px}
 body:not(.simple) .so{display:none!important}
-body.simple #bDir,body.simple #bTw,body.simple #bImg2,body.simple #bFind,body.simple #bPomo,body.simple #tabs,body.simple #pomoSide,body.simple #pomoMini,body.simple #pomo,body.simple #secbox,body.simple #findbar,body.simple #yure,body.simple #cmenu [data-cmd=ruby],body.simple #cmenu [data-cmd=rcopy],body.simple .fo{display:none!important}
+body.simple #bDir,body.simple #bTw,body.simple #bImg2,body.simple #bFind,body.simple #bPomo,body.simple #bUndo2,body.simple #bRedo2,body.simple #tabYure,body.simple #tabSplit,body.simple #tabCmp,body.simple #pomoSide,body.simple #pomoMini,body.simple #pomo,body.simple #secbox,body.simple #findbar,body.simple #yure,body.simple #cmenu [data-cmd=ruby],body.simple #cmenu [data-cmd=rcopy],body.simple .fo{display:none!important}
 body.simple #dlg .tab:not([data-t=paper]):not([data-t=look]){display:none}
 body.simple #dlg [data-tab]:not(.sok){display:none!important}
 body.simple .tiles[data-for=sStatsPos] .tile[data-v=top]{display:none}
@@ -846,7 +878,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.83</small></h1>
+  <h1>文字かぞえエディタ<small>v0.86</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -976,7 +1008,7 @@ body.simple #helpDlg .simpleNote{display:block}
       <span id="caret" class="blink"></span>
       <span id="dropc"></span>
       <div id="pgHeads"></div>
-      <div id="nhead">No.<input class="hno" id="hNo" aria-label="No."> &nbsp;<span class="dg"><button type="button" id="hToday" class="hbtn" title="押すと今日の日付（西暦）→和暦→空欄 と切りかわるヨ">Date</button><input class="hy" id="hY" inputmode="numeric" aria-label="年">.<input class="hmd" id="hM" inputmode="numeric" aria-label="月">.<input class="hmd" id="hD" inputmode="numeric" aria-label="日"></span></div>
+      <div id="nhead"><span class="hin"><span class="lab2"><span class="lw">No.</span><span class="ln">№</span></span><input class="hno" id="hNo" aria-label="No."><span class="dg"><button type="button" id="hToday" class="hbtn lab2" title="押すと 今日（西暦）→和暦→漢数字→和暦の漢数字→空欄 と切りかわるヨ"><span class="lw">Date</span><span class="ln">D</span></button><input class="hy" id="hY" inputmode="numeric" aria-label="年"><span class="sp"></span><input class="hmd" id="hM" inputmode="numeric" aria-label="月"><span class="sp"></span><input class="hmd" id="hD" inputmode="numeric" aria-label="日"></span></span><button type="button" class="hfold" title="タップで広げる">№ ▸</button></div>
       <textarea id="ta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="原稿"></textarea>
     </div>
   </div>
@@ -1002,6 +1034,7 @@ body.simple #helpDlg .simpleNote{display:block}
 </main>
 
 <div id="cmenu">
+  <button data-cmd="openurl"><i class="ic" data-i="external-link"></i><span>リンクを開く</span><small>別のたぶで</small></button>
   <button data-cmd="img"><i class="ic" data-i="photo-plus"></i><span>ここに画像の目印を入れる</span></button>
   <button data-cmd="tomemo"><i class="ic" data-i="arrow-bar-to-up"></i><span>選んだ字をメモに移す</span></button>
   <button data-cmd="tobody"><i class="ic" data-i="arrow-bar-to-down"></i><span>選んだ字を本文に入れる</span></button>
@@ -1017,7 +1050,9 @@ body.simple #helpDlg .simpleNote{display:block}
   <button data-cmd="rcopy"><i class="ic" data-i="clipboard-text"></i><span>ルビつきでコピー</span></button>
   <div class="cmnote">Shift＋右クリックで、ブラウザのメニュー</div>
 </div>
+<div id="vtabs" aria-label="たぶ"></div><button type="button" id="vtabGrip" title="たぶを出す" aria-label="たぶを出す">▸</button>
 <div id="toast"></div>
+<button type="button" id="urlBtn"><i class="ic" data-i="external-link"></i>リンクを開く</button>
 <dialog id="qrDlg">
   <div class="qrh"><b><i class="ic" data-i="qrcode"></i> QRで渡す</b><span id="qrName"></span><button class="btn sm" id="qrX" aria-label="閉じる">✕</button></div>
   <div id="qrWarn" hidden><p id="qrWarnTx"></p><div class="qrbtns"><button class="btn" id="qrWarnNo">やめる</button><button class="btn on" id="qrWarnGo">それでも送る</button></div></div>
@@ -1105,6 +1140,14 @@ body.simple #helpDlg .simpleNote{display:block}
       <li>「原稿用紙」の線にすると、本物っぽい原稿用紙になるヨ。大きさは140字・200字・400字・自分で決める、から選べる。魚尾のかたちも3つ</li>
       <li>何マス目・何行目の数字（目盛り）は、⚙️ の「紙」の「目盛りを出す」で出す・出さないを選べる。原稿用紙のときは紙の外がわに出て、行の数字をクリックすると「通し」と「紙ごと」が切りかわるヨ</li>
       <li>⚙️「紙」の「ページで区切る」をオンにすると、マス目・ノート・点線・なしでも（縦書きは右から左にページがならぶ）、「1ページの行数」ごとに紙が分かれる。ページの下に番号、上に No.・Date が出るヨ。2ページ目からの No.・Date も書きかえられる。Date は次のページから引きつぐ。No. は次のページから続きの番号が自動で入る。数字を書きかえたらそこから数えなおし、数字じゃない字を書いたページは数えないヨ。行の数字をクリックすると「通し」と「ページごと」が切りかわる。原稿ごとに覚えるダカラ</li>
+      <li>ノート・点線の No.・Date：Date を押すたびに 今日（西暦）→ 和暦 → 漢数字（二〇二六・十二・十七）→ 和暦の漢数字（令和八・十二・十七）→ 空欄 と切りかわる。No. に「十二」みたいな漢数字を書くと、次のページからも十三、十四…と漢数字で続くヨ</li>
+      <li>はばがせまいときは、No. が「№」、Date が「D」になって、それでも入らなければ字が小さくなる。もっとせまいと「№ ▸」にしまわれるから、タップで広げてネ</li>
+      <li>縦書きのときは、No.・Date はページの右はし（目盛りのとなり）に縦に出る。タップすると横書きの入力欄が出るヨ</li>
+      <li>⚙️「数える」の「URLは字数に数えない」をオンにすると、http:// か https:// で始まるURLは字数に入らなくて、うすく出るヨ。URLは ⌘（Windows は Ctrl）＋クリックか、右クリック →「リンクを開く」で別のたぶに開く。すまほは、URLにカーソルを置くと「リンクを開く」ボタンが出るダカラ</li>
+      <li>行固定は、原稿のいちばん後ろで書き足してるときだけ効く。前のほうを直してるときは画面が動かないヨ。いちばん後ろに戻って1字打つと、また決まった場所にもどる</li>
+      <li>すまほでは、たぶは左はしのつまみ（▸）を押すと縦に出てくるヨ。シンプルモードでも、たぶの切りかえ・＋・しまう が使えるダカラ</li>
+      <li>字のないマスをクリック（すまほはタップ）すると、そこまで改行と空白が自動で入って、そこから書けるヨ。8マス目からでも、下の空いてるところからでもOK。自動で入れた空白は字数に入らない。なにも書かないで別のところに行ったら、入れた改行・空白は消えるダカラ</li>
+      <li>⚙️「見た目」の「改行マーク ↵・空白マーク ␣ を出す」で、改行と空白に印が出る。縦書きでは向きを回して出すヨ</li>
       <li>罫線（マスやノートの線、原稿用紙の枠）のこさは、⚙️ の「紙」の「罫線のこさ」で うすい／ふつう／こい。画像で書き出すときも同じこさになるヨ</li>
     </ul>
 
@@ -1417,6 +1460,8 @@ body.simple #helpDlg .simpleNote{display:block}
       <option value="・">・（行頭が ・ の行）</option>
       <option value="none">なし</option>
     </select></div>
+  <div class="row" data-tab="look"><label for="sMarks">改行マーク ↵・空白マーク ␣ を出す<br><small>（自分で入れた空白も、自動で入れた空白も同じマーク）</small></label><input id="sMarks" type="checkbox"></div>
+  <div class="row" data-tab="count"><label for="sUrlNo">URL（http:// か https:// で始まるもの）は字数に数えない<br><small>（URLの字はうすく出るヨ）</small></label><input id="sUrlNo" type="checkbox"></div>
   <div class="row" data-tab="count"><label for="sGenko">原稿用紙（400字）換算を出す</label><input id="sGenko" type="checkbox"></div>
   <div class="row" data-tab="pomo"><label for="sLcdColor2">液晶の色<br><small>（見た目タブの「液晶の色」と同じ）</small></label>
     <select id="sLcdColor2"><option value="auto">テーマに合わせる</option><option value="A">液晶</option><option value="B">赤LED</option><option value="C">モダン</option><option value="D">細め</option></select></div>
@@ -1441,7 +1486,7 @@ body.simple #helpDlg .simpleNote{display:block}
 const KEY = 'mojikazoe-editor';
 const KIN_G = {kuto:'、。，．,.', close:'）)］]｝}」』】〕〉》〙〗’”', chou:'ー', small:'ぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶ', rep:'ゝゞヽヾ々', naka:'・：；:;', bang:'!?！？‼⁇⁈⁉', open:'（(［[｛{「『【〔〈《〘〖‘“'};
 let NO_START = '', NO_END = '';
-const DEF = {sideHidden:false, cols:19, rows:50, kinsoku:'hang', head:'#', genko:false, font:'mincho', size:'auto', vert:false, goal:0, theme:'kinari', grid:true, pair:true, tcy3:'squeeze', lines:'grid', margin:false, wrap:'word', sv:9, gkColor:'shu', order:'asc', halfFont:'fit', rubyLv:'none', rubyFmt:'aozora', rubyGap:false, rubyShow:true, twOn:false, twPos:'upper', memoWL:true, stickyRuler:true, exportMemo:true, imeGap:'some', charScale:'0.74', lineGap:'none', hardWrap:false, statsPos:'right', paperAlign:'center', statsStyle:'meter', lcdColor:'A', pomoFace:'digital', speedWin:'3', pomoWork:25, pomoShort:5, pomoLong:15, pomoEvery:4, split:false, cmp:false, splitOther:'', splitSide:'left', yureSets:[], yureActive:'builtin', scrollLink:true, uiMode:'simple', fullBak:null, gkSize:'20x20', gkCols:20, gkRows:20, gyobi:'std', speedMax:'300', lineDens:'normal', pg:false, pgRows:20, ruler:true, gkLnSheet:false, pilOff:false, self:false, ssR:.4, kinG:{kuto:true, close:true, chou:true, small:true, rep:true, naka:true, bang:true, open:true}, kinAddS:'', kinAddE:''};
+const DEF = {sideHidden:false, cols:19, rows:50, kinsoku:'hang', head:'#', genko:false, font:'mincho', size:'auto', vert:false, goal:0, theme:'kinari', grid:true, pair:true, tcy3:'squeeze', lines:'grid', margin:false, wrap:'word', sv:9, gkColor:'shu', order:'asc', halfFont:'fit', rubyLv:'none', rubyFmt:'aozora', rubyGap:false, rubyShow:true, twOn:false, twPos:'upper', memoWL:true, stickyRuler:true, exportMemo:true, imeGap:'some', charScale:'0.74', lineGap:'none', hardWrap:false, marks:false, urlNo:false, statsPos:'right', paperAlign:'center', statsStyle:'meter', lcdColor:'A', pomoFace:'digital', speedWin:'3', pomoWork:25, pomoShort:5, pomoLong:15, pomoEvery:4, split:false, cmp:false, splitOther:'', splitSide:'left', yureSets:[], yureActive:'builtin', scrollLink:true, uiMode:'simple', fullBak:null, gkSize:'20x20', gkCols:20, gkRows:20, gyobi:'std', speedMax:'300', lineDens:'normal', pg:false, pgRows:20, ruler:true, gkLnSheet:false, pilOff:false, self:false, ssR:.4, kinG:{kuto:true, close:true, chou:true, small:true, rep:true, naka:true, bang:true, open:true}, kinAddS:'', kinAddE:''};
 const SYS_MIN = '"BIZ UDPMincho","BIZ UDMincho","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif';
 const SYS_GOT = '"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP",sans-serif';
 /* g: Google Fonts の名前（使うときだけ読み込む） */
@@ -1493,8 +1538,10 @@ function isHalf(s){ for(const ch of s){ const c = ch.codePointAt(0); if(!((c >= 
 function isAscii(s){ return s.length === 1 && s.charCodeAt(0) >= 0x20 && s.charCodeAt(0) <= 0x7E; }
 const isHK = s => /[｡-ﾟ]/.test(s);
 const isDigit = s => s.length === 1 && s >= '0' && s <= '9';
-function weight(s){ return isNL(s) ? 0 : (isHalf(s) ? 0.5 : 1); }
-function countChars(t){ let n = 0; if(t.indexOf('\uE100') >= 0) t = t.replace(/\uE100([^\uE101\n]*)\uE101/g, (m, inner) => inner.split('|').slice(3).join('|')); for(const g of graphemes(t)) n += weight(g.s); return n; }
+const AUTOSP = '\u2001';
+function weight(s){ return isNL(s) || s === AUTOSP ? 0 : (isHalf(s) ? 0.5 : 1); }
+const URL_RE = /https?:\/\/[!-~]+/g;
+function countChars(t){ let n = 0; if(S.urlNo && t.indexOf('http') >= 0) t = t.replace(URL_RE, ''); if(t.indexOf('\uE100') >= 0) t = t.replace(/\uE100([^\uE101\n]*)\uE101/g, (m, inner) => inner.split('|').slice(3).join('|')); for(const g of graphemes(t)) n += weight(g.s); return n; }
 function fmt(n){ return n.toLocaleString(undefined, {maximumFractionDigits:1}); }
 
 /* ---------- 組版（マス目への割り付け） ---------- */
@@ -1857,12 +1904,13 @@ function render(textOverride, opts){
     updateCaret(document.activeElement === ta);
     return;
   }
-  G.HD = noteHead ? Math.round(cs*1.5) : 0;
+  G.HD = noteHead && !v ? Math.round(cs*1.5) : 0;
+  G.HV = noteHead && v ? Math.max(24, Math.round(cs*1.05)) : 0;
   G.gap = Math.round(cs * ({none:0, small:.25, ruby:.45, wide:.7}[S.lineGap] || 0));
   G.LP = cs + G.gap;
   const LP = G.LP;
   G.pgd = null;
-  if(!v){ G.RL = Math.round(cs*1.6); G.RT = G.HD + Math.round(cs*.9); G.RR = 0; G.W = G.RL + (EC()+1)*cs + 6; G.H = G.RT + total*LP + 10;
+  if(!v){ G.RL = Math.round(cs*1.6); G.RT = G.HD + Math.round(cs*.9); G.RR = 0; G.RRr = 0; G.W = G.RL + (EC()+1)*cs + 6; G.H = G.RT + total*LP + 10;
     if(pgOn()){
       const R = PGR(), PB = Math.round(cs*1.3), GAP = Math.round(cs*.9), PH = G.RT + R*LP + PB, n = Math.max(1, Math.ceil((total - BL) / R));
       const Y0 = BL > 0 ? G.RT + BL*LP + 12 + GAP : 0;
@@ -1870,7 +1918,7 @@ function render(textOverride, opts){
       G.H = Y0 + n*(PH + GAP) - GAP;
     }
   }
-  else  { G.RT = G.HD + Math.round(cs*.9); G.RR = Math.round(cs*1.6); G.RL = 0; G.W = 10 + total*LP + G.RR; G.H = G.RT + (EC()+1)*cs + 6;
+  else  { G.RT = G.HD + Math.round(cs*.9); G.RRr = Math.round(cs*1.6); G.RR = G.RRr + G.HV; G.RL = 0; G.W = 10 + total*LP + G.RR; G.H = G.RT + (EC()+1)*cs + 6;
     if(pgOn()){
       const R = PGR(), PB = Math.round(cs*1.3), GAP = Math.round(cs*.9), PW = G.RR + R*LP + 10, n = Math.max(1, Math.ceil((total - BL) / R));
       const MW = BL > 0 ? G.RR + BL*LP + 12 : 0, X0 = BL > 0 ? MW + GAP : 0;
@@ -1947,10 +1995,10 @@ function render(textOverride, opts){
     if(BL > 0) h += box(G.W - G.RR - BL*LP, G.RT - 3, 0, EC()*cs + 6, 'sepv');
   }
   const every = cs >= 22 ? 1 : 5;
-  let rh = !v ? box(0, G.HD, G.W, G.RT - G.HD, 'rstrip') : box(G.W - G.RR, 0, G.RR, G.H, 'rstrip');
+  let rh = !v ? box(0, G.HD, G.W, G.RT - G.HD, 'rstrip') : box(G.W - G.RRr, 0, G.RRr, G.H, 'rstrip');
   for(let c = 0; c < EC(); c++){
     const n = c + 1; if(n !== 1 && n % every) continue;
-    rh += (!v ? lab(G.RL + c*cs, G.HD, cs, G.RT - G.HD, n, 'rc') : lab(G.W - G.RR + 2, G.RT + c*cs, G.RR - 2, cs, n, 'rcv')).replace('<span ', '<span data-c="'+c+'" ');
+    rh += (!v ? lab(G.RL + c*cs, G.HD, cs, G.RT - G.HD, n, 'rc') : lab(G.W - G.RRr + 2, G.RT + c*cs, G.RRr - 2, cs, n, 'rcv')).replace('<span ', '<span data-c="'+c+'" ');
   }
   setHTML($('#rl'), S.ruler === false ? '' : rh);
   for(let l = BL; l < (S.ruler === false ? 0 : total); l++){
@@ -1962,15 +2010,14 @@ function render(textOverride, opts){
   setHTML(bgL, h);
 
   const nh = $('#nhead');
-  nh.classList.toggle('show', noteHead);
-  if(noteHead){
+  nh.classList.toggle('show', noteHead && !v);
+  if(noteHead && !v){
     nh.style.fontSize = Math.max(12, Math.round(cs*.46)) + 'px';
     nh.style.top = '0px'; nh.style.height = (G.HD - 2) + 'px';
     if(!v){ nh.style.left = G.RL + 'px'; nh.style.width = (EC()*cs) + 'px'; if(G.pgd) nh.style.top = G.pgd.Y0 + 'px'; }
-    else if(G.pgd){ const P = G.pgd, left = G.W - P.X0 - P.PW; nh.style.left = (left + 8) + 'px'; nh.style.width = (P.PW - G.RR - 8) + 'px'; }
-    else { nh.style.left = '8px'; nh.style.width = (G.W - G.RR - 8) + 'px'; }
+    fitHead(nh);
   }
-  if(!ST) renderPgHeads(noteHead, cs);
+  if(!ST){ if(v) renderVHeads(noteHead, cs); else renderPgHeads(noteHead, cs); }
 
   G.fpx = fpx; drawChars(text, v, fpx, vb); if(!ST){ VR = vb; if(!vrRaf) vrRaf = requestAnimationFrame(visCheck); }
   renderRuby(vb);
@@ -2005,12 +2052,32 @@ function visCheck(){
 }
 scroller.addEventListener('scroll', () => { if(!vrRaf) vrRaf = requestAnimationFrame(visCheck); }, {passive:true});
 window.addEventListener('resize', () => { if(!vrRaf) vrRaf = requestAnimationFrame(visCheck); });
+function urlAt(i){
+  const t = ta.value, a = t.lastIndexOf('\n', i - 1) + 1, b0 = t.indexOf('\n', i), b = b0 < 0 ? t.length : b0, line = t.slice(a, b);
+  URL_RE.lastIndex = 0; let m;
+  while((m = URL_RE.exec(line))){ const s1 = a + m.index, e1 = s1 + m[0].length; if(i >= s1 && i <= e1) return m[0]; }
+  return null;
+}
+function urlMask(text){
+  if(!S.urlNo || text.indexOf('http') < 0) return null;
+  const mk = new Uint8Array(text.length + 1); URL_RE.lastIndex = 0; let m;
+  while((m = URL_RE.exec(text))) mk.fill(1, m.index, m.index + m[0].length);
+  return mk;
+}
+function openUrl(u){ try{ window.open(u, '_blank', 'noopener'); }catch(err){} }
+function markHTML(c, m, v, box, half){
+  const p = pos(c.line, c.col); if(box && (p[0] > box.x1 || p[0] + cs*2 < box.x0 || p[1] > box.y1 || p[1] + cs*2 < box.y0)) return '';
+  const w = half ? cs/2 : cs;
+  return '<span class="mk' + (v ? ' mkv' : '') + '" style="left:' + p[0] + 'px;top:' + p[1] + 'px;' + (v ? 'width:' + cs + 'px;height:' + w : 'width:' + w + 'px;height:' + cs) + 'px">' + m + '</span>';
+}
 function drawChars(text, v, fpx, box){
   const ctx = measureCtx(); ctx.font = fpx + 'px ' + paper.style.fontFamily;
   const out = [];
   let atStart = true, head = false, grp = null;
+  const UM = urlMask(text);
   const cls = (line, txt, a, b) => {
     let k = 'c';
+    if(UM && UM[a]) k += ' url';
     if(!G.gk && line >= L.bodyLine + ER()) k += ' ov';
     if(head) k += ' h';
     if(a < M.bodyStart) k += ' memo';
@@ -2044,7 +2111,7 @@ function drawChars(text, v, fpx, box){
   const ib = [];
   for(const c of L.cells){
     if(atStart){ head = isHeadAt(text, c.i); atStart = false; }
-    if(c.nl){ flush(); atStart = true; continue; }
+    if(c.nl){ flush(); atStart = true; if(S.marks) out.push(markHTML(c, '↵', v, box)); continue; }
     if(c.img){ flush(); ib.push(blockHTML(c)); continue; }
     if(c.half && S.pair){
       if(c.sp){ flush(); continue; }
@@ -2053,7 +2120,8 @@ function drawChars(text, v, fpx, box){
       continue;
     }
     flush();
-    if(c.sp) continue;
+    if(c.sp){ if(S.marks) out.push(markHTML(c, '␣', v, box, true)); continue; }
+    if(S.marks && (c.s === '\u3000' || c.s === AUTOSP)) out.push(markHTML(c, '␣', v, box));
     if(c.kind && !c.lead) continue;
     const txt = c.kind ? c.txt : c.s;
     const p = pos(c.line, c.col);
@@ -2126,11 +2194,12 @@ function caretRect(){
   const left = pr.left + p[0], top = pr.top + p[1];
   return {left, top, right:left + cs, bottom:top + cs, width:cs, height:cs};
 }
-let twArm = false;
+let twArm = false, twType = false;
 function scrollToCaret(){
-  if(S.twOn){
-    if(!twArm) return;
-    twArm = false;
+  const atEnd = ta.selectionStart === ta.selectionEnd && ta.selectionEnd === ta.value.length;
+  if(S.twOn && !(twArm && twType && atEnd)){ twArm = false; twType = false; }
+  else if(S.twOn){
+    twArm = false; twType = false;
     const r = caretRect(), v = scroller.getBoundingClientRect();
     const pos = S.twPos || 'upper';
     if(!S.vert){
@@ -2148,12 +2217,12 @@ function scrollToCaret(){
     }
     return;
   }
-  const r = caretRect(), v = scroller.getBoundingClientRect();
+  { const r = caretRect(), v = scroller.getBoundingClientRect();
   const m = cs * 1.5;
   if(r.top < v.top + m) scroller.scrollTop -= (v.top + m - r.top);
   else if(r.bottom > v.bottom - m) scroller.scrollTop += (r.bottom - v.bottom + m);
   if(r.left < v.left + m) scroller.scrollLeft -= (v.left + m - r.left);
-  else if(r.right > v.right - m) scroller.scrollLeft += (r.right - v.right + m);
+  else if(r.right > v.right - m) scroller.scrollLeft += (r.right - v.right + m); }
 }
 
 /* ---------- 数字まわり ---------- */
@@ -2952,6 +3021,8 @@ function enterFull(){
     }
   }
   S.fullBak = null; S.uiMode = 'full';
+  const d = typeof curDoc === 'function' && DOCS ? curDoc() : null;
+  if(d && d.paper){ if(d.paper.vert !== undefined) S.vert = d.paper.vert; if(d.paper.pg !== undefined) S.pg = d.paper.pg; }
 }
 function modeUI(){
   const sim = S.uiMode === 'simple';
@@ -3725,7 +3796,7 @@ $('#secs').addEventListener('click', e => {
 
 
 /* ---------- あいこん ---------- */
-const ICONS = {"menu-2": "<path d=\"M4 6l16 0\" /> <path d=\"M4 12l16 0\" /> <path d=\"M4 18l16 0\" />", "text-direction-ltr": "<path d=\"M5 19h14\" /> <path d=\"M17 21l2 -2l-2 -2\" /> <path d=\"M16 4h-6.5a3.5 3.5 0 0 0 0 7h.5\" /> <path d=\"M14 15v-11\" /> <path d=\"M10 15v-11\" />", "text-orientation": "<path d=\"M9 15l-5 -5c-1.367 -1.367 -1.367 -3.633 0 -5s3.633 -1.367 5 0l5 5\" /> <path d=\"M5.5 11.5l5 -5\" /> <path d=\"M21 12l-9 9\" /> <path d=\"M21 12v4\" /> <path d=\"M21 12h-4\" />", "focus-centered": "<path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M4 8v-2a2 2 0 0 1 2 -2h2\" /> <path d=\"M4 16v2a2 2 0 0 0 2 2h2\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v2\" /> <path d=\"M16 20h2a2 2 0 0 0 2 -2v-2\" />", "layout-sidebar-right": "<path d=\"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" /> <path d=\"M15 4l0 16\" />", "settings": "<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />", "folder-open": "<path d=\"M5 19l2.757 -7.351a1 1 0 0 1 .936 -.649h12.307a1 1 0 0 1 .986 1.164l-.996 5.211a2 2 0 0 1 -1.964 1.625h-14.026a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2h4l3 3h7a2 2 0 0 1 2 2v2\" />", "file-download": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M12 17v-6\" /> <path d=\"M9.5 14.5l2.5 2.5l2.5 -2.5\" />", "markdown": "<path d=\"M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10\" /> <path d=\"M7 15v-6l2 2l2 -2v6\" /> <path d=\"M14 13l2 2l2 -2m-2 2v-6\" />", "file-plus": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M12 11l0 6\" /> <path d=\"M9 14l6 0\" />", "select": "<path d=\"M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14\" /> <path d=\"M9 11l3 3l3 -3\" />", "select-all": "<path d=\"M8 9a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1l0 -6\" /> <path d=\"M12 20v.01\" /> <path d=\"M16 20v.01\" /> <path d=\"M8 20v.01\" /> <path d=\"M4 20v.01\" /> <path d=\"M4 16v.01\" /> <path d=\"M4 12v.01\" /> <path d=\"M4 8v.01\" /> <path d=\"M4 4v.01\" /> <path d=\"M8 4v.01\" /> <path d=\"M12 4v.01\" /> <path d=\"M16 4v.01\" /> <path d=\"M20 4v.01\" /> <path d=\"M20 8v.01\" /> <path d=\"M20 12v.01\" /> <path d=\"M20 16v.01\" /> <path d=\"M20 20v.01\" />", "copy": "<path d=\"M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666\" /> <path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\" />", "scissors": "<path d=\"M3 7a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M3 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M8.6 8.6l10.4 10.4\" /> <path d=\"M8.6 15.4l10.4 -10.4\" />", "clipboard": "<path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\" /> <path d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2\" />", "language-hiragana": "<path d=\"M4 5h7\" /> <path d=\"M7 4c0 4.846 0 7 .5 8\" /> <path d=\"M10 8.5c0 2.286 -2 4.5 -3.5 4.5s-2.5 -1.135 -2.5 -2c0 -2 1 -3 3 -3s5 .57 5 2.857c0 1.524 -.667 2.571 -2 3.143\" /> <path d=\"M12 20l4 -9l4 9\" /> <path d=\"M19.1 18h-6.2\" />", "letter-case": "<path d=\"M14 15.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0\" /> <path d=\"M3 19v-10.5a3.5 3.5 0 0 1 7 0v10.5\" /> <path d=\"M3 13h7\" /> <path d=\"M21 12v7\" />", "letter-case-toggle": "<path d=\"M3 15.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0\" /> <path d=\"M14 19v-10.5a3.5 3.5 0 0 1 7 0v10.5\" /> <path d=\"M14 13h7\" /> <path d=\"M10 12v7\" />", "clipboard-text": "<path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\" /> <path d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2\" /> <path d=\"M9 12h6\" /> <path d=\"M9 16h6\" />", "file": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" />", "pencil": "<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M13.5 6.5l4 4\" />", "target": "<path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0\" /> <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />", "list-numbers": "<path d=\"M11 6h9\" /> <path d=\"M11 12h9\" /> <path d=\"M12 18h8\" /> <path d=\"M4 16a2 2 0 1 1 4 0c0 .591 -.5 1 -1 1.5l-3 2.5h4\" /> <path d=\"M6 10v-6l-2 2\" />", "files": "<path d=\"M15 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2\" /> <path d=\"M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2\" />", "map-pin": "<path d=\"M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" /> <path d=\"M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0\" />", "device-floppy": "<path d=\"M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2\" /> <path d=\"M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M14 4l0 4l-6 0l0 -4\" />", "alert-triangle": "<path d=\"M12 9v4\" /> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0\" /> <path d=\"M12 16h.01\" />", "file-text": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M9 9l1 0\" /> <path d=\"M9 13l6 0\" /> <path d=\"M9 17l6 0\" />", "palette": "<path d=\"M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25\" /> <path d=\"M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />", "layout-grid": "<path d=\"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />", "typography": "<path d=\"M4 20l3 0\" /> <path d=\"M14 20l7 0\" /> <path d=\"M6.9 15l6.9 0\" /> <path d=\"M10.2 6.3l5.8 13.7\" /> <path d=\"M5 20l6 -16l2 0l7 16\" />", "plus": "<path d=\"M12 5l0 14\" /> <path d=\"M5 12l14 0\" />", "minus": "<path d=\"M5 12l14 0\" />", "x": "<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />", "number": "<path d=\"M4 17v-10l7 10v-10\" /> <path d=\"M15 17h5\" /> <path d=\"M15 10a2.5 3 0 1 0 5 0a2.5 3 0 1 0 -5 0\" />", "language": "<path d=\"M9 6.371c0 4.418 -2.239 6.629 -5 6.629\" /> <path d=\"M4 6.371h7\" /> <path d=\"M5 9c0 2.144 2.252 3.908 6 4\" /> <path d=\"M12 20l4 -9l4 9\" /> <path d=\"M19.1 18h-6.2\" /> <path d=\"M6.694 3l.793 .582\" />", "trash": "<path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />", "arrow-back-up": "<path d=\"M9 14l-4 -4l4 -4\" /> <path d=\"M5 10h11a4 4 0 1 1 0 8h-1\" />", "database-export": "<path d=\"M4 6c0 1.657 3.582 3 8 3s8 -1.343 8 -3s-3.582 -3 -8 -3s-8 1.343 -8 3\" /> <path d=\"M4 6v6c0 1.657 3.582 3 8 3c1.118 0 2.183 -.086 3.15 -.241\" /> <path d=\"M20 12v-6\" /> <path d=\"M4 12v6c0 1.657 3.582 3 8 3c.157 0 .312 -.002 .466 -.005\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16l3 3l-3 3\" />", "database-import": "<path d=\"M4 6c0 1.657 3.582 3 8 3s8 -1.343 8 -3s-3.582 -3 -8 -3s-8 1.343 -8 3\" /> <path d=\"M4 6v6c0 1.657 3.582 3 8 3c.856 0 1.68 -.05 2.454 -.144m5.546 -2.856v-6\" /> <path d=\"M4 12v6c0 1.657 3.582 3 8 3c.171 0 .341 -.002 .51 -.006\" /> <path d=\"M19 22v-6\" /> <path d=\"M22 19l-3 -3l-3 3\" />", "gauge": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M13.41 10.59l2.59 -2.59\" /> <path d=\"M7 12a5 5 0 0 1 5 -5\" />", "layout-navbar": "<path d=\"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" /> <path d=\"M4 9l16 0\" />", "search": "<path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" />", "alarm": "<path d=\"M5 13a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M12 10l0 3l2 0\" /> <path d=\"M7 4l-2.75 2\" /> <path d=\"M17 4l2.75 2\" />", "player-play": "<path d=\"M7 4v16l13 -8l-13 -8\" />", "player-pause": "<path d=\"M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" /> <path d=\"M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" />", "player-skip-forward": "<path d=\"M4 5v14l12 -7l-12 -7\" /> <path d=\"M20 5l0 14\" />", "refresh": "<path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" /> <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />", "arrow-up": "<path d=\"M12 5l0 14\" /> <path d=\"M18 11l-6 -6\" /> <path d=\"M6 11l6 -6\" />", "arrow-down": "<path d=\"M12 5l0 14\" /> <path d=\"M18 13l-6 6\" /> <path d=\"M6 13l6 6\" />", "replace": "<path d=\"M3 4a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M15 16a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M21 11v-3a2 2 0 0 0 -2 -2h-6l3 3m0 -6l-3 3\" /> <path d=\"M3 13v3a2 2 0 0 0 2 2h6l-3 -3m0 6l3 -3\" />", "regex": "<path d=\"M6.5 15a2.5 2.5 0 1 1 0 5a2.5 2.5 0 0 1 0 -5\" /> <path d=\"M17 7.875l3 -1.687\" /> <path d=\"M17 7.875v3.375\" /> <path d=\"M17 7.875l-3 -1.687\" /> <path d=\"M17 7.875l3 1.688\" /> <path d=\"M17 4.5v3.375\" /> <path d=\"M17 7.875l-3 1.688\" />", "columns-2": "<path d=\"M3 4a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-16\" /> <path d=\"M12 3v18\" />", "git-compare": "<path d=\"M4 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M16 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M11 6h5a2 2 0 0 1 2 2v8\" /> <path d=\"M14 9l-3 -3l3 -3\" /> <path d=\"M13 18h-5a2 2 0 0 1 -2 -2v-8\" /> <path d=\"M10 15l3 3l-3 3\" />", "arrows-left-right": "<path d=\"M21 17l-18 0\" /> <path d=\"M6 10l-3 -3l3 -3\" /> <path d=\"M3 7l18 0\" /> <path d=\"M18 20l3 -3l-3 -3\" />", "photo-plus": "<path d=\"M15 8h.01\" /> <path d=\"M12.5 21h-6.5a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v6.5\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l4 4\" /> <path d=\"M14 14l1 -1c.67 -.644 1.45 -.824 2.182 -.54\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" />", "photo": "<path d=\"M15 8h.01\" /> <path d=\"M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5\" /> <path d=\"M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3\" />", "file-word": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M9 12l1.333 5l1.667 -4l1.667 4l1.333 -5\" />", "help": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M12 17l0 .01\" /> <path d=\"M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4\" />", "maximize": "<path d=\"M4 8v-2a2 2 0 0 1 2 -2h2\" /> <path d=\"M4 16v2a2 2 0 0 0 2 2h2\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v2\" /> <path d=\"M16 20h2a2 2 0 0 0 2 -2v-2\" />", "arrow-forward-up": "<path d=\"M15 14l4 -4l-4 -4\" /> <path d=\"M19 10h-11a4 4 0 1 0 0 8h1\" />", "square": "<path d=\"M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14\" />", "chart-line": "<path d=\"M4 19l16 0\" /> <path d=\"M4 15l4 -6l4 2l4 -5l4 4\" />", "corner-down-left": "<path d=\"M18 6v6a3 3 0 0 1 -3 3h-10l4 -4m0 8l-4 -4\" />", "archive": "<path d=\"M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z\" /> <path d=\"M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10\" /> <path d=\"M10 12l4 0\" />", "qrcode": "<path d=\"M4 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M7 17l0 .01\" /> <path d=\"M14 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M7 7l0 .01\" /> <path d=\"M4 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M17 7l0 .01\" /> <path d=\"M14 14l3 0\" /> <path d=\"M20 14l0 .01\" /> <path d=\"M14 14l0 3\" /> <path d=\"M14 20l3 0\" /> <path d=\"M17 17l3 0\" /> <path d=\"M20 17l0 3\" />", "camera": "<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /> <path d=\"M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />", "camera-rotate": "<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /> <path d=\"M11.245 15.904a3 3 0 0 0 3.755 -2.904m-2.25 -2.905a3 3 0 0 0 -3.75 2.905\" /> <path d=\"M14 13h2v2\" /> <path d=\"M10 13h-2v-2\" />", "replace": "<path d=\"M3 3m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M15 15m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M21 11v-3a2 2 0 0 0 -2 -2h-6l3 3m0 -6l-3 3\" /> <path d=\"M3 13v3a2 2 0 0 0 2 2h6l-3 -3m0 6l3 -3\" />", "layout-rows": "<path d=\"M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z\" /> <path d=\"M4 12l16 0\" />", "layout-columns": "<path d=\"M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z\" /> <path d=\"M12 4l0 16\" />", "layout-sidebar-right-collapse": "<path d=\"M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z\" /> <path d=\"M15 4v16\" /> <path d=\"M9 10l2 2l-2 2\" />", "layout-sidebar-right-expand": "<path d=\"M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z\" /> <path d=\"M15 4v16\" /> <path d=\"M10 10l-2 2l2 2\" />", "separator-horizontal": "<path d=\"M4 12l16 0\" /> <path d=\"M8 8l4 -4l4 4\" /> <path d=\"M16 16l-4 4l-4 -4\" />", "separator-vertical": "<path d=\"M12 4l0 16\" /> <path d=\"M8 8l-4 4l4 4\" /> <path d=\"M16 16l4 -4l-4 -4\" />", "ln-grid": "<path d=\"M4 4h16v16h-16z\" /> <path d=\"M4 9.33h16M4 14.67h16M9.33 4v16M14.67 4v16\" />", "ln-note": "<path d=\"M4 4h16v16h-16z\" /> <path d=\"M7 9h10M7 13h10M7 17h10\" />", "ln-dot": "<path d=\"M4 4h16v16h-16z\" /> <path d=\"M7 9h10M7 13h10M7 17h10\" stroke-dasharray=\"1.2 2\" />", "ln-genkou": "<path d=\"M4 4h16v16h-16z\" /> <path d=\"M7 7h10v10h-10z\" /> <path d=\"M7 12h10M12 7v10\" />", "ln-none": "<path d=\"M4 4h16v16h-16z\" /> <path d=\"M8 12h8\" stroke-dasharray=\"0.1 3\" />", "notes": "<path d=\"M5 3m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z\" /> <path d=\"M9 7l6 0\" /> <path d=\"M9 11l6 0\" /> <path d=\"M9 15l4 0\" />", "arrow-bar-to-up": "<path d=\"M12 10l0 10\" /> <path d=\"M12 10l4 4\" /> <path d=\"M12 10l-4 4\" /> <path d=\"M4 4l16 0\" />", "arrow-bar-to-down": "<path d=\"M4 20l16 0\" /> <path d=\"M12 14l0 -10\" /> <path d=\"M12 14l4 -4\" /> <path d=\"M12 14l-4 -4\" />", "notes-off": "<path d=\"M7 3h10a2 2 0 0 1 2 2v10m0 4a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-14\" /> <path d=\"M11 7h4\" /> <path d=\"M9 11h2\" /> <path d=\"M9 15h4\" /> <path d=\"M3 3l18 18\" />", "checklist": "<path d=\"M9.615 20h-2.615a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8\" /> <path d=\"M14 19l2 2l4 -4\" /> <path d=\"M9 8h4\" /> <path d=\"M9 12h2\" />"};
+const ICONS = {"external-link": "<path d=\"M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6\" /> <path d=\"M11 13l9 -9\" /> <path d=\"M15 4h5v5\" />", "menu-2": "<path d=\"M4 6l16 0\" /> <path d=\"M4 12l16 0\" /> <path d=\"M4 18l16 0\" />", "text-direction-ltr": "<path d=\"M5 19h14\" /> <path d=\"M17 21l2 -2l-2 -2\" /> <path d=\"M16 4h-6.5a3.5 3.5 0 0 0 0 7h.5\" /> <path d=\"M14 15v-11\" /> <path d=\"M10 15v-11\" />", "text-orientation": "<path d=\"M9 15l-5 -5c-1.367 -1.367 -1.367 -3.633 0 -5s3.633 -1.367 5 0l5 5\" /> <path d=\"M5.5 11.5l5 -5\" /> <path d=\"M21 12l-9 9\" /> <path d=\"M21 12v4\" /> <path d=\"M21 12h-4\" />", "focus-centered": "<path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M4 8v-2a2 2 0 0 1 2 -2h2\" /> <path d=\"M4 16v2a2 2 0 0 0 2 2h2\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v2\" /> <path d=\"M16 20h2a2 2 0 0 0 2 -2v-2\" />", "layout-sidebar-right": "<path d=\"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" /> <path d=\"M15 4l0 16\" />", "settings": "<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />", "folder-open": "<path d=\"M5 19l2.757 -7.351a1 1 0 0 1 .936 -.649h12.307a1 1 0 0 1 .986 1.164l-.996 5.211a2 2 0 0 1 -1.964 1.625h-14.026a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2h4l3 3h7a2 2 0 0 1 2 2v2\" />", "file-download": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M12 17v-6\" /> <path d=\"M9.5 14.5l2.5 2.5l2.5 -2.5\" />", "markdown": "<path d=\"M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10\" /> <path d=\"M7 15v-6l2 2l2 -2v6\" /> <path d=\"M14 13l2 2l2 -2m-2 2v-6\" />", "file-plus": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M12 11l0 6\" /> <path d=\"M9 14l6 0\" />", "select": "<path d=\"M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14\" /> <path d=\"M9 11l3 3l3 -3\" />", "select-all": "<path d=\"M8 9a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1l0 -6\" /> <path d=\"M12 20v.01\" /> <path d=\"M16 20v.01\" /> <path d=\"M8 20v.01\" /> <path d=\"M4 20v.01\" /> <path d=\"M4 16v.01\" /> <path d=\"M4 12v.01\" /> <path d=\"M4 8v.01\" /> <path d=\"M4 4v.01\" /> <path d=\"M8 4v.01\" /> <path d=\"M12 4v.01\" /> <path d=\"M16 4v.01\" /> <path d=\"M20 4v.01\" /> <path d=\"M20 8v.01\" /> <path d=\"M20 12v.01\" /> <path d=\"M20 16v.01\" /> <path d=\"M20 20v.01\" />", "copy": "<path d=\"M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666\" /> <path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\" />", "scissors": "<path d=\"M3 7a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M3 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M8.6 8.6l10.4 10.4\" /> <path d=\"M8.6 15.4l10.4 -10.4\" />", "clipboard": "<path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\" /> <path d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2\" />", "language-hiragana": "<path d=\"M4 5h7\" /> <path d=\"M7 4c0 4.846 0 7 .5 8\" /> <path d=\"M10 8.5c0 2.286 -2 4.5 -3.5 4.5s-2.5 -1.135 -2.5 -2c0 -2 1 -3 3 -3s5 .57 5 2.857c0 1.524 -.667 2.571 -2 3.143\" /> <path d=\"M12 20l4 -9l4 9\" /> <path d=\"M19.1 18h-6.2\" />", "letter-case": "<path d=\"M14 15.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0\" /> <path d=\"M3 19v-10.5a3.5 3.5 0 0 1 7 0v10.5\" /> <path d=\"M3 13h7\" /> <path d=\"M21 12v7\" />", "letter-case-toggle": "<path d=\"M3 15.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0\" /> <path d=\"M14 19v-10.5a3.5 3.5 0 0 1 7 0v10.5\" /> <path d=\"M14 13h7\" /> <path d=\"M10 12v7\" />", "clipboard-text": "<path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\" /> <path d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2\" /> <path d=\"M9 12h6\" /> <path d=\"M9 16h6\" />", "file": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" />", "pencil": "<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M13.5 6.5l4 4\" />", "target": "<path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0\" /> <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />", "list-numbers": "<path d=\"M11 6h9\" /> <path d=\"M11 12h9\" /> <path d=\"M12 18h8\" /> <path d=\"M4 16a2 2 0 1 1 4 0c0 .591 -.5 1 -1 1.5l-3 2.5h4\" /> <path d=\"M6 10v-6l-2 2\" />", "files": "<path d=\"M15 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2\" /> <path d=\"M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2\" />", "map-pin": "<path d=\"M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" /> <path d=\"M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0\" />", "device-floppy": "<path d=\"M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2\" /> <path d=\"M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M14 4l0 4l-6 0l0 -4\" />", "alert-triangle": "<path d=\"M12 9v4\" /> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0\" /> <path d=\"M12 16h.01\" />", "file-text": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M9 9l1 0\" /> <path d=\"M9 13l6 0\" /> <path d=\"M9 17l6 0\" />", "palette": "<path d=\"M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25\" /> <path d=\"M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />", "layout-grid": "<path d=\"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />", "typography": "<path d=\"M4 20l3 0\" /> <path d=\"M14 20l7 0\" /> <path d=\"M6.9 15l6.9 0\" /> <path d=\"M10.2 6.3l5.8 13.7\" /> <path d=\"M5 20l6 -16l2 0l7 16\" />", "plus": "<path d=\"M12 5l0 14\" /> <path d=\"M5 12l14 0\" />", "minus": "<path d=\"M5 12l14 0\" />", "x": "<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />", "number": "<path d=\"M4 17v-10l7 10v-10\" /> <path d=\"M15 17h5\" /> <path d=\"M15 10a2.5 3 0 1 0 5 0a2.5 3 0 1 0 -5 0\" />", "language": "<path d=\"M9 6.371c0 4.418 -2.239 6.629 -5 6.629\" /> <path d=\"M4 6.371h7\" /> <path d=\"M5 9c0 2.144 2.252 3.908 6 4\" /> <path d=\"M12 20l4 -9l4 9\" /> <path d=\"M19.1 18h-6.2\" /> <path d=\"M6.694 3l.793 .582\" />", "trash": "<path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />", "arrow-back-up": "<path d=\"M9 14l-4 -4l4 -4\" /> <path d=\"M5 10h11a4 4 0 1 1 0 8h-1\" />", "database-export": "<path d=\"M4 6c0 1.657 3.582 3 8 3s8 -1.343 8 -3s-3.582 -3 -8 -3s-8 1.343 -8 3\" /> <path d=\"M4 6v6c0 1.657 3.582 3 8 3c1.118 0 2.183 -.086 3.15 -.241\" /> <path d=\"M20 12v-6\" /> <path d=\"M4 12v6c0 1.657 3.582 3 8 3c.157 0 .312 -.002 .466 -.005\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16l3 3l-3 3\" />", "database-import": "<path d=\"M4 6c0 1.657 3.582 3 8 3s8 -1.343 8 -3s-3.582 -3 -8 -3s-8 1.343 -8 3\" /> <path d=\"M4 6v6c0 1.657 3.582 3 8 3c.856 0 1.68 -.05 2.454 -.144m5.546 -2.856v-6\" /> <path d=\"M4 12v6c0 1.657 3.582 3 8 3c.171 0 .341 -.002 .51 -.006\" /> <path d=\"M19 22v-6\" /> <path d=\"M22 19l-3 -3l-3 3\" />", "gauge": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M13.41 10.59l2.59 -2.59\" /> <path d=\"M7 12a5 5 0 0 1 5 -5\" />", "layout-navbar": "<path d=\"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" /> <path d=\"M4 9l16 0\" />", "search": "<path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" />", "alarm": "<path d=\"M5 13a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M12 10l0 3l2 0\" /> <path d=\"M7 4l-2.75 2\" /> <path d=\"M17 4l2.75 2\" />", "player-play": "<path d=\"M7 4v16l13 -8l-13 -8\" />", "player-pause": "<path d=\"M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" /> <path d=\"M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" />", "player-skip-forward": "<path d=\"M4 5v14l12 -7l-12 -7\" /> <path d=\"M20 5l0 14\" />", "refresh": "<path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" /> <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />", "arrow-up": "<path d=\"M12 5l0 14\" /> <path d=\"M18 11l-6 -6\" /> <path d=\"M6 11l6 -6\" />", "arrow-down": "<path d=\"M12 5l0 14\" /> <path d=\"M18 13l-6 6\" /> <path d=\"M6 13l6 6\" />", "replace": "<path d=\"M3 4a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M15 16a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M21 11v-3a2 2 0 0 0 -2 -2h-6l3 3m0 -6l-3 3\" /> <path d=\"M3 13v3a2 2 0 0 0 2 2h6l-3 -3m0 6l3 -3\" />", "regex": "<path d=\"M6.5 15a2.5 2.5 0 1 1 0 5a2.5 2.5 0 0 1 0 -5\" /> <path d=\"M17 7.875l3 -1.687\" /> <path d=\"M17 7.875v3.375\" /> <path d=\"M17 7.875l-3 -1.687\" /> <path d=\"M17 7.875l3 1.688\" /> <path d=\"M17 4.5v3.375\" /> <path d=\"M17 7.875l-3 1.688\" />", "columns-2": "<path d=\"M3 4a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-16\" /> <path d=\"M12 3v18\" />", "git-compare": "<path d=\"M4 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M16 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M11 6h5a2 2 0 0 1 2 2v8\" /> <path d=\"M14 9l-3 -3l3 -3\" /> <path d=\"M13 18h-5a2 2 0 0 1 -2 -2v-8\" /> <path d=\"M10 15l3 3l-3 3\" />", "arrows-left-right": "<path d=\"M21 17l-18 0\" /> <path d=\"M6 10l-3 -3l3 -3\" /> <path d=\"M3 7l18 0\" /> <path d=\"M18 20l3 -3l-3 -3\" />", "photo-plus": "<path d=\"M15 8h.01\" /> <path d=\"M12.5 21h-6.5a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v6.5\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l4 4\" /> <path d=\"M14 14l1 -1c.67 -.644 1.45 -.824 2.182 -.54\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" />", "photo": "<path d=\"M15 8h.01\" /> <path d=\"M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5\" /> <path d=\"M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3\" />", "file-word": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M9 12l1.333 5l1.667 -4l1.667 4l1.333 -5\" />", "help": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M12 17l0 .01\" /> <path d=\"M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4\" />", "maximize": "<path d=\"M4 8v-2a2 2 0 0 1 2 -2h2\" /> <path d=\"M4 16v2a2 2 0 0 0 2 2h2\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v2\" /> <path d=\"M16 20h2a2 2 0 0 0 2 -2v-2\" />", "arrow-forward-up": "<path d=\"M15 14l4 -4l-4 -4\" /> <path d=\"M19 10h-11a4 4 0 1 0 0 8h1\" />", "square": "<path d=\"M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14\" />", "chart-line": "<path d=\"M4 19l16 0\" /> <path d=\"M4 15l4 -6l4 2l4 -5l4 4\" />", "corner-down-left": "<path d=\"M18 6v6a3 3 0 0 1 -3 3h-10l4 -4m0 8l-4 -4\" />", "archive": "<path d=\"M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z\" /> <path d=\"M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10\" /> <path d=\"M10 12l4 0\" />", "qrcode": "<path d=\"M4 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M7 17l0 .01\" /> <path d=\"M14 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M7 7l0 .01\" /> <path d=\"M4 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M17 7l0 .01\" /> <path d=\"M14 14l3 0\" /> <path d=\"M20 14l0 .01\" /> <path d=\"M14 14l0 3\" /> <path d=\"M14 20l3 0\" /> <path d=\"M17 17l3 0\" /> <path d=\"M20 17l0 3\" />", "camera": "<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /> <path d=\"M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />", "camera-rotate": "<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /> <path d=\"M11.245 15.904a3 3 0 0 0 3.755 -2.904m-2.25 -2.905a3 3 0 0 0 -3.75 2.905\" /> <path d=\"M14 13h2v2\" /> <path d=\"M10 13h-2v-2\" />", "replace": "<path d=\"M3 3m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M15 15m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M21 11v-3a2 2 0 0 0 -2 -2h-6l3 3m0 -6l-3 3\" /> <path d=\"M3 13v3a2 2 0 0 0 2 2h6l-3 -3m0 6l3 -3\" />", "layout-rows": "<path d=\"M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z\" /> <path d=\"M4 12l16 0\" />", "layout-columns": "<path d=\"M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z\" /> <path d=\"M12 4l0 16\" />", "layout-sidebar-right-collapse": "<path d=\"M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z\" /> <path d=\"M15 4v16\" /> <path d=\"M9 10l2 2l-2 2\" />", "layout-sidebar-right-expand": "<path d=\"M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z\" /> <path d=\"M15 4v16\" /> <path d=\"M10 10l-2 2l2 2\" />", "separator-horizontal": "<path d=\"M4 12l16 0\" /> <path d=\"M8 8l4 -4l4 4\" /> <path d=\"M16 16l-4 4l-4 -4\" />", "separator-vertical": "<path d=\"M12 4l0 16\" /> <path d=\"M8 8l-4 4l4 4\" /> <path d=\"M16 16l4 -4l-4 -4\" />", "ln-grid": "<path d=\"M4 4h16v16h-16z\" /> <path d=\"M4 9.33h16M4 14.67h16M9.33 4v16M14.67 4v16\" />", "ln-note": "<path d=\"M4 4h16v16h-16z\" /> <path d=\"M7 9h10M7 13h10M7 17h10\" />", "ln-dot": "<path d=\"M4 4h16v16h-16z\" /> <path d=\"M7 9h10M7 13h10M7 17h10\" stroke-dasharray=\"1.2 2\" />", "ln-genkou": "<path d=\"M4 4h16v16h-16z\" /> <path d=\"M7 7h10v10h-10z\" /> <path d=\"M7 12h10M12 7v10\" />", "ln-none": "<path d=\"M4 4h16v16h-16z\" /> <path d=\"M8 12h8\" stroke-dasharray=\"0.1 3\" />", "notes": "<path d=\"M5 3m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z\" /> <path d=\"M9 7l6 0\" /> <path d=\"M9 11l6 0\" /> <path d=\"M9 15l4 0\" />", "arrow-bar-to-up": "<path d=\"M12 10l0 10\" /> <path d=\"M12 10l4 4\" /> <path d=\"M12 10l-4 4\" /> <path d=\"M4 4l16 0\" />", "arrow-bar-to-down": "<path d=\"M4 20l16 0\" /> <path d=\"M12 14l0 -10\" /> <path d=\"M12 14l4 -4\" /> <path d=\"M12 14l-4 -4\" />", "notes-off": "<path d=\"M7 3h10a2 2 0 0 1 2 2v10m0 4a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-14\" /> <path d=\"M11 7h4\" /> <path d=\"M9 11h2\" /> <path d=\"M9 15h4\" /> <path d=\"M3 3l18 18\" />", "checklist": "<path d=\"M9.615 20h-2.615a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8\" /> <path d=\"M14 19l2 2l4 -4\" /> <path d=\"M9 8h4\" /> <path d=\"M9 12h2\" />"};
 function icon(n){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || '') + '</svg>'; }
 document.querySelectorAll('.ic[data-i]').forEach(el => { el.innerHTML = icon(el.dataset.i); });
 
@@ -4852,7 +4923,7 @@ function wrapBreaks(){
 }
 function exportText(fmt, a, b, wrap, raw){
   const text = ta.value;
-  if(!raw){ const a0 = a === undefined ? 0 : a; return tokToText(exportText(fmt, a, b, wrap, true), tokCountBefore(text, a0)); }
+  if(!raw){ const a0 = a === undefined ? 0 : a; return tokToText(exportText(fmt, a, b, wrap, true), tokCountBefore(text, a0)).replace(/\u2001/g, '\u3000'); }
   if(a === undefined){ a = 0; b = text.length; }
   if(wrap === undefined) wrap = !!S.hardWrap;
   const brk = wrap ? wrapBreaks() : null;
@@ -4906,9 +4977,9 @@ function insertParsed(raw){
 let lastClipOut = null;
 function clipOut(t, at){ if(t.indexOf('\uE100') < 0){ lastClipOut = null; return t; } lastClipOut = tokToText(t, tokCountBefore(ta.value, at)); return lastClipOut; }
 ['copy', 'cut'].forEach(ev => ta.addEventListener(ev, e => {
-  const t = selText(); if(!t || t.indexOf('\uE100') < 0 || !e.clipboardData) return;
+  const t = selText(); if(!t || (t.indexOf('\uE100') < 0 && t.indexOf(AUTOSP) < 0) || !e.clipboardData) return;
   e.preventDefault(); clip = t;
-  e.clipboardData.setData('text/plain', clipOut(t, ta.selectionStart));
+  e.clipboardData.setData('text/plain', clipOut(t, ta.selectionStart).replace(/\u2001/g, '\u3000'));
   try{ e.clipboardData.setData('text/x-mojikazoe', t); }catch(err){}
   if(ev === 'cut') document.execCommand('delete');
 }));
@@ -4947,22 +5018,36 @@ let PMETA = {noMode:'same', pages:{}};
 function getMeta(){ const m = {}; META.forEach(id => m[id] = $('#'+id).value); m.noMode = PMETA.noMode; m.pages = JSON.parse(JSON.stringify(PMETA.pages)); return m; }
 function setMeta(m){ META.forEach(id => $('#'+id).value = (m && m[id]) || ''); PMETA = {noMode:(m && m.noMode) || 'same', pages:(m && m.pages && typeof m.pages === 'object') ? JSON.parse(JSON.stringify(m.pages)) : {}}; }
 /* 日付：今日（西暦）→今日（和暦）→空欄 */
-function todayYMD(jp){ const d = new Date(), y = d.getFullYear(); return {y:String(jp ? '令和' + (y - 2018) : y), m:String(d.getMonth() + 1), d:String(d.getDate())}; }
+/* 漢数字 */
+const KD = '〇一二三四五六七八九';
+function kjPos(n){ if(!(n > 0) || n >= 100000) return String(n); let o = ''; const u = [[10000,'万'],[1000,'千'],[100,'百'],[10,'十']];
+  for(const [b, c] of u){ const q = Math.floor(n / b); if(q){ o += (q > 1 || b === 10000 ? KD[q] : '') + c; n %= b; } } return o + (n ? KD[n] : ''); }
+const kjDig = n => String(n).replace(/[0-9]/g, c => KD[c]);
+const isKj = t => /^\s*[〇一二三四五六七八九十百千万]+\s*$/.test(t || '');
+function fromKj(t){ t = String(t).trim(); if(!/[十百千万]/.test(t)) return parseInt(t.replace(/./g, c => KD.indexOf(c)), 10);
+  let tot = 0, sec = 0, d = 0; const U = {'十':10,'百':100,'千':1000};
+  for(const c of t){ const i = KD.indexOf(c); if(i >= 0) d = i; else if(c === '万'){ tot += (sec + d) * 10000; sec = 0; d = 0; } else { sec += (d || 1) * U[c]; d = 0; } }
+  return tot + sec + d; }
+function todayYMD(jp, kj){ const d = new Date(), y = d.getFullYear(), m = d.getMonth() + 1, dd = d.getDate();
+  if(kj) return {y:jp ? '令和' + kjPos(y - 2018) : kjDig(y), m:kjPos(m), d:kjPos(dd)};
+  return {y:String(jp ? '令和' + (y - 2018) : y), m:String(m), d:String(dd)}; }
 function nextDate(cur){
-  const ad = todayYMD(false), jp = todayYMD(true), eq = (a, b) => a && b && String(a.y) === b.y && String(a.m) === b.m && String(a.d) === b.d;
-  if(eq(cur, ad)) return jp; if(eq(cur, jp)) return {y:'', m:'', d:'', blank:true}; return ad;
+  const seq = [todayYMD(false), todayYMD(true), todayYMD(false, true), todayYMD(true, true)], eq = (a, b) => a && b && String(a.y) === b.y && String(a.m) === b.m && String(a.d) === b.d;
+  const i = seq.findIndex(x => eq(cur, x));
+  if(i < 0) return seq[0]; if(i === seq.length - 1) return {y:'', m:'', d:'', blank:true}; return seq[i + 1];
 }
+const hasKj = o => [o.y, o.m, o.d].some(x => /[〇一二三四五六七八九十]/.test(x || ''));
 const NO_MODES = ['same', 'seq', 'branch', 'blank'], NO_NAME = {same:'同じ番号', seq:'連番', branch:'枝番', blank:'空欄'};
-const isNum = t => /^\s*[0-9０-９]+\s*$/.test(t || ''), toNum = t => parseInt(String(t).replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)), 10);
+const isNum = t => /^\s*[0-9０-９]+\s*$/.test(t || '') || isKj(t), toNum = t => isKj(t) ? fromKj(t) : parseInt(String(t).replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)), 10);
 /* ページごとの No.・Date を計算する */
 function pgVals(n){
   const base = $('#hNo').value, out = [];
-  let date = {y:$('#hY').value, m:$('#hM').value, d:$('#hD').value}, cnt = isNum(base) ? toNum(base) : (base ? 0 : null);
+  let date = {y:$('#hY').value, m:$('#hM').value, d:$('#hD').value}, cnt = isNum(base) ? toNum(base) : (base ? 0 : null), kj = isKj(base);
   for(let k = 1; k < n; k++){
     const o = PMETA.pages[k] || {}, own = o.no != null && o.no !== '';
     let auto = '';
-    if(own){ if(isNum(o.no)) cnt = toNum(o.no); }
-    else if(cnt != null){ cnt += 1; auto = String(cnt); }
+    if(own){ if(isNum(o.no)){ cnt = toNum(o.no); kj = isKj(o.no); } }
+    else if(cnt != null){ cnt += 1; auto = kj ? kjPos(cnt) : String(cnt); }
     const hasD = o.blank || (o.y || o.m || o.d);
     if(hasD) date = o.blank ? {y:'', m:'', d:''} : {y:o.y || '', m:o.m || '', d:o.d || ''};
     out.push({k, auto, own:own ? o.no : '', date:{...date}, ownD:hasD ? {y:o.y || '', m:o.m || '', d:o.d || '', blank:!!o.blank} : null});
@@ -4971,9 +5056,40 @@ function pgVals(n){
 }
 function pgHeadRect(k, cs){
   const P = G.pgd;
-  if(!S.vert) return {l:G.RL, t:P.Y0 + k*P.PP, w:EC()*cs, h:G.HD - 2};
-  return {l:G.W - P.X0 - k*P.PP - P.PW + 8, t:0, w:P.PW - G.RR - 8, h:G.HD - 2};
+  return {l:G.RL, t:P.Y0 + k*P.PP, w:EC()*cs, h:G.HD - 2};
 }
+/* 入れた字が長いときは欄をのばす（はみ出して見せる） */
+const AW = document.createElement('span'); AW.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;left:-9999px;top:0';
+function autoW(inp){
+  if(!AW.isConnected) document.body.appendChild(AW);
+  AW.style.font = getComputedStyle(inp).font; AW.textContent = inp.value || inp.placeholder || '';
+  inp.style.width = ''; const base = inp.getBoundingClientRect().width, need = AW.getBoundingClientRect().width + 6;
+  if(need > base) inp.style.width = need + 'px';
+}
+function setKj(el){ el.querySelectorAll('.dg').forEach(dg => { const ins = dg.querySelectorAll('input'); dg.classList.toggle('kj', [...ins].some(i => /[〇一二三四五六七八九十]/.test(i.value || i.placeholder))); ins.forEach(autoW); }); el.querySelectorAll('.hno').forEach(autoW); }
+/* はばがせまいとき：No.→№・Date→D → 字を小さく → しまう */
+let HFIT = {cls:'', fs:0};
+function fitHead(nh){
+  const hin = nh.querySelector('.hin'), fs0 = parseFloat(nh.style.fontSize) || 14, W = nh.clientWidth;
+  const was = nh.classList.contains('open');
+  nh.classList.remove('nar', 'fold', 'open');
+  nh.querySelectorAll('input').forEach(i => i.style.width = '');
+  let cls = '', fs = fs0;
+  if(hin.offsetWidth > W){ nh.classList.add('nar'); cls = 'nar';
+    const w = hin.offsetWidth;
+    if(w > W){ let f = Math.floor(fs0 * W / w);
+      while(f >= 11){ nh.style.fontSize = f + 'px'; if(hin.offsetWidth <= W) break; f--; }
+      if(f >= 11) fs = f; else { nh.style.fontSize = fs0 + 'px'; cls = 'nar fold'; nh.classList.add('fold'); } } }
+  if(was && cls.indexOf('fold') >= 0) nh.classList.add('open');
+  HFIT = {cls, fs};
+  setKj(nh);
+}
+function applyFit(el){ el.classList.remove('nar', 'fold'); if(HFIT.cls) HFIT.cls.split(' ').forEach(c => el.classList.add(c)); if(HFIT.cls === 'nar' && HFIT.fs) el.style.fontSize = HFIT.fs + 'px'; }
+document.addEventListener('click', e => {
+  const f = e.target.closest('.hfold');
+  if(f){ const el = f.closest('#nhead, .phd'); document.querySelectorAll('#nhead.open, .phd.open').forEach(x => { if(x !== el) x.classList.remove('open'); }); el.classList.toggle('open'); if(el.classList.contains('open')){ const i = el.querySelector('input'); setKj(el); i && i.focus(); } return; }
+  if(!e.target.closest('#nhead, .phd')) document.querySelectorAll('#nhead.open, .phd.open').forEach(x => x.classList.remove('open'));
+});
 function renderPgHeads(show, cs){
   const lay = $('#pgHeads');
   if(!G.pgd || !show || G.pgd.n < 2){ if(lay.childElementCount) lay.innerHTML = ''; return; }
@@ -4982,12 +5098,14 @@ function renderPgHeads(show, cs){
   if(lay.dataset.key !== key){
     lay.dataset.key = key;
     lay.innerHTML = vals.map(v => { const r = pgHeadRect(v.k, cs); return '<div class="phd" data-k="' + v.k + '" style="left:' + r.l + 'px;top:' + r.t + 'px;width:' + r.w + 'px;height:' + r.h + 'px;font-size:' + fs + 'px">'
-      + '<span>No.</span><input class="hno" data-f="no"> &nbsp;<span class="dg"><button type="button" class="hbtn" data-f="date" title="押すと今日の日付（西暦）→和暦→空欄 と切りかわるヨ">Date</button><input class="hy" data-f="y" inputmode="numeric">.<input class="hmd" data-f="m" inputmode="numeric">.<input class="hmd" data-f="d" inputmode="numeric"></span></div>'; }).join('');
+      + '<span class="hin"><span class="lab2"><span class="lw">No.</span><span class="ln">№</span></span><input class="hno" data-f="no"><span class="dg"><button type="button" class="hbtn lab2" data-f="date" title="押すと 今日（西暦）→和暦→漢数字→和暦の漢数字→空欄 と切りかわるヨ"><span class="lw">Date</span><span class="ln">D</span></button><input class="hy" data-f="y" inputmode="numeric"><span class="sp"></span><input class="hmd" data-f="m" inputmode="numeric"><span class="sp"></span><input class="hmd" data-f="d" inputmode="numeric"></span></span><button type="button" class="hfold" title="タップで広げる">№ ▸</button></div>'; }).join('');
   }
+  lay.querySelectorAll('.phd').forEach(applyFit);
   updPgHeads(vals);
 }
 function updPgHeads(vals){
   const lay = $('#pgHeads'); if(!G.pgd) return;
+  if(S.vert){ updVHeads(); return; }
   vals = vals || pgVals(G.pgd.n);
   vals.forEach(v => {
     const el = lay.querySelector('.phd[data-k="' + v.k + '"]'); if(!el) return;
@@ -4995,10 +5113,92 @@ function updPgHeads(vals){
     set(q('no'), v.own, v.auto);
     const own = v.ownD;
     ['y', 'm', 'd'].forEach(f => set(q(f), own && !own.blank ? own[f] : '', own ? '' : v.date[f]));
+    setKj(el);
   });
 }
+/* ---- 縦書き：ページ右はしに縦に並べる ---- */
+function headVals(k){
+  if(k === 0) return {no:$('#hNo').value, noPh:'', y:$('#hY').value, m:$('#hM').value, d:$('#hD').value, ph:false};
+  const v = pgVals(G.pgd.n).find(x => x.k === k); if(!v) return null;
+  const own = v.ownD, dt = own && !own.blank ? own : (own ? {y:'', m:'', d:''} : v.date);
+  return {no:v.own, noPh:v.auto, y:dt.y, m:dt.m, d:dt.d, ph:!own};
+}
+function vtx(t){ t = String(t || ''); return esc(t).replace(/[0-9]{2,3}|[0-9]/g, x => x.length <= 2 ? '<span class="tcu">' + x + '</span>' : x); }
+function vHeadHTML(k){
+  const h = headVals(k); if(!h) return '';
+  const no = h.no || h.noPh, dt = [h.y, h.m, h.d].filter(Boolean);
+  return '<span>№</span><span class="vv' + (h.no ? '' : ' ph') + '">' + (no ? vtx(no) : '　') + '</span><span style="margin-top:.4em">日付</span>'
+    + (dt.length ? '<span class="vv' + (h.ph ? ' ph' : '') + '">' + dt.map(vtx).join('・') + '</span>' : '<span class="vv ph">　</span>');
+}
+function vHeadPos(k, cs){
+  const P = G.pgd, right = P ? G.W - P.X0 - k*P.PP : G.W;
+  return {l:right - G.RR, t:G.RT, w:G.HV, h:EC()*cs};
+}
+function renderVHeads(show, cs){
+  const lay = $('#pgHeads');
+  if(!show){ if(lay.childElementCount) lay.innerHTML = ''; lay.dataset.key = ''; return; }
+  const n = G.pgd ? G.pgd.n : 1, fs = Math.max(12, Math.round(cs*.46));
+  const key = 'v|' + n + '|' + cs + '|' + (G.pgd ? G.pgd.PP + '|' + G.pgd.X0 : '') + '|' + G.W + '|' + G.RR;
+  if(lay.dataset.key !== key){
+    lay.dataset.key = key;
+    let h = '';
+    for(let k = 0; k < n; k++){ const r = vHeadPos(k, cs); h += '<div class="vhd" data-k="' + k + '" title="タップで書きかえ" style="left:' + r.l + 'px;top:' + r.t + 'px;width:' + r.w + 'px;height:' + r.h + 'px;font-size:' + fs + 'px"></div>'; }
+    lay.innerHTML = h;
+  }
+  updVHeads();
+}
+function updVHeads(){ document.querySelectorAll('#pgHeads .vhd').forEach(el => { const t = vHeadHTML(+el.dataset.k); if(el.innerHTML !== t) el.innerHTML = t; }); if(HPOP.k != null) fillPop(); }
+/* 縦書きの書きかえポップアップ */
+const HPOP = {k:null};
+function headSet(k, f, val){
+  if(k === 0){ $('#' + {no:'hNo', y:'hY', m:'hM', d:'hD'}[f]).value = val; }
+  else { const o = PMETA.pages[k] || (PMETA.pages[k] = {});
+    if(f === 'no') o.no = val; else { o[f] = val; delete o.blank; if(!o.y && !o.m && !o.d){ delete o.y; delete o.m; delete o.d; } }
+    if(!Object.keys(o).some(x => o[x] !== '' && o[x] != null)) delete PMETA.pages[k]; }
+  scheduleSave(); updPgHeads();
+}
+function headCycle(k){
+  let cur;
+  if(k === 0) cur = {y:$('#hY').value, m:$('#hM').value, d:$('#hD').value};
+  else { const v = pgVals(G.pgd.n).find(x => x.k === k); cur = v.ownD && !v.ownD.blank ? v.ownD : (v.ownD && v.ownD.blank ? {y:'', m:'', d:''} : v.date); }
+  const nd = nextDate(cur);
+  if(k === 0){ $('#hY').value = nd.y; $('#hM').value = nd.m; $('#hD').value = nd.d; }
+  else { const o = PMETA.pages[k] || (PMETA.pages[k] = {}); delete o.blank; o.y = nd.y; o.m = nd.m; o.d = nd.d; if(nd.blank){ o.blank = true; o.y = o.m = o.d = ''; } }
+  scheduleSave(); updPgHeads();
+  return nd;
+}
+function fillPop(){
+  const p = $('#hpop'); if(!p || HPOP.k == null) return;
+  const h = headVals(HPOP.k); if(!h) return;
+  const set = (f, val, ph) => { const i = p.querySelector('[data-f="' + f + '"]'); if(document.activeElement !== i) i.value = val; i.placeholder = ph || ''; };
+  if(HPOP.k === 0){ set('no', h.no); ['y', 'm', 'd'].forEach(f => set(f, h[f])); }
+  else { set('no', h.no, h.noPh); ['y', 'm', 'd'].forEach(f => set(f, h.ph ? '' : h[f], h.ph ? h[f] : '')); }
+  setKj(p);
+}
+function openPop(k){
+  closePop();
+  const el = document.querySelector('#pgHeads .vhd[data-k="' + k + '"]'); if(!el) return;
+  const p = document.createElement('div'); p.id = 'hpop';
+  p.innerHTML = '<span>No.</span><input class="hno" data-f="no"><span class="dg"><button type="button" class="hbtn" data-f="date" title="押すと 今日（西暦）→和暦→漢数字→和暦の漢数字→空欄 と切りかわるヨ">Date</button><input class="hy" data-f="y"><span class="sp"></span><input class="hmd" data-f="m"><span class="sp"></span><input class="hmd" data-f="d"></span><button type="button" class="hx" title="とじる">✕</button>';
+  $('#pgHeads').appendChild(p);
+  HPOP.k = k; fillPop();
+  const l = parseFloat(el.style.left), t = parseFloat(el.style.top);
+  p.style.top = t + 'px'; p.style.left = Math.max(4, l - p.offsetWidth - 6) + 'px';
+  p.addEventListener('input', e => { const f = e.target.dataset.f; if(f) headSet(HPOP.k, f, e.target.value); setKj(p); });
+  p.addEventListener('click', e => {
+    if(e.target.closest('.hx')){ closePop(); return; }
+    if(e.target.closest('[data-f="date"]')){ const nd = headCycle(HPOP.k); fillPop(); toast(nd.blank ? '日付を空にしたヨ' : '日付：' + [nd.y, nd.m, nd.d].join(hasKj(nd) ? '・' : '.')); }
+  });
+  p.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === 'Escape'){ e.preventDefault(); closePop(); } });
+  p.addEventListener('pointerdown', e => e.stopPropagation());
+  const i = p.querySelector('input'); i.focus();
+}
+function closePop(){ const p = $('#hpop'); if(p) p.remove(); HPOP.k = null; if(typeof focusTA === 'function' && S.vert) {} }
+$('#pgHeads').addEventListener('click', e => { const v = e.target.closest('.vhd'); if(v) openPop(+v.dataset.k); });
+document.addEventListener('pointerdown', e => { if(HPOP.k != null && !e.target.closest('#hpop, .vhd')) closePop(); });
 $('#pgHeads').addEventListener('input', e => {
   const el = e.target.closest('.phd'); if(!el) return;
+  setKj(el);
   const k = +el.dataset.k, f = e.target.dataset.f, o = PMETA.pages[k] || (PMETA.pages[k] = {});
   if(f === 'no') o.no = e.target.value;
   else { o[f] = e.target.value; delete o.blank; if(!o.y && !o.m && !o.d){ delete o.y; delete o.m; delete o.d; } }
@@ -5006,17 +5206,17 @@ $('#pgHeads').addEventListener('input', e => {
   updPgHeads(); scheduleSave();
 });
 $('#pgHeads').addEventListener('click', e => {
-  const b = e.target.closest('[data-f="date"]'); if(!b) return;
+  const b = e.target.closest('.phd [data-f="date"]'); if(!b) return;
   const k = +b.closest('.phd').dataset.k, v = pgVals(G.pgd.n).find(x => x.k === k), o = PMETA.pages[k] || (PMETA.pages[k] = {});
   const nd = nextDate(v.ownD && !v.ownD.blank ? v.ownD : (v.ownD && v.ownD.blank ? {y:'', m:'', d:''} : v.date));
   delete o.blank; o.y = nd.y; o.m = nd.m; o.d = nd.d; if(nd.blank){ o.blank = true; o.y = o.m = o.d = ''; }
   updPgHeads(); scheduleSave();
-  toast(nd.blank ? 'このページの日付を空にしたヨ（次のページも空になる）' : 'このページから ' + nd.y + '.' + nd.m + '.' + nd.d + ' にしたヨ');
+  toast(nd.blank ? 'このページの日付を空にしたヨ（次のページも空になる）' : 'このページから ' + [nd.y, nd.m, nd.d].join(hasKj(nd) ? '・' : '.') + ' にしたヨ');
 });
 $('#pgHeads').addEventListener('pointerdown', e => e.stopPropagation());
 
-META.forEach(id => $('#'+id).addEventListener('input', () => { scheduleSave(); if(G.pgd) updPgHeads(); }));
-$('#hToday').onclick = () => { const nd = nextDate({y:$('#hY').value, m:$('#hM').value, d:$('#hD').value}); $('#hY').value = nd.y; $('#hM').value = nd.m; $('#hD').value = nd.d; scheduleSave(); render(); toast(nd.blank ? '日付を空にしたヨ' : '日付：' + nd.y + '.' + nd.m + '.' + nd.d); };
+META.forEach(id => $('#'+id).addEventListener('input', () => { scheduleSave(); setKj($('#nhead')); if(G.pgd) updPgHeads(); }));
+$('#hToday').onclick = () => { const nd = nextDate({y:$('#hY').value, m:$('#hM').value, d:$('#hD').value}); $('#hY').value = nd.y; $('#hM').value = nd.m; $('#hD').value = nd.d; scheduleSave(); render(); setKj($('#nhead')); toast(nd.blank ? '日付を空にしたヨ' : '日付：' + [nd.y, nd.m, nd.d].join(hasKj(nd) ? '・' : '.')); };
 
 /* ---------- 保存 ---------- */
 let saveTimer = 0;
@@ -5072,7 +5272,9 @@ const pickPer = () => { const o = {}; PER.forEach(k => o[k] = S[k]); return o; }
 const curDoc = () => DOCS.docs.find(d => d.id === DOCS.active);
 function snapshot(){
   const d = curDoc(); if(!d) return;
+  const old = d.paper;
   d.text = ta.value; d.meta = getMeta(); d.rubyM = rubyM.slice(); d.caret = ta.selectionEnd; d.paper = pickPer();
+  if(S.uiMode === 'simple' && old) ['vert', 'pg'].forEach(k => { if(old[k] !== undefined) d.paper[k] = old[k]; });
 }
 function applyDoc(d){
   ta.value = d.text || '';
@@ -5080,6 +5282,7 @@ function applyDoc(d){
   rubyM = (d.rubyM || []).filter(m => m && m.e > m.s); rubyA = [];
   prevVal = ta.value;
   if(d.paper) PER.forEach(k => { if(d.paper[k] !== undefined) S[k] = d.paper[k]; });
+  if(S.uiMode === 'simple'){ S.vert = false; S.pg = false; }
   $('#goal').value = S.goal ? S.goal : '';
   setDirBtn();
   const c = Math.min(d.caret | 0, ta.value.length);
@@ -5352,7 +5555,7 @@ function initDocs(c0){
 function focusTA(){ if(document.activeElement !== ta) ta.focus({preventScroll:true}); }
 ta.addEventListener('focus', () => { paper.classList.add('focused'); updateCaret(false); });
 ta.addEventListener('blur', () => paper.classList.remove('focused'));
-ta.addEventListener('input', () => { wantCol = null; twArm = true; syncRubyPositions(); render(); scheduleSave(); scheduleRuby(); refreshTabName(); });
+ta.addEventListener('input', () => { wantCol = null; twArm = true; twType = true; syncRubyPositions(); render(); scheduleSave(); scheduleRuby(); refreshTabName(); });
 ta.addEventListener('compositionstart', () => { comp = {start: ta.selectionStart, len: 0}; });
 ta.addEventListener('compositionupdate', e => { if(comp) comp.len = (e.data || '').length; });
 ta.addEventListener('compositionend', () => { comp = null; requestAnimationFrame(() => render()); });
@@ -5416,7 +5619,8 @@ paper.addEventListener('pointerdown', e => {
   toast(S.gkLnSheet ? (G.pgd ? '行の番号を、ページごと（1〜' + G.pgd.R + '）にしたヨ' : '行の番号を、紙ごと（1〜' + GR() + '）にしたヨ') : '行の番号を、通しにしたヨ');
 }, true);
 /* ---------- クリック・タップ ---------- */
-function hit(e){
+function hit(e){ const h = hitPos(e); return indexAt(h.line, Math.max(0, h.colf)); }
+function hitPos(e){
   const r = paper.getBoundingClientRect();
   const x = e.clientX - r.left, y = e.clientY - r.top;
   let line, colf;
@@ -5438,7 +5642,7 @@ function hit(e){
       colf = (x - g.m - g.ox - g.padX) / cs;
     }
     li = Math.max(0, Math.min(g.R - 1, li));
-    return indexAt(sh*g.R + li, Math.max(0, colf));
+    return {line:sh*g.R + li, colf};
   }
   if(!S.vert && G.pgd && y >= G.pgd.Y0){
     const P = G.pgd, k = Math.max(0, Math.floor((y - P.Y0) / P.PP)), li = Math.max(0, Math.min(P.R - 1, Math.floor((y - P.Y0 - k*P.PP - G.RT) / G.LP)));
@@ -5451,9 +5655,34 @@ function hit(e){
   }
   else { line = Math.floor((G.W - G.RR - x) / G.LP); colf = (y - G.RT) / cs; }
   if(line < 0) line = 0;
-  return indexAt(line, Math.max(0, colf));
+  return {line, colf};
 }
-const inHead = e => e.target && e.target.closest && e.target.closest('#nhead, .phd, .rb');
+/* ---------- どこからでも書きはじめ ---------- */
+let CT = null;
+function ctRevert(){
+  if(!CT) return false;
+  const c = CT; CT = null;
+  if(ta.value !== c.after) return false;
+  ta.setSelectionRange(c.s, c.e); document.execCommand('delete');
+  render(); return true;
+}
+function ctTry(e){
+  if(!L) return false;
+  const h = hitPos(e), col = Math.max(0, Math.min(EC() - 1, Math.floor(h.colf + EPS))), line = h.line;
+  if(line < L.endLine || (line === L.endLine && col <= Math.ceil(L.endCol - EPS))) return false;
+  const nNL = line - L.endLine, c0 = nNL ? 0 : Math.ceil(L.endCol - EPS), nSP = Math.max(0, col - c0);
+  if(!nNL && !nSP) return false;
+  const ins = '\n'.repeat(nNL) + AUTOSP.repeat(nSP), st = ta.value.length;
+  focusTA(); ta.setSelectionRange(st, st); document.execCommand('insertText', false, ins);
+  if(ta.value.length !== st + ins.length) return false;
+  CT = {s:st, e:st + ins.length, after:ta.value};
+  wantCol = null; updateCaret(true);
+  return true;
+}
+ta.addEventListener('input', () => { if(CT && ta.value !== CT.after) CT = null; });
+ta.addEventListener('keydown', e => { if(CT && /^(Arrow|Home|End|Page|Escape)/.test(e.key) && ta.value === CT.after){ const nav = e.key; ctRevert(); if(/^(Arrow(Left|Up)|Home|Escape)$/.test(nav)) e.preventDefault(); } }, true);
+ta.addEventListener('blur', () => setTimeout(() => { if(CT && document.hasFocus() && document.activeElement !== ta) ctRevert(); }, 0));
+const inHead = e => e.target && e.target.closest && e.target.closest('#nhead, .phd, .vhd, #hpop, .rb');
 paper.addEventListener('pointerdown', e => {
   twArm = false;
   if(inHead(e)) return;
@@ -5462,6 +5691,9 @@ paper.addEventListener('pointerdown', e => {
   if(e.button && e.button !== 0) return;
   e.preventDefault();
   focusTA();
+  if((e.metaKey || e.ctrlKey) && !e.shiftKey){ const u = urlAt(hit(e)); if(u){ openUrl(u); return; } }
+  if(CT) ctRevert();
+  if(!e.shiftKey && !onSel(e.clientX, e.clientY) && ctTry(e)){ dragging = false; return; }
   if(!e.shiftKey && onSel(e.clientX, e.clientY)){
     dmPrepare(e.clientX, e.clientY, 'mouse');
     try{ paper.setPointerCapture(e.pointerId); }catch(err){}
@@ -5493,11 +5725,13 @@ const endDrag = e => {
     else { const b = DM.b0; dmEnd(); ta.setSelectionRange(b, b); updateCaret(false); }
     return;
   }
-  if(dragging){ dragging = false; updateCaret(true); if(ta.selectionStart !== ta.selectionEnd) showMenuNearSel(e.clientX, e.clientY); } };
+  if(dragging){ dragging = false; updateCaret(true); if(lastPtr !== 'mouse' && ta.selectionStart !== ta.selectionEnd) showMenuNearSel(e.clientX, e.clientY); } };
 paper.addEventListener('pointerup', endDrag);
 paper.addEventListener('pointercancel', endDrag);
 paper.addEventListener('click', e => {
   if(inHead(e) || lastPtr === 'mouse' || selMode || lpJust) return;
+  if(CT) ctRevert();
+  if(ctTry(e)) return;
   const b = hit(e);
   ta.focus({preventScroll:true});
   ta.setSelectionRange(b, b); wantCol = null;
@@ -5680,7 +5914,7 @@ $('#bDocx').onclick = () => { closeDrawer(); download('docx'); };
 /* ---------- 設定 ---------- */
 const dlg = $('#dlg');
 const SETMAP = [
-  ['sCols','cols','num'], ['sRows','rows','num'], ['sPg','pg','chk'], ['sPgRows','pgRows','num'], ['sKin','kinsoku'], ['sHead','head'], ['sGenko','genko','chk'],
+  ['sCols','cols','num'], ['sRows','rows','num'], ['sPg','pg','chk'], ['sPgRows','pgRows','num'], ['sKin','kinsoku'], ['sHead','head'], ['sGenko','genko','chk'], ['sMarks','marks','chk'], ['sUrlNo','urlNo','chk'],
   ['sFont','font'], ['sSize','size'], ['sTheme','theme'], ['sLines','lines'], ['sMargin','margin','chk'],
   ['sWrap','wrap'], ['sGkColor','gkColor'], ['sLineDens','lineDens'], ['sOrder','order'], ['sPair','pair','bool'], ['sTcy3','tcy3'],
   ['sHalfFont','halfFont'], ['sRubyLv','rubyLv'], ['sRubyFmt','rubyFmt'], ['sRubyGap','lineGap'], ['sCharScale','charScale'], ['sRubyShow','rubyShow','chk'], ['sRuler','ruler','chk'], ['sTwOn','twOn','chk'], ['sTwPos','twPos'], ['sMemoWL','memoWL','chk'], ['sSticky','stickyRuler','chk'], ['sExportMemo','exportMemo','chk'], ['sImeGap','imeGap'], ['sPaperAlign','paperAlign'], ['sStatsPos','statsPos'], ['sStatsStyle','statsStyle'], ['sLcdColor','lcdColor'], ['sSpeedWin','speedWin'], ['sSpeedMax','speedMax'], ['sPomoFace','pomoFace'], ['sPomoWork','pomoWork','num'], ['sPomoShort','pomoShort','num'], ['sPomoLong','pomoLong','num'], ['sPomoEvery','pomoEvery','num'], ['sHardWrap','hardWrap','chk'], ['sGkSize','gkSize'], ['sGkCols','gkCols','num'], ['sGyobi','gyobi'], ['sGkRows','gkRows','num']
@@ -5867,11 +6101,26 @@ ta.addEventListener('cut', () => { clip = selText(); });
 const cmenu = $('#cmenu');
 if(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) cmenu.querySelectorAll('kbd').forEach(k => k.textContent = k.textContent.replace('Ctrl+', '⌘'));
 function hideMenu(){ cmenu.style.display = 'none'; }
+let URLAT = null;
 function showMenuAt(x, y){
   cmenu.style.display = 'flex';
   const w = cmenu.offsetWidth, h = cmenu.offsetHeight;
-  cmenu.style.left = Math.max(6, Math.min(x, innerWidth - w - 6)) + 'px';
-  cmenu.style.top = Math.max(6, Math.min(y, innerHeight - h - 6)) + 'px';
+  let l = Math.max(6, Math.min(x, innerWidth - w - 6)), t = Math.max(6, Math.min(y, innerHeight - h - 6));
+  /* 選んだ字をかくさない */
+  if(ta.selectionStart !== ta.selectionEnd){
+    const rs = [...document.querySelectorAll('#hl i')].map(i => i.getBoundingClientRect()).filter(r => r.width && r.bottom > 0 && r.top < innerHeight);
+    if(rs.length){
+      const sb = {l:Math.min(...rs.map(r => r.left)), t:Math.min(...rs.map(r => r.top)), r:Math.max(...rs.map(r => r.right)), b:Math.max(...rs.map(r => r.bottom))};
+      const hitR = (L, T) => L < sb.r && L + w > sb.l && T < sb.b && T + h > sb.t;
+      if(hitR(l, t)){
+        const fit = (L, T) => L >= 6 && T >= 6 && L + w <= innerWidth - 6 && T + h <= innerHeight - 6;
+        const cand = [[l, sb.b + 8], [l, sb.t - h - 8], [sb.r + 8, t], [sb.l - w - 8, t]];
+        const c = cand.find(([L, T]) => fit(L, T) && !hitR(L, T)) || cand.map(([L, T]) => [Math.max(6, Math.min(L, innerWidth - w - 6)), Math.max(6, Math.min(T, innerHeight - h - 6))]).find(([L, T]) => !hitR(L, T));
+        if(c){ l = c[0]; t = c[1]; }
+      }
+    }
+  }
+  cmenu.style.left = l + 'px'; cmenu.style.top = t + 'px';
 }
 function showMenuNearSel(px, py){
   if(ta.selectionStart === ta.selectionEnd) return;
@@ -5904,6 +6153,7 @@ paper.addEventListener('contextmenu', e => {
   const b = hit(e);
   if(s === en || b < s || b > en || (e.target.closest && e.target.closest('.sepl,.memol'))){ ta.setSelectionRange(b, b); updateCaret(false); }
   const hasSel = ta.selectionStart !== ta.selectionEnd;
+  URLAT = urlAt(b); cmenu.querySelector('[data-cmd=openurl]').hidden = !URLAT;
   cmenu.querySelector('[data-cmd=ruby]').hidden = !hasSel;
   cmenu.querySelector('[data-cmd=rcopy]').hidden = !hasSel;
   { const mi = memoInfo(ta.value), s1 = ta.selectionStart, e1 = ta.selectionEnd;
@@ -5978,10 +6228,53 @@ cmenu.addEventListener('click', e => {
   else if(c === 'memoHere' || c === 'memoMove' || c === 'memoOff') memoSep(c);
   else if(c === 'tobody') copyToBody();
   else if(c === 'img'){ IMGAT = [ta.selectionStart, ta.selectionEnd]; $('#ifile').click(); }
+  else if(c === 'openurl'){ if(URLAT) openUrl(URLAT); }
   else { focusTA(); ta.select(); updateCaret(false); }
 });
 document.addEventListener('pointerdown', e => { if(!cmenu.contains(e.target)) hideMenu(); });
 window.addEventListener('blur', hideMenu);
+
+/* すまほ：たぶは左はしのつまみから縦に出す */
+const NARROW = matchMedia('(max-width:760px)');
+function placeTablist(){
+  const vt = $('#vtabs'), tabsEl = $('#tabs'), narrow = NARROW.matches;
+  document.body.classList.toggle('vtabMode', narrow);
+  if(narrow && tl.parentNode !== vt) vt.appendChild(tl);
+  else if(!narrow && tl.parentNode !== tabsEl){ tabsEl.insertBefore(tl, tabsEl.firstChild); vt.classList.remove('open'); }
+}
+function vtabOpen(on){
+  const vt = $('#vtabs');
+  if(on){ const top = $('#tabs').getBoundingClientRect().bottom + 6; vt.style.top = top + 'px'; vt.style.maxHeight = Math.max(120, innerHeight - top - 90) + 'px'; }
+  vt.classList.toggle('open', !!on);
+  if(on){ const o = tl.querySelector('.dtab.on'); if(o) o.scrollIntoView({block:'nearest'}); }
+}
+$('#vtabGrip').addEventListener('click', () => vtabOpen(!$('#vtabs').classList.contains('open')));
+$('#vtabs').addEventListener('click', e => { const t = e.target.closest('.dtab'); if(t && !e.target.closest('.tx, .ts, input') && !renaming) setTimeout(() => vtabOpen(false), 120); });
+document.addEventListener('pointerdown', e => { const vt = $('#vtabs'); if(vt.classList.contains('open') && !e.target.closest('#vtabs, #vtabGrip, #tmenu, #tabs')) vtabOpen(false); });
+(NARROW.addEventListener ? NARROW.addEventListener('change', placeTablist) : NARROW.addListener(placeTablist));
+placeTablist();
+
+/* すまほ：URLにカーソルがあるとき🔗ボタン */
+let urlRaf = 0;
+function urlBtnUpd(){
+  if(urlRaf) return;
+  urlRaf = requestAnimationFrame(() => {
+    urlRaf = 0;
+    const btn = $('#urlBtn'), c = $('#caret');
+    const u = lastPtr !== 'mouse' && document.activeElement === ta && ta.selectionStart === ta.selectionEnd ? urlAt(ta.selectionEnd) : null;
+    if(!u || !c){ btn.classList.remove('show'); return; }
+    const r = c.getBoundingClientRect(); if(!r.width && !r.height){ btn.classList.remove('show'); return; }
+    btn.dataset.u = u; btn.classList.add('show');
+    const w = btn.offsetWidth;
+    btn.style.left = Math.max(6, Math.min(r.left - w/2, innerWidth - w - 6)) + 'px';
+    btn.style.top = (r.bottom + 8 + 34 > innerHeight ? r.top - 40 : r.bottom + 8) + 'px';
+  });
+}
+document.addEventListener('selectionchange', urlBtnUpd);
+ta.addEventListener('blur', () => setTimeout(urlBtnUpd, 0));
+scroller.addEventListener('scroll', () => $('#urlBtn').classList.remove('show'), {passive:true});
+$('#urlBtn').addEventListener('pointerdown', e => e.preventDefault());
+$('#urlBtn').addEventListener('click', e => { const u = e.currentTarget.dataset.u; if(u) openUrl(u); });
 
 /* ---------- 起動 ---------- */
 let rzT = 0;
