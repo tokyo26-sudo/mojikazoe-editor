@@ -883,7 +883,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.92</small></h1>
+  <h1>文字かぞえエディタ<small>v0.93</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -1153,7 +1153,7 @@ body.simple #helpDlg .simpleNote{display:block}
       <li>⚙️「数える」の「URLは字数に数えない」をオンにすると、http:// か https:// で始まるURLは字数に入らなくて、うすく出るヨ。URLは ⌘（Windows は Ctrl）＋クリックか、右クリック →「リンクを開く」で別のたぶに開く。すまほは、URLにカーソルを置くと「リンクを開く」ボタンが出るダカラ</li>
       <li>行固定は、原稿のいちばん後ろで書き足してるときだけ効く（カーソルのうしろが改行・空白だけなら「いちばん後ろ」あつかい）。前のほうを直してるときは画面が動かないヨ。いちばん後ろに戻って1字打つと、また決まった場所にもどる</li>
       <li>すまほでは、たぶは左はしのつまみ（▸）を押すと縦に出てくるヨ。シンプルモードでも、たぶの切りかえ・＋・しまう が使えるダカラ</li>
-      <li>字のないマスをクリック（すまほはタップ）すると、そこまで改行と空白が自動で入って、そこから書けるヨ。8マス目からでも、下の空いてるところからでもOK。自動で入れた空白は字数に入らない。なにも書かないで別のところに行ったら、入れた改行・空白は消えるダカラ</li>
+      <li>⚙️「紙と文字数」の「どこからでも書きはじめ」をオンにすると、字のないマスをダブルクリック（すまほはダブルタップ）したとき、そこまで改行と空白が自動で入って、そこから書けるヨ（最初はオフ）。8マス目からでも、下の空いてるところからでもOK。自動で入れた空白は字数に入らない。なにも書かないで別のところに行ったら、入れた改行・空白は消えるダカラ</li>
       <li>⚙️「見た目」の「改行マーク ↵・空白マーク ␣ を出す」で、改行と空白に印が出る。縦書きでは向きを回して出すヨ</li>
       <li>罫線（マスやノートの線、原稿用紙の枠）のこさは、⚙️ の「紙」の「罫線のこさ」で うすい／ふつう／こい。画像で書き出すときも同じこさになるヨ</li>
     </ul>
@@ -1384,6 +1384,7 @@ body.simple #helpDlg .simpleNote{display:block}
   <div class="row" data-tab="paper"><label for="sTwPos">「行固定」で書いてる行を置く場所</label>
     <select id="sTwPos"><option value="top">いちばん上</option><option value="upper">ちょと上（前の数行が見える）</option><option value="center">まんなか</option></select></div>
   <div class="row nogk" data-tab="paper"><label for="sMemoWL">メモの「W◯ L◯」で字数と行数をあわせる</label><input id="sMemoWL" type="checkbox"></div>
+  <div class="row sok" data-tab="paper"><label for="sClickType">どこからでも書きはじめ<br><small>（字のないマスをダブルクリック・ダブルタップすると、そこまで改行と空白を入れて書ける）</small></label><input id="sClickType" type="checkbox"></div>
   <div class="row sok" data-tab="paper"><label for="sRuler">目盛りを出す<br><small>（何マス目・何行目の数字）</small></label><input id="sRuler" type="checkbox"></div>
   <div class="row sok" data-tab="paper"><label for="sSticky">何マス目の目盛りを、スクロールしても残す<br><small>（横書きは上、縦書きは右）</small></label><input id="sSticky" type="checkbox"></div>
   <div class="row sok" data-tab="paper"><label for="sPaperAlign">紙の置き場所</label>
@@ -1501,7 +1502,7 @@ body.simple #helpDlg .simpleNote{display:block}
 const KEY = 'mojikazoe-editor';
 const KIN_G = {kuto:'、。，．,.', close:'）)］]｝}」』】〕〉》〙〗’”', chou:'ー', small:'ぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶ', rep:'ゝゞヽヾ々', naka:'・：；:;', bang:'!?！？‼⁇⁈⁉', open:'（(［[｛{「『【〔〈《〘〖‘“'};
 let NO_START = '', NO_END = '';
-const DEF = {sideHidden:false, cols:19, rows:50, kinsoku:'hang', head:'#', genko:false, font:'mincho', size:'auto', vert:false, goal:0, theme:'kinari', grid:true, pair:true, tcy3:'squeeze', lines:'grid', margin:false, wrap:'word', sv:9, gkColor:'shu', order:'asc', halfFont:'fit', rubyLv:'none', rubyFmt:'aozora', rubyGap:false, rubyShow:true, twOn:false, twPos:'upper', memoWL:true, stickyRuler:true, exportMemo:true, imeGap:'some', charScale:'0.74', lineGap:'none', hardWrap:false, marks:false, urlNo:false, imgNoLine:true, capCount:true, ovShow:true, statsPos:'right', paperAlign:'center', statsStyle:'meter', lcdColor:'A', pomoFace:'digital', speedWin:'3', pomoWork:25, pomoShort:5, pomoLong:15, pomoEvery:4, split:false, cmp:false, splitOther:'', splitSide:'left', yureSets:[], yureActive:'builtin', scrollLink:true, uiMode:'simple', fullBak:null, gkSize:'20x20', gkCols:20, gkRows:20, gyobi:'std', speedMax:'300', lineDens:'normal', pg:false, pgRows:20, ruler:true, gkLnSheet:false, pilOff:false, self:false, ssR:.4, kinG:{kuto:true, close:true, chou:true, small:true, rep:true, naka:true, bang:true, open:true}, kinAddS:'', kinAddE:''};
+const DEF = {sideHidden:false, cols:19, rows:50, kinsoku:'hang', head:'#', genko:false, font:'mincho', size:'auto', vert:false, goal:0, theme:'kinari', grid:true, pair:true, tcy3:'squeeze', lines:'grid', margin:false, wrap:'word', sv:9, gkColor:'shu', order:'asc', halfFont:'fit', rubyLv:'none', rubyFmt:'aozora', rubyGap:false, rubyShow:true, twOn:false, twPos:'upper', memoWL:true, stickyRuler:true, exportMemo:true, imeGap:'some', charScale:'0.74', lineGap:'none', hardWrap:false, marks:false, urlNo:false, imgNoLine:true, capCount:true, ovShow:true, clickType:false, statsPos:'right', paperAlign:'center', statsStyle:'meter', lcdColor:'A', pomoFace:'digital', speedWin:'3', pomoWork:25, pomoShort:5, pomoLong:15, pomoEvery:4, split:false, cmp:false, splitOther:'', splitSide:'left', yureSets:[], yureActive:'builtin', scrollLink:true, uiMode:'simple', fullBak:null, gkSize:'20x20', gkCols:20, gkRows:20, gyobi:'std', speedMax:'300', lineDens:'normal', pg:false, pgRows:20, ruler:true, gkLnSheet:false, pilOff:false, self:false, ssR:.4, kinG:{kuto:true, close:true, chou:true, small:true, rep:true, naka:true, bang:true, open:true}, kinAddS:'', kinAddE:''};
 const SYS_MIN = '"BIZ UDPMincho","BIZ UDMincho","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif';
 const SYS_GOT = '"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP",sans-serif';
 /* g: Google Fonts の名前（使うときだけ読み込む） */
@@ -5741,9 +5742,21 @@ function ctRevert(){
   if(!CT) return false;
   const c = CT; CT = null;
   if(ta.value !== c.after) return false;
+  const ae = document.activeElement;
+  if(ae !== ta) ta.focus({preventScroll:true});
   ta.setSelectionRange(c.s, c.e); document.execCommand('delete');
+  if(ta.value === c.after) ta.value = c.after.slice(0, c.s) + c.after.slice(c.e);
+  if(ae && ae !== ta && ae !== document.body && ae.focus) ae.focus({preventScroll:true});
   render(); return true;
 }
+/* ダブルクリック（ダブルタップ）のときだけ */
+let CT_LAST = {t:0, x:0, y:0};
+function ctDouble(e){
+  const now = Date.now(), d = Math.hypot(e.clientX - CT_LAST.x, e.clientY - CT_LAST.y), dbl = now - CT_LAST.t < 450 && d < 14;
+  CT_LAST = dbl ? {t:0, x:0, y:0} : {t:now, x:e.clientX, y:e.clientY};
+  return dbl;
+}
+document.addEventListener('pointerdown', () => { if(CT && ta.value === CT.after) ctRevert(); }, true);
 function ctTry(e){
   if(!L) return false;
   const h = hitPos(e), col = Math.max(0, Math.min(EC() - 1, Math.floor(h.colf + EPS))), line = h.line;
@@ -5771,7 +5784,7 @@ paper.addEventListener('pointerdown', e => {
   focusTA();
   if((e.metaKey || e.ctrlKey) && !e.shiftKey){ const u = urlAt(hit(e)); if(u){ openUrl(u); return; } }
   if(CT) ctRevert();
-  if(!e.shiftKey && !onSel(e.clientX, e.clientY) && ctTry(e)){ dragging = false; return; }
+  if(S.clickType && !e.shiftKey && ctDouble(e) && !onSel(e.clientX, e.clientY) && ctTry(e)){ dragging = false; return; }
   if(!e.shiftKey && onSel(e.clientX, e.clientY)){
     dmPrepare(e.clientX, e.clientY, 'mouse');
     try{ paper.setPointerCapture(e.pointerId); }catch(err){}
@@ -5809,7 +5822,7 @@ paper.addEventListener('pointercancel', endDrag);
 paper.addEventListener('click', e => {
   if(inHead(e) || lastPtr === 'mouse' || selMode || lpJust) return;
   if(CT) ctRevert();
-  if(ctTry(e)) return;
+  if(S.clickType && ctDouble(e) && ctTry(e)) return;
   const b = hit(e);
   ta.focus({preventScroll:true});
   ta.setSelectionRange(b, b); wantCol = null;
@@ -5992,7 +6005,7 @@ $('#bDocx').onclick = () => { closeDrawer(); download('docx'); };
 /* ---------- 設定 ---------- */
 const dlg = $('#dlg');
 const SETMAP = [
-  ['sCols','cols','num'], ['sRows','rows','num'], ['sPg','pg','chk'], ['sPgRows','pgRows','num'], ['sKin','kinsoku'], ['sHead','head'], ['sGenko','genko','chk'], ['sMarks','marks','chk'], ['sUrlNo','urlNo','chk'], ['sImgNoLine','imgNoLine','chk'], ['sOvShow','ovShow','chk'], ['sCapCount','capCount','chk'],
+  ['sCols','cols','num'], ['sRows','rows','num'], ['sPg','pg','chk'], ['sPgRows','pgRows','num'], ['sKin','kinsoku'], ['sHead','head'], ['sGenko','genko','chk'], ['sMarks','marks','chk'], ['sUrlNo','urlNo','chk'], ['sImgNoLine','imgNoLine','chk'], ['sOvShow','ovShow','chk'], ['sClickType','clickType','chk'], ['sCapCount','capCount','chk'],
   ['sFont','font'], ['sSize','size'], ['sTheme','theme'], ['sLines','lines'], ['sMargin','margin','chk'],
   ['sWrap','wrap'], ['sGkColor','gkColor'], ['sLineDens','lineDens'], ['sOrder','order'], ['sPair','pair','bool'], ['sTcy3','tcy3'],
   ['sHalfFont','halfFont'], ['sRubyLv','rubyLv'], ['sRubyFmt','rubyFmt'], ['sRubyGap','lineGap'], ['sCharScale','charScale'], ['sRubyShow','rubyShow','chk'], ['sRuler','ruler','chk'], ['sTwOn','twOn','chk'], ['sTwPos','twPos'], ['sMemoWL','memoWL','chk'], ['sSticky','stickyRuler','chk'], ['sExportMemo','exportMemo','chk'], ['sImeGap','imeGap'], ['sPaperAlign','paperAlign'], ['sStatsPos','statsPos'], ['sStatsStyle','statsStyle'], ['sLcdColor','lcdColor'], ['sSpeedWin','speedWin'], ['sSpeedMax','speedMax'], ['sPomoFace','pomoFace'], ['sPomoWork','pomoWork','num'], ['sPomoShort','pomoShort','num'], ['sPomoLong','pomoLong','num'], ['sPomoEvery','pomoEvery','num'], ['sHardWrap','hardWrap','chk'], ['sGkSize','gkSize'], ['sGkCols','gkCols','num'], ['sGyobi','gyobi'], ['sGkRows','gkRows','num']
