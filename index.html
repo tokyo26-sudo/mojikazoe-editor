@@ -881,7 +881,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.88</small></h1>
+  <h1>文字かぞえエディタ<small>v0.89</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -1147,6 +1147,7 @@ body.simple #helpDlg .simpleNote{display:block}
       <li>ノート・点線の No.・Date：Date を押すたびに 今日（西暦）→ 和暦 → 漢数字（二〇二六・十二・十七）→ 和暦の漢数字（令和八・十二・十七）→ 空欄 と切りかわる。No. に「十二」みたいな漢数字を書くと、次のページからも十三、十四…と漢数字で続くヨ</li>
       <li>はばがせまいときは、No. が「№」、Date が「D」になって、それでも入らなければ字が小さくなる。もっとせまいと「№ ▸」にしまわれるから、タップで広げてネ</li>
       <li>縦書きのときは、No.・Date はページの右はし（目盛りのとなり）に縦に出る。タップすると横書きの入力欄が出るヨ</li>
+      <li>写真（画像の目印）がある行は、行数・枚数・原稿用紙換算・「いま○行目」・行の番号に数えない。紙の見た目はそのままで、数字だけとぶヨ。⚙️「数える」でオフにもできる。キャプションは字数に入る（これも ⚙️ でオフにできる）</li>
       <li>⚙️「数える」の「URLは字数に数えない」をオンにすると、http:// か https:// で始まるURLは字数に入らなくて、うすく出るヨ。URLは ⌘（Windows は Ctrl）＋クリックか、右クリック →「リンクを開く」で別のたぶに開く。すまほは、URLにカーソルを置くと「リンクを開く」ボタンが出るダカラ</li>
       <li>行固定は、原稿のいちばん後ろで書き足してるときだけ効く（カーソルのうしろが改行・空白だけなら「いちばん後ろ」あつかい）。前のほうを直してるときは画面が動かないヨ。いちばん後ろに戻って1字打つと、また決まった場所にもどる</li>
       <li>すまほでは、たぶは左はしのつまみ（▸）を押すと縦に出てくるヨ。シンプルモードでも、たぶの切りかえ・＋・しまう が使えるダカラ</li>
@@ -1470,6 +1471,8 @@ body.simple #helpDlg .simpleNote{display:block}
       <option value="none">なし</option>
     </select></div>
   <div class="row" data-tab="look"><label for="sMarks">改行マーク ↵・空白マーク ␣ を出す<br><small>（自分で入れた空白も、自動で入れた空白も同じマーク）</small></label><input id="sMarks" type="checkbox"></div>
+  <div class="row" data-tab="count"><label for="sImgNoLine">写真（画像の目印）の行は行数に数えない<br><small>（行数・枚数・原稿用紙換算・いま何行目・行の番号。紙の見た目はそのまま）</small></label><input id="sImgNoLine" type="checkbox"></div>
+  <div class="row" data-tab="count"><label for="sCapCount">写真のキャプションを字数に入れる</label><input id="sCapCount" type="checkbox"></div>
   <div class="row" data-tab="count"><label for="sUrlNo">URL（http:// か https:// で始まるもの）は字数に数えない<br><small>（URLの字はうすく出るヨ）</small></label><input id="sUrlNo" type="checkbox"></div>
   <div class="row" data-tab="count"><label for="sGenko">原稿用紙（400字）換算を出す</label><input id="sGenko" type="checkbox"></div>
   <div class="row" data-tab="pomo"><label for="sLcdColor2">液晶の色<br><small>（見た目タブの「液晶の色」と同じ）</small></label>
@@ -1495,7 +1498,7 @@ body.simple #helpDlg .simpleNote{display:block}
 const KEY = 'mojikazoe-editor';
 const KIN_G = {kuto:'、。，．,.', close:'）)］]｝}」』】〕〉》〙〗’”', chou:'ー', small:'ぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶ', rep:'ゝゞヽヾ々', naka:'・：；:;', bang:'!?！？‼⁇⁈⁉', open:'（(［[｛{「『【〔〈《〘〖‘“'};
 let NO_START = '', NO_END = '';
-const DEF = {sideHidden:false, cols:19, rows:50, kinsoku:'hang', head:'#', genko:false, font:'mincho', size:'auto', vert:false, goal:0, theme:'kinari', grid:true, pair:true, tcy3:'squeeze', lines:'grid', margin:false, wrap:'word', sv:9, gkColor:'shu', order:'asc', halfFont:'fit', rubyLv:'none', rubyFmt:'aozora', rubyGap:false, rubyShow:true, twOn:false, twPos:'upper', memoWL:true, stickyRuler:true, exportMemo:true, imeGap:'some', charScale:'0.74', lineGap:'none', hardWrap:false, marks:false, urlNo:false, statsPos:'right', paperAlign:'center', statsStyle:'meter', lcdColor:'A', pomoFace:'digital', speedWin:'3', pomoWork:25, pomoShort:5, pomoLong:15, pomoEvery:4, split:false, cmp:false, splitOther:'', splitSide:'left', yureSets:[], yureActive:'builtin', scrollLink:true, uiMode:'simple', fullBak:null, gkSize:'20x20', gkCols:20, gkRows:20, gyobi:'std', speedMax:'300', lineDens:'normal', pg:false, pgRows:20, ruler:true, gkLnSheet:false, pilOff:false, self:false, ssR:.4, kinG:{kuto:true, close:true, chou:true, small:true, rep:true, naka:true, bang:true, open:true}, kinAddS:'', kinAddE:''};
+const DEF = {sideHidden:false, cols:19, rows:50, kinsoku:'hang', head:'#', genko:false, font:'mincho', size:'auto', vert:false, goal:0, theme:'kinari', grid:true, pair:true, tcy3:'squeeze', lines:'grid', margin:false, wrap:'word', sv:9, gkColor:'shu', order:'asc', halfFont:'fit', rubyLv:'none', rubyFmt:'aozora', rubyGap:false, rubyShow:true, twOn:false, twPos:'upper', memoWL:true, stickyRuler:true, exportMemo:true, imeGap:'some', charScale:'0.74', lineGap:'none', hardWrap:false, marks:false, urlNo:false, imgNoLine:true, capCount:true, statsPos:'right', paperAlign:'center', statsStyle:'meter', lcdColor:'A', pomoFace:'digital', speedWin:'3', pomoWork:25, pomoShort:5, pomoLong:15, pomoEvery:4, split:false, cmp:false, splitOther:'', splitSide:'left', yureSets:[], yureActive:'builtin', scrollLink:true, uiMode:'simple', fullBak:null, gkSize:'20x20', gkCols:20, gkRows:20, gyobi:'std', speedMax:'300', lineDens:'normal', pg:false, pgRows:20, ruler:true, gkLnSheet:false, pilOff:false, self:false, ssR:.4, kinG:{kuto:true, close:true, chou:true, small:true, rep:true, naka:true, bang:true, open:true}, kinAddS:'', kinAddE:''};
 const SYS_MIN = '"BIZ UDPMincho","BIZ UDMincho","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif';
 const SYS_GOT = '"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP",sans-serif';
 /* g: Google Fonts の名前（使うときだけ読み込む） */
@@ -1550,8 +1553,22 @@ const isDigit = s => s.length === 1 && s >= '0' && s <= '9';
 const AUTOSP = '\u2001';
 function weight(s){ return isNL(s) || s === AUTOSP ? 0 : (isHalf(s) ? 0.5 : 1); }
 const URL_RE = /https?:\/\/[!-~]+/g;
-function countChars(t){ let n = 0; if(S.urlNo && t.indexOf('http') >= 0) t = t.replace(URL_RE, ''); if(t.indexOf('\uE100') >= 0) t = t.replace(/\uE100([^\uE101\n]*)\uE101/g, (m, inner) => inner.split('|').slice(3).join('|')); for(const g of graphemes(t)) n += weight(g.s); return n; }
+function countChars(t){ let n = 0; if(S.urlNo && t.indexOf('http') >= 0) t = t.replace(URL_RE, ''); if(t.indexOf('\uE100') >= 0) t = t.replace(/\uE100([^\uE101\n]*)\uE101/g, (m, inner) => S.capCount === false ? '' : inner.split('|').slice(3).join('|')); for(const g of graphemes(t)) n += weight(g.s); return n; }
 function fmt(n){ return n.toLocaleString(undefined, {maximumFractionDigits:1}); }
+/* 写真の行は数えない：l より前にある写真の行の数 */
+let IML = {L:null};
+function imgML(){
+  if(IML.L === L) return IML;
+  const bl = (L && L.blocks || []).filter(c => c.line >= L.bodyLine);
+  let mx = -1; bl.forEach(c => mx = Math.max(mx, c.line + c.rows - 1));
+  const on = new Uint8Array(mx + 1), pre = new Int32Array(mx + 2);
+  bl.forEach(c => { for(let l = c.line; l < c.line + c.rows; l++) on[l] = 1; });
+  for(let l = 0; l <= mx; l++) pre[l + 1] = pre[l] + on[l];
+  return (IML = {L, on, pre, mx});
+}
+const imgOn = () => S.imgNoLine !== false && L && L.blocks && L.blocks.length;
+function imgB(l){ if(!imgOn()) return 0; const m = imgML(); return l <= 0 ? 0 : l > m.mx ? m.pre[m.mx + 1] : m.pre[l]; }
+function isImgL(l){ if(!imgOn()) return false; const m = imgML(); return l >= 0 && l <= m.mx && m.on[l] === 1; }
 
 /* ---------- 組版（マス目への割り付け） ---------- */
 const EPS = 1e-6;
@@ -1562,12 +1579,13 @@ function layout(text, o){
   const gs = graphemes(text);
   const cells = [];
   let line = 0, col = 0, count = 0, hk = 0, prevFull = null;
+  const UMk = urlMask(text);
   const bs = o.bodyStart || 0;
   { let inT = -1;
     for(const g of gs){
       if(g.s === '\uE100'){ inT = g.i; continue; }
-      if(inT >= 0){ if(g.s === '\uE101'){ if(g.i >= bs){ const tk = parseTok(text.slice(inT + 1, g.i)); count += countChars(tk.cap); } inT = -1; } else if(g.s === '\n') inT = -1; continue; }
-      if(g.i < bs) continue; count += weight(g.s); if(isHK(g.s)) hk++;
+      if(inT >= 0){ if(g.s === '\uE101'){ if(g.i >= bs){ const tk = parseTok(text.slice(inT + 1, g.i)); if(S.capCount !== false) count += countChars(tk.cap); } inT = -1; } else if(g.s === '\n') inT = -1; continue; }
+      if(g.i < bs) continue; count += UMk && UMk[g.i] ? 0 : weight(g.s); if(isHK(g.s)) hk++;
     } }
   let imgNo = 0; const blocks = [];
   const newLine = () => { line++; col = 0; prevFull = null; };
@@ -1888,7 +1906,8 @@ function render(textOverride, opts){
     if(S.ruler !== false){
       const every = cs >= 22 ? 1 : 5, BLg = L.bodyLine, per = !!S.gkLnSheet, tip = ' title="クリックで 通し／紙ごと を切りかえ"';
       for(let ln = 0; ln < G.nSheets*g.R; ln++){
-        const n = per ? ln % g.R + 1 : ln - BLg + 1; if(n < 1 || (n !== 1 && n % every)) continue;
+        if(isImgL(ln)) continue;
+        const n = per ? ln % g.R + 1 - (imgB(ln) - imgB(ln - ln % g.R)) : ln - BLg + 1 - (ln >= BLg ? imgB(ln) - imgB(BLg) : 0); if(n < 1 || (n !== 1 && n % every)) continue;
         const p = pos(ln, 0), sh = Math.floor(ln / g.R);
         h += (!v ? lab(sheetLeft(sh) - g.ox, p[1], g.ox - 4, cs, n, 'rl gkln') : lab(p[0], sheetTop(sh) - g.oy, cs, g.oy - 2, n, 'rlv gkln')).replace('<span ', '<span' + tip + ' ');
       }
@@ -2011,8 +2030,10 @@ function render(textOverride, opts){
   }
   setHTML($('#rl'), S.ruler === false ? '' : rh);
   for(let l = BL; l < (S.ruler === false ? 0 : total); l++){
-    const n = G.pgd && S.gkLnSheet ? (l - BL) % G.pgd.R + 1 : l - BL + 1; if(n !== 1 && n % every) continue;
-    const ov = l >= BL + ER() ? ' ov' : '';
+    if(isImgL(l)) continue;
+    const k = l - BL - (imgB(l) - imgB(BL)), ps = G.pgd ? l - (l - BL) % G.pgd.R : BL;
+    const n = G.pgd && S.gkLnSheet ? (l - BL) % G.pgd.R + 1 - (imgB(l) - imgB(ps)) : k + 1; if(n !== 1 && n % every) continue;
+    const ov = k >= ER() ? ' ov' : '';
     h += (!v ? lab(0, lineY(l) + G.gap, G.RL - 4, cs, n, 'rl' + ov + (G.pgd ? ' gkln' : '')) : lab(lineX(l), G.HD, cs, G.RT - G.HD, n, 'rlv' + ov + (G.pgd ? ' gkln' : ''))).replace('<span ', G.pgd ? '<span title="クリックで 通し／ページごと を切りかえ" ' : '<span ');
   }
   if(BL > 0) h += (!v ? lab(0, G.RT + G.gap, G.RL - 4, cs, 'メモ', 'rl memol') : lab(G.W - G.RR - LP, G.HD, cs, G.RT - G.HD, 'メ', 'rlv memol')).replace('<span ', '<span title="ここから区切り線までがメモ（字数に入らない）" ');
@@ -2186,7 +2207,7 @@ function updateCaret(scroll){
   markSection(f);
   const ps = $('#posst');
   if(G.gk || cp.line >= L.bodyLine){
-    const ln = G.gk ? cp.line % G.gk.R + 1 : cp.line - L.bodyLine + 1;
+    const ln = G.gk ? cp.line % G.gk.R + 1 - (imgB(cp.line) - imgB(cp.line - cp.line % G.gk.R)) : cp.line - L.bodyLine + 1 - (imgB(cp.line) - imgB(L.bodyLine));
     const pre = G.gk ? (Math.floor(cp.line/G.gk.R) + 1) + '枚目 ' : '';
     ps.textContent = 'いま ' + pre + ln + '行目 ' + (Math.floor(cp.col + EPS) + 1) + 'マス目（本文 ' + fmt(countChars(ta.value.slice(M.bodyStart, f))) + ' 字まで）';
   } else ps.textContent = 'いま メモの中';
@@ -3785,7 +3806,7 @@ function updateStats(text){
     bar.hidden = false; bar.classList.toggle('over', d < 0);
     bar.firstElementChild.style.width = Math.min(100, L.count / goal * 100) + '%';
   } else { rest.textContent = ''; bar.hidden = true; }
-  const ln = $('#lines'), U = L.bodyUsed;
+  const ln = $('#lines'), U = Math.max(0, L.bodyUsed - (imgB(L.used) - imgB(L.bodyLine)));
   ln.textContent = isGK() ? U + '（1枚20行）' : U + ' / ' + ER() + (memoWL() && (M.w || M.l) ? '（メモ指定 ' + EC() + '字×' + ER() + '行）' : '');
   ln.className = 'num' + (!isGK() && U > ER() ? ' over' : '');
   $('#pages').textContent = (U ? Math.ceil(U / ER()) : 0) + ' 枚';
@@ -3793,7 +3814,8 @@ function updateStats(text){
   if(S.genko){
     const g = layout(text.slice(M.bodyStart), {cols:20, mode:'hang', pair:!!S.pair, wrap:S.wrap, page:20});
     gk.hidden = false;
-    gk.innerHTML = '原稿用紙換算 <span class="num">' + (g.used ? Math.ceil(g.used/20) : 0) + '</span> 枚（' + g.used + '行）';
+    const gu = Math.max(0, g.used - (S.imgNoLine !== false ? (g.blocks || []).reduce((a, c) => a + c.rows, 0) : 0));
+    gk.innerHTML = '原稿用紙換算 <span class="num">' + (gu ? Math.ceil(gu/20) : 0) + '</span> 枚（' + gu + '行）';
   } else gk.hidden = true;
   updateMeter();
   dimUpdate();
@@ -5954,7 +5976,7 @@ $('#bDocx').onclick = () => { closeDrawer(); download('docx'); };
 /* ---------- 設定 ---------- */
 const dlg = $('#dlg');
 const SETMAP = [
-  ['sCols','cols','num'], ['sRows','rows','num'], ['sPg','pg','chk'], ['sPgRows','pgRows','num'], ['sKin','kinsoku'], ['sHead','head'], ['sGenko','genko','chk'], ['sMarks','marks','chk'], ['sUrlNo','urlNo','chk'],
+  ['sCols','cols','num'], ['sRows','rows','num'], ['sPg','pg','chk'], ['sPgRows','pgRows','num'], ['sKin','kinsoku'], ['sHead','head'], ['sGenko','genko','chk'], ['sMarks','marks','chk'], ['sUrlNo','urlNo','chk'], ['sImgNoLine','imgNoLine','chk'], ['sCapCount','capCount','chk'],
   ['sFont','font'], ['sSize','size'], ['sTheme','theme'], ['sLines','lines'], ['sMargin','margin','chk'],
   ['sWrap','wrap'], ['sGkColor','gkColor'], ['sLineDens','lineDens'], ['sOrder','order'], ['sPair','pair','bool'], ['sTcy3','tcy3'],
   ['sHalfFont','halfFont'], ['sRubyLv','rubyLv'], ['sRubyFmt','rubyFmt'], ['sRubyGap','lineGap'], ['sCharScale','charScale'], ['sRubyShow','rubyShow','chk'], ['sRuler','ruler','chk'], ['sTwOn','twOn','chk'], ['sTwPos','twPos'], ['sMemoWL','memoWL','chk'], ['sSticky','stickyRuler','chk'], ['sExportMemo','exportMemo','chk'], ['sImeGap','imeGap'], ['sPaperAlign','paperAlign'], ['sStatsPos','statsPos'], ['sStatsStyle','statsStyle'], ['sLcdColor','lcdColor'], ['sSpeedWin','speedWin'], ['sSpeedMax','speedMax'], ['sPomoFace','pomoFace'], ['sPomoWork','pomoWork','num'], ['sPomoShort','pomoShort','num'], ['sPomoLong','pomoLong','num'], ['sPomoEvery','pomoEvery','num'], ['sHardWrap','hardWrap','chk'], ['sGkSize','gkSize'], ['sGkCols','gkCols','num'], ['sGyobi','gyobi'], ['sGkRows','gkRows','num']
