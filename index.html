@@ -878,7 +878,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.86</small></h1>
+  <h1>文字かぞえエディタ<small>v0.87</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -1144,7 +1144,7 @@ body.simple #helpDlg .simpleNote{display:block}
       <li>はばがせまいときは、No. が「№」、Date が「D」になって、それでも入らなければ字が小さくなる。もっとせまいと「№ ▸」にしまわれるから、タップで広げてネ</li>
       <li>縦書きのときは、No.・Date はページの右はし（目盛りのとなり）に縦に出る。タップすると横書きの入力欄が出るヨ</li>
       <li>⚙️「数える」の「URLは字数に数えない」をオンにすると、http:// か https:// で始まるURLは字数に入らなくて、うすく出るヨ。URLは ⌘（Windows は Ctrl）＋クリックか、右クリック →「リンクを開く」で別のたぶに開く。すまほは、URLにカーソルを置くと「リンクを開く」ボタンが出るダカラ</li>
-      <li>行固定は、原稿のいちばん後ろで書き足してるときだけ効く。前のほうを直してるときは画面が動かないヨ。いちばん後ろに戻って1字打つと、また決まった場所にもどる</li>
+      <li>行固定は、原稿のいちばん後ろで書き足してるときだけ効く（カーソルのうしろが改行・空白だけなら「いちばん後ろ」あつかい）。前のほうを直してるときは画面が動かないヨ。いちばん後ろに戻って1字打つと、また決まった場所にもどる</li>
       <li>すまほでは、たぶは左はしのつまみ（▸）を押すと縦に出てくるヨ。シンプルモードでも、たぶの切りかえ・＋・しまう が使えるダカラ</li>
       <li>字のないマスをクリック（すまほはタップ）すると、そこまで改行と空白が自動で入って、そこから書けるヨ。8マス目からでも、下の空いてるところからでもOK。自動で入れた空白は字数に入らない。なにも書かないで別のところに行ったら、入れた改行・空白は消えるダカラ</li>
       <li>⚙️「見た目」の「改行マーク ↵・空白マーク ␣ を出す」で、改行と空白に印が出る。縦書きでは向きを回して出すヨ</li>
@@ -2196,7 +2196,7 @@ function caretRect(){
 }
 let twArm = false, twType = false;
 function scrollToCaret(){
-  const atEnd = ta.selectionStart === ta.selectionEnd && ta.selectionEnd === ta.value.length;
+  const atEnd = ta.selectionStart === ta.selectionEnd && /^[\s\u3000\u2001]*$/.test(ta.value.slice(ta.selectionEnd));
   if(S.twOn && !(twArm && twType && atEnd)){ twArm = false; twType = false; }
   else if(S.twOn){
     twArm = false; twType = false;
