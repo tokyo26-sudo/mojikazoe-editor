@@ -235,6 +235,9 @@ body.simple #cmenu [data-cmd=img]{display:none}
 
 #drawer .dbtn{display:flex;align-items:center;gap:9px}
 #drawer .dbtn .ic{width:18px;height:18px;opacity:.8;flex:none}
+#drawer .dbtn.dim{opacity:.45}
+.dtab .fdot{color:var(--accent);font-size:9px;flex:none;line-height:1}
+#owDlg p{font-size:14px;line-height:1.6;margin:8px 0}#owDlg label{font-size:13px;display:flex;gap:6px;align-items:center;margin:6px 0 4px}
 #drawer .dbtn{white-space:normal;line-height:1.35;overflow-wrap:anywhere;min-width:0}
 #drawer .dbtn small{margin-left:auto;padding-left:6px;font-size:11px;color:var(--muted);white-space:nowrap;flex:none}
 #stats .ic{width:14px;height:14px;margin-right:3px;opacity:.7}
@@ -878,7 +881,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.87</small></h1>
+  <h1>文字かぞえエディタ<small>v0.88</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
@@ -906,7 +909,8 @@ body.simple #helpDlg .simpleNote{display:block}
   <h3>ファイル</h3>
   <button class="btn dbtn fo" id="bImg"><i class="ic" data-i="photo-plus"></i>画像の目印を入れる</button>
   <input type="file" id="ifile" accept="image/*" multiple hidden>
-  <button class="btn dbtn fo" id="bDocSave"><i class="ic" data-i="device-floppy"></i>この原稿を保存<small>⌘S</small></button>
+  <button class="btn dbtn fo" id="bDocSave"><i class="ic" data-i="device-floppy"></i>上書き保存<small>⌘S</small></button>
+  <button class="btn dbtn fo" id="bDocSaveAs"><i class="ic" data-i="device-floppy"></i>別名で保存<small>⇧⌘S</small></button>
   <button class="btn dbtn fo" id="bDocOpen"><i class="ic" data-i="folder-open"></i>原稿ファイルを開く<small>⌘O</small></button>
   <input type="file" id="docFile" accept=".json,application/json" hidden>
   <button class="btn dbtn fo" id="bHand"><i class="ic" data-i="copy"></i>ほかの端末に渡す</button>
@@ -1264,7 +1268,8 @@ body.simple #helpDlg .simpleNote{display:block}
       <li>書いたものは自動で保存。ただし<b>このブラウザの中</b>だけネ</li>
       <li>メニューの <i class="ic" data-i="database-export"></i>「まるごと保存」で、たぶ全部・ごみ箱・設定・画像をひとつのファイルにできる。ときどきやっとくと安心ダカラ</li>
       <li>「まるごと読み込み」で、入れかえるか足すかを選んで戻せるヨ</li>
-      <li><kbd>⌘S</kbd>（<kbd>Ctrl+S</kbd>）かたぶの <i class="ic" data-i="device-floppy"></i> で、その原稿1つをファイルに保存。Chrome・Edgeなら1回目に場所を聞いて、2回目からは同じファイルに上書きするヨ（<kbd>⌘⇧S</kbd>で別の名前で保存）。保存したあとに書きかえると、アイコンに点がつくダカラ</li>
+      <li><kbd>⌘S</kbd>（<kbd>Ctrl+S</kbd>）かたぶの <i class="ic" data-i="device-floppy"></i> で、その原稿1つをファイルに保存。Chrome・Edge（PC）なら1回目に場所を聞いて、2回目からは「〇〇に上書きしますか？」と聞いてから同じファイルに上書きするヨ。「このたぶでは次から聞かない」にチェックすると、次からはだまって上書き。<kbd>⌘⇧S</kbd>かメニューの「別名で保存」で別の名前で保存。保存先はリロードしても覚えてる（リロードのあと最初の上書きで、ブラウザが「編集していい？」と1回聞くヨ）。Safari・Firefox は上書きできないから、毎回ダウンロードになるダカラ</li>
+      <li>ファイルに保存したあとに書きかえると、たぶの名前の前に「●」が出て、保存ボタンにも点がつく。保存すると消えるヨ</li>
       <li><kbd>⌘O</kbd> で保存したファイルを開く。新しいたぶで開くヨ</li>
       <li>⌘S で保存したファイルには、その原稿の「書いた記録」も入るヨ</li>
     </ul>
@@ -1324,6 +1329,10 @@ body.simple #helpDlg .simpleNote{display:block}
 <dialog id="trashDlg"><div class="dlghead"><h2><i class="ic" data-i="trash"></i> ごみ箱</h2><button class="btn sm" id="trashX" aria-label="閉じる">✕</button></div>
   <ol id="trashList"></ol>
   <div class="dlgfoot"><button class="btn" id="trashEmpty">ごみ箱を空にする</button> <button class="btn" id="trashClose">閉じる</button></div></dialog>
+<dialog id="owDlg"><div class="dlghead"><h2><i class="ic" data-i="device-floppy"></i> 上書き保存</h2></div>
+  <p id="owInfo"></p>
+  <label><input type="checkbox" id="owNo"> このたぶでは次から聞かない</label>
+  <div class="dlgfoot"><button class="btn" id="owYes">上書きする</button> <button class="btn" id="owAs">別名で保存</button> <button class="btn" id="owCancel">やめる</button></div></dialog>
 <dialog id="impDlg"><div class="dlghead"><h2>まるごと読み込み</h2></div>
   <p id="impInfo" style="font-size:14px;line-height:1.6"></p>
   <div class="dlgfoot"><button class="btn" id="impReplace">いまのたぶと入れかえる</button> <button class="btn" id="impAdd">いまのたぶに足す</button> <button class="btn" id="impCancel">やめる</button></div></dialog>
@@ -2647,7 +2656,7 @@ function usedImgIds(){
   add(ta.value); DOCS.docs.forEach(d => add(d.text)); DOCS.trash.forEach(d => add(d.text)); (DOCS.shut || []).forEach(d => add(d.text));
   return set;
 }
-setTimeout(async () => { const used = usedImgIds(); for(const k of await idbKeys()) if(!used.has(k)) idbDel(k); }, 4000);
+setTimeout(async () => { const used = usedImgIds(), ids = new Set(DOCS.docs.concat(DOCS.trash || [], DOCS.shut || []).map(d => 'fh:' + d.id)); for(const k of await idbKeys()){ if(String(k).startsWith('fh:')){ if(!ids.has(k)) idbDel(k); } else if(!used.has(k)) idbDel(k); } }, 4000);
 /* 縮める */
 async function shrinkImage(file){
   const url = URL.createObjectURL(file);
@@ -3373,7 +3382,25 @@ document.querySelectorAll('.kinsets button').forEach(b => b.addEventListener('cl
 ['kinAddS', 'kinAddE'].forEach(id => $('#' + id).addEventListener('change', e => e.stopPropagation()));
 
 /* ---------- 原稿ファイル（1たぶ）・ほかの端末に渡す ---------- */
-const FHANDLE = {}, FDIRTY = {}, FSAVED = {};
+const FHANDLE = {}, FDIRTY = {}, FSAVED = {}, FNOASK = {};
+const FS_KEY = 'mojikazoe-fstate';
+function fsPersist(){ try{ const o = {}; new Set([...Object.keys(FSAVED), ...Object.keys(FNOASK)]).forEach(id => { if(FSAVED[id] || FNOASK[id]) o[id] = {s:FSAVED[id] ? 1 : 0, d:FDIRTY[id] ? 1 : 0, n:FNOASK[id] ? 1 : 0}; }); localStorage.setItem(FS_KEY, JSON.stringify(o)); }catch(err){} }
+(function fsLoad(){ try{ const o = JSON.parse(localStorage.getItem(FS_KEY) || '{}'); for(const id in o){ if(o[id].s) FSAVED[id] = true; if(o[id].d) FDIRTY[id] = true; if(o[id].n) FNOASK[id] = true; } }catch(err){} })();
+setTimeout(async () => { if(!window.showSaveFilePicker) return; for(const d of DOCS.docs){ const h = await idbGet('fh:' + d.id); if(h && h.kind === 'file') FHANDLE[d.id] = h; } renderTabs(); }, 50);
+function rememberHandle(id, h){ FHANDLE[id] = h; idbPut('fh:' + id, h).catch(() => {}); }
+const canOverwrite = id => !!window.showSaveFilePicker && !!FHANDLE[id];
+function updSaveBtns(){ const b = $('#bDocSave'); if(b) b.classList.toggle('dim', !canOverwrite(DOCS.active)); }
+function askOverwrite(name){
+  return new Promise(res => {
+    const dlg = $('#owDlg'); $('#owInfo').textContent = '「' + name + '」に上書きしますか？'; $('#owNo').checked = false;
+    let done = false; const fin = v => { if(done) return; done = true; if(dlg.open) dlg.close(); res(v); };
+    $('#owYes').onclick = () => fin($('#owNo').checked ? 'ow-noask' : 'ow');
+    $('#owAs').onclick = () => fin('as');
+    $('#owCancel').onclick = () => fin(null);
+    dlg.onclose = () => fin(null);
+    dlg.showModal(); $('#owYes').focus();
+  });
+}
 const stamp = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes()); };
 function docNameOf(d){ return d.name || autoName(d.id === DOCS.active ? ta.value : d.text) || '原稿'; }
 const fsSafe = t => String(t || '原稿').replace(/[\\/:*?"<>|\n\r\t]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40) || '原稿';
@@ -3386,22 +3413,34 @@ async function docPayload(d, withImgs, withLook){
   if(withLook){ const st = Object.assign({}, S); PER.forEach(k => delete st[k]); delete st.fullBak; delete st.uiMode; out.settings = st; }
   return out;
 }
-async function saveDocFile(id, asNew){
+async function saveDocFile(id, asNew, ask){
   snapshot();
   const d = DOCS.docs.find(x => x.id === id); if(!d) return;
-  const data = JSON.stringify(await docPayload(d, true, false));
   const name = fsSafe(docNameOf(d)) + '_文字かぞえエディタ_' + stamp() + '.json';
   if(window.showSaveFilePicker){
     try{
       let h = FHANDLE[id];
-      if(!h || asNew){ h = await window.showSaveFilePicker({suggestedName:name, types:[{description:'文字かぞえエディタの原稿', accept:{'application/json':['.json']}}]}); }
+      if(h && !asNew){
+        if(ask && !FNOASK[id]){
+          const r = await askOverwrite(h.name);
+          if(!r){ focusTA(); return; }
+          if(r === 'as') asNew = true; else if(r === 'ow-noask'){ FNOASK[id] = true; fsPersist(); }
+        }
+        if(!asNew && h.queryPermission && (await h.queryPermission({mode:'readwrite'})) !== 'granted'){
+          if((await h.requestPermission({mode:'readwrite'})) !== 'granted'){ toast('上書きを許してもらえなかったヨ。別名で保存してネ'); return; }
+        }
+      }
+      const isNew = !h || asNew;
+      if(isNew){ h = await window.showSaveFilePicker({suggestedName:name, types:[{description:'文字かぞえエディタの原稿', accept:{'application/json':['.json']}}]}); }
+      const data = JSON.stringify(await docPayload(d, true, false));
       const w = await h.createWritable(); await w.write(data); await w.close();
-      FHANDLE[id] = h; FDIRTY[id] = false; FSAVED[id] = true; renderTabs();
-      toast('保存したヨ：' + h.name); return;
+      rememberHandle(id, h); FDIRTY[id] = false; FSAVED[id] = true; fsPersist(); renderTabs(); focusTA();
+      toast((isNew ? '保存したヨ：' : '上書きしたヨ：') + h.name); return;
     }catch(err){ if(err && err.name === 'AbortError') return; toast('保存できなかったから、ダウンロードにするヨ'); }
   }
+  const data = JSON.stringify(await docPayload(d, true, false));
   saveBlob(new Blob([data], {type:'application/json'}), name);
-  FDIRTY[id] = false; FSAVED[id] = true; renderTabs();
+  FDIRTY[id] = false; FSAVED[id] = true; fsPersist(); renderTabs();
   toast('ダウンロードに保存したヨ');
 }
 async function openDocData(obj, handle){
@@ -3413,9 +3452,9 @@ async function openDocData(obj, handle){
   const d = newDoc(src.text || '', src.rubyM || [], src.name || ''); if(!d) return;
   d.meta = src.meta || {}; if(src.paper) d.paper = Object.assign({}, d.paper, src.paper); d.caret = src.caret | 0;
   applyDoc(d); save(); renderTabs();
-  if(handle){ FHANDLE[d.id] = handle; FSAVED[d.id] = true; }
+  if(handle){ rememberHandle(d.id, handle); FSAVED[d.id] = true; }
   if(Array.isArray(obj.log) && obj.log.length){ WLOG[d.id] = obj.log.slice(); LOGP.dirty = true; logSave(); }
-  FDIRTY[d.id] = false; renderTabs();
+  FDIRTY[d.id] = false; fsPersist(); renderTabs();
   return d;
 }
 async function openDocFile(){
@@ -3429,7 +3468,8 @@ async function openDocFile(){
   $('#docFile').click();
 }
 $('#docFile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if(!f) return; try{ const d = await openDocData(JSON.parse(await f.text()), null); if(d) toast('開いたヨ：' + f.name); }catch(err){ toast('ファイルが読めなかった'); } };
-$('#bDocSave').onclick = () => { closeDrawer(); saveDocFile(DOCS.active, false); };
+$('#bDocSave').onclick = () => { if(!canOverwrite(DOCS.active)){ toast(window.showSaveFilePicker ? 'まだファイルに保存してないから、「別名で保存」してネ' : 'このブラウザでは上書きできないヨ。「別名で保存」でダウンロードしてネ'); return; } closeDrawer(); saveDocFile(DOCS.active, false); };
+$('#bDocSaveAs').onclick = () => { closeDrawer(); saveDocFile(DOCS.active, true); };
 $('#bDocOpen').onclick = () => { closeDrawer(); openDocFile(); };
 window.addEventListener('keydown', e => {
   if(S.uiMode !== 'simple' && e.code === 'KeyT' && e.shiftKey && (e.metaKey || e.ctrlKey || e.altKey)){
@@ -3441,10 +3481,10 @@ window.addEventListener('keydown', e => {
   if(e.shiftKey && (e.code === 'Backslash' || e.code === 'IntlYen')){ e.preventDefault(); setPil(!S.pilOff); return; }
   if(S.uiMode !== 'simple' && (e.code === 'Backslash' || e.code === 'IntlYen' || e.key === '\\' || e.key === '¥')){ e.preventDefault(); setSelf(!S.self); return; }
   const k = (e.key || '').toLowerCase();
-  if(k === 's'){ e.preventDefault(); if(S.uiMode === 'simple'){ download('txt'); return; } saveDocFile(DOCS.active, e.shiftKey); }
+  if(k === 's'){ e.preventDefault(); if(S.uiMode === 'simple'){ download('txt'); return; } saveDocFile(DOCS.active, e.shiftKey, true); }
   else if(k === 'o' && S.uiMode !== 'simple'){ e.preventDefault(); openDocFile(); }
 }, true);
-ta.addEventListener('input', () => { const id = DOCS.active; if(FSAVED[id] && !FDIRTY[id]){ FDIRTY[id] = true; renderTabs(); } });
+ta.addEventListener('input', () => { const id = DOCS.active; if(FSAVED[id] && !FDIRTY[id]){ FDIRTY[id] = true; fsPersist(); renderTabs(); } });
 /* ほかの端末に渡す */
 const HAND_MARK = '#mojikazoe-data:';
 const b64e = str => { const u = new TextEncoder().encode(str); let b = ''; for(let i = 0; i < u.length; i += 0x8000) b += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(b); };
@@ -5352,10 +5392,10 @@ function renderTabs(){
   const box = $('#tablist');
   box.innerHTML = DOCS.docs.map(d => {
     const nm = d.name || autoName(d.id === DOCS.active ? ta.value : d.text);
-    return '<div class="dtab' + (d.id === DOCS.active ? ' on' : '') + '" draggable="true" data-id="' + d.id + '" title="' + esc(nm) + '（ダブルくりっくで名前を変える）"><span class="tn">' + esc(nm) + '</span><button class="ts' + (FDIRTY[d.id] ? ' dirty' : '') + '" title="このたぶを保存（⌘S）" aria-label="保存">' + icon('device-floppy') + '</button><button class="tx" aria-label="閉じる">' + icon('x') + '</button></div>';
+    return '<div class="dtab' + (d.id === DOCS.active ? ' on' : '') + '" draggable="true" data-id="' + d.id + '" title="' + esc(nm) + '（ダブルくりっくで名前を変える）">' + (FDIRTY[d.id] ? '<span class="fdot" title="ファイルに保存したあと書きかえてるヨ">●</span>' : '') + '<span class="tn">' + esc(nm) + '</span><button class="ts' + (FDIRTY[d.id] ? ' dirty' : '') + '" title="このたぶを上書き保存（⌘S）" aria-label="保存">' + icon('device-floppy') + '</button><button class="tx" aria-label="閉じる">' + icon('x') + '</button></div>';
   }).join('');
   const on = box.querySelector('.dtab.on'); if(on) on.scrollIntoView({block:'nearest', inline:'nearest'});
-  updShutCount();
+  updShutCount(); updSaveBtns();
 }
 let tabNameT = 0;
 function refreshTabName(){ clearTimeout(tabNameT); tabNameT = setTimeout(() => { const d = curDoc(); if(!d || d.name) return; const el = $('#tablist .dtab.on .tn'); if(el){ const n = autoName(ta.value); el.textContent = n; el.parentNode.title = n; } }, 300); }
@@ -5376,7 +5416,7 @@ const tl = $('#tablist');
 tl.addEventListener('click', e => {
   const tab = e.target.closest('.dtab'); if(!tab || renaming) return;
   if(e.target.closest('.tx')){ e.stopPropagation(); closeDoc(tab.dataset.id); return; }
-  if(e.target.closest('.ts')){ e.stopPropagation(); saveDocFile(tab.dataset.id, false); return; }
+  if(e.target.closest('.ts')){ e.stopPropagation(); saveDocFile(tab.dataset.id, false, true); return; }
   switchDoc(tab.dataset.id);
 });
 tl.addEventListener('dblclick', e => { const tab = e.target.closest('.dtab'); if(tab && !e.target.closest('.tx')) startRename(tab); });
@@ -5855,7 +5895,7 @@ $('#dTog').addEventListener('click', e => {
   updDTog(); save();
   toast(k === 'exportMemo' ? (on ? 'メモも書き出すヨ' : 'メモは書き出さないヨ') : (on ? '折り返したところにも改行を入れるヨ' : '折り返しの改行は入れないヨ'));
 });
-function openDrawer(){ updDTog(); drawer.classList.add('open'); backdrop.classList.add('show'); hideMenu(); }
+function openDrawer(){ updDTog(); updSaveBtns(); drawer.classList.add('open'); backdrop.classList.add('show'); hideMenu(); }
 function closeDrawer(){ drawer.classList.remove('open'); backdrop.classList.remove('show'); }
 $('#bMenu').onclick = () => drawer.classList.contains('open') ? closeDrawer() : openDrawer();
 $('#dClose').onclick = closeDrawer;
