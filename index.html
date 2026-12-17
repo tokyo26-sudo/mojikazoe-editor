@@ -193,7 +193,8 @@ main{flex:1;display:flex;min-height:0}
 #caret.blink{animation:blink 1.06s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 #ta{position:absolute;width:2px;height:20px;opacity:0;font-size:16px;border:0;padding:0;margin:0;resize:none;overflow:hidden;color:transparent;background:transparent;caret-color:transparent;outline:none;pointer-events:none;white-space:pre}
-aside{width:260px;border-left:1px solid var(--uiline);background:var(--ui2);color:var(--uiink);overflow:auto;font-size:13px;padding:8px 10px}
+aside{width:260px;border-left:1px solid var(--uiline);background:var(--ui2);color:var(--uiink);overflow:auto;font-size:13px;padding:8px 10px;scrollbar-gutter:stable;scrollbar-width:thin}
+aside::-webkit-scrollbar{width:6px}aside::-webkit-scrollbar-thumb{background:var(--uiline);border-radius:3px}aside::-webkit-scrollbar-track{background:transparent}
 aside summary{font-weight:bold;cursor:pointer;padding:4px 0}
 #secs{list-style:none;margin:4px 0;padding:0}
 #secs li{display:flex;justify-content:space-between;gap:8px;padding:6px 6px;border-radius:5px;cursor:pointer;border-bottom:1px dashed var(--uiline)}
@@ -883,7 +884,7 @@ body.simple #helpDlg .simpleNote{display:block}
 <header>
   <button class="tbtn" id="bMenu" title="メニュー" aria-label="メニュー"><i class="ic" data-i="menu-2"></i><span>メニュー</span></button>
   <div class="modeSw" id="modeSw" role="group" aria-label="モード"><button type="button" data-m="simple"><i class="ic" data-i="square"></i>シンプル</button><button type="button" data-m="full"><i class="ic" data-i="layout-grid"></i>全部</button></div>
-  <h1>文字かぞえエディタ<small>v0.93</small></h1>
+  <h1>文字かぞえエディタ<small>v0.94</small></h1>
   <span class="spacer"></span>
   <button class="btn" id="selbadge" title="範囲選択モードを終わる">範囲選択中 ✕</button>
   <button class="tbtn so" id="bUndo" title="元に戻す（Ctrl+Z）"><i class="ic" data-i="arrow-back-up"></i><span>元に戻す</span></button>
